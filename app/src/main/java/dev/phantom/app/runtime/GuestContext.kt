@@ -26,7 +26,7 @@ class GuestContext(base: Context, private val rt: GuestRuntime) : ContextWrapper
     private fun dir(name: String): File = File(rt.dataRoot, name).apply { mkdirs() }
 
     override fun getPackageName(): String = rt.spec.packageName
-    override fun getApplicationInfo(): ApplicationInfo = rt.spec.appInfo
+    override fun getApplicationInfo(): ApplicationInfo = rt.guestAppInfo
     override fun getResources(): Resources = rt.resources
     override fun getAssets(): AssetManager = rt.resources.assets
     override fun getClassLoader(): ClassLoader = rt.classLoader

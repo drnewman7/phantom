@@ -73,4 +73,12 @@ object GuestControl {
             ?.forEach { it.delete() }
         PhantomLog.append(context, "cleared data of $pkg")
     }
+
+    /** Takes the app out of PHANTOM completely: stops it, wipes its data and settings, frees its slot. */
+    fun remove(context: Context, pkg: String) {
+        clearData(context, pkg)
+        SlotTable.release(context, pkg)
+        File(context.filesDir, "settings/$pkg.properties").delete()
+        PhantomLog.append(context, "removed $pkg from PHANTOM")
+    }
 }

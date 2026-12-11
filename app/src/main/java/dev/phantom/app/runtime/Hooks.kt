@@ -143,25 +143,37 @@ object Hooks {
             ContextThemeWrapper::class.java.getDeclaredField("mResources")
                 .apply { isAccessible = true }.set(activity, rt.resources)
         }
-        step("themeReset") {
-            ContextThemeWrapper::class.java.getDeclaredField("mTheme")
-                .apply { isAccessible = true }.set(activity, null)
-            ContextThemeWrapper::class.java.getDeclaredField("mInflater")
-                .apply { isAccessible = true }.set(activity, null)
-        }
-        step("theme") {
+        val themeRes = try {
             val info = rt.host.packageManager.getActivityInfo(
                 ComponentName(rt.spec.packageName, activity.javaClass.name),
                 PackageManager.ComponentInfoFlags.of(0),
             )
-            val theme = if (info.theme != 0) info.theme else rt.spec.appInfo.theme
-            activity.setTheme(if (theme != 0) theme else android.R.style.Theme_DeviceDefault_Light)
+            val t = if (info.theme != 0) info.theme else rt.spec.appInfo.theme
+            if (t != 0) t else android.R.style.Theme_DeviceDefault_Light
+        } catch (_: Throwable) {
+            android.R.style.Theme_DeviceDefault_Light
         }
+        // Build the Theme from the guest's own resources, so its custom theme attributes exist.
+        step("themeObject") {
+            val guestTheme = rt.resources.newTheme().apply { applyStyle(themeRes, true) }
+            ContextThemeWrapper::class.java.getDeclaredField("mTheme")
+                .apply { isAccessible = true }.set(activity, guestTheme)
+        }
+        step("inflater") {
+            ContextThemeWrapper::class.java.getDeclaredField("mInflater")
+                .apply { isAccessible = true }.set(activity, null)
+        }
+        step("themeId") { activity.setTheme(themeRes) }
         step("application") {
             Activity::class.java.getDeclaredField("mApplication")
                 .apply { isAccessible = true }.set(activity, rt.ensureApplication())
         }
-        return steps.toString().trim()
+        val result = steps.toString().trim()
+        return if (result.contains("FAILED")) {
+            result + " | ContextThemeWrapper " + describe(ContextThemeWrapper::class.java)
+        } else {
+            result
+        }
     }
 
     /**

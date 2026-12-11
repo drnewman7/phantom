@@ -1,6 +1,7 @@
 package dev.phantom.app
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Intent
 import android.graphics.drawable.Drawable
 import android.os.Bundle
@@ -16,6 +17,8 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
+import android.widget.Toast
+import dev.phantom.app.runtime.GuestControl
 import dev.phantom.app.runtime.SettingsStore
 import dev.phantom.app.runtime.SlotTable
 
@@ -139,6 +142,23 @@ class MainActivity : Activity() {
             divider = null
             dividerHeight = 0
             this.adapter = this@MainActivity.adapter
+            setOnItemLongClickListener { _, _, position, _ ->
+                val row = shown[position]
+                if (slots.containsValue(row.pkg)) {
+                    AlertDialog.Builder(context)
+                        .setTitle("Remove ${row.label}?")
+                        .setMessage("Wipes its data, identity and settings inside PHANTOM. The real app stays installed.")
+                        .setPositiveButton("Remove") { _, _ ->
+                            GuestControl.remove(context, row.pkg)
+                            onResume()
+                        }
+                        .setNegativeButton("Cancel", null)
+                        .show()
+                } else {
+                    Toast.makeText(context, "${row.label} is not in PHANTOM yet", Toast.LENGTH_SHORT).show()
+                }
+                true
+            }
             setOnItemClickListener { _, _, position, _ ->
                 startActivity(Intent(context, AppDetailActivity::class.java).putExtra("pkg", shown[position].pkg))
             }
@@ -161,12 +181,13 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         slots = SlotTable.all(this)
-        adapter.notifyDataSetChanged()
+        applyFilter()
     }
 
     private fun applyFilter() {
         val q = query.trim().lowercase()
-        shown = if (q.isEmpty()) all else all.filter { it.label.lowercase().contains(q) || it.pkg.contains(q) }
+        val matching = if (q.isEmpty()) all else all.filter { it.label.lowercase().contains(q) || it.pkg.contains(q) }
+        shown = matching.sortedBy { if (slots.containsValue(it.pkg)) 0 else 1 }
         adapter.notifyDataSetChanged()
     }
 

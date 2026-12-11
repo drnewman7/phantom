@@ -138,6 +138,17 @@ class AppDetailActivity : Activity() {
                     .setNegativeButton("Cancel", null)
                     .show()
             }, 12))
+            addView(Ui.fullWidth(context, Ui.button(context, "Remove from PHANTOM", danger = true) {
+                AlertDialog.Builder(this@AppDetailActivity)
+                    .setTitle("Remove from PHANTOM?")
+                    .setMessage("Wipes $label's data, identity and settings inside PHANTOM and frees its slot. The real app stays installed on your phone.")
+                    .setPositiveButton("Remove") { _, _ ->
+                        GuestControl.remove(this@AppDetailActivity, pkg)
+                        finish()
+                    }
+                    .setNegativeButton("Cancel", null)
+                    .show()
+            }, 8))
             if (slot != null) {
                 addView(Ui.fullWidth(context, Ui.button(context, "Free slot ${slot + 1}") {
                     GuestControl.stop(this@AppDetailActivity, pkg)

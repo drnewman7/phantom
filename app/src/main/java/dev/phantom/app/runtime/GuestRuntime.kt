@@ -6,6 +6,7 @@ import android.content.ContentProvider
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.os.Build
@@ -23,6 +24,12 @@ class GuestRuntime(
 ) {
     val dataRoot: File = File(host.filesDir, "phantom/guests/${spec.packageName}").apply { mkdirs() }
     val services = ServiceHost(this)
+
+    /** The guest's ApplicationInfo, but pointing its data folders at PHANTOM's private copy. */
+    val guestAppInfo: ApplicationInfo = ApplicationInfo(spec.appInfo).apply {
+        dataDir = dataRoot.path
+        deviceProtectedDataDir = dataRoot.path
+    }
     private val providers = mutableListOf<ContentProvider>()
 
     @Volatile
