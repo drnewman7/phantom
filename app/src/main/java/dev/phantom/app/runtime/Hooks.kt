@@ -42,16 +42,26 @@ object Hooks {
         val holder = cache.javaClass.getDeclaredField("mProviderHolder").apply { isAccessible = true }.get(cache)
             ?: return "FAILED: mProviderHolder is null"
 
-        // Make the holder acquire the real provider first, so we have something to forward to.
-        holder.javaClass.getDeclaredMethod("getProvider", android.content.ContentResolver::class.java)
-            .apply { isAccessible = true }
-            .invoke(holder, context.contentResolver)
-
-        val providerField = holder.javaClass.getDeclaredField("mContentProvider").apply { isAccessible = true }
-        val original = providerField.get(holder) ?: return "FAILED: mContentProvider is null"
-        if (Proxy.isProxyClass(original.javaClass)) return "already installed"
-
         val iface = Class.forName("android.content.IContentProvider")
+        val holderClass = holder.javaClass
+
+        // Find the field that holds the provider by its type, not by a guessed name.
+        val providerField = holderClass.declaredFields.firstOrNull { it.type == iface }
+            ?.apply { isAccessible = true }
+            ?: return "FAILED: no IContentProvider field in ${holderClass.name}; ${describe(holderClass)}"
+
+        // If Settings has not fetched its provider yet, get the same one ourselves.
+        var original = providerField.get(holder)
+        if (original == null) {
+            val acquire = android.content.ContentResolver::class.java.declaredMethods.firstOrNull {
+                it.name == "acquireProvider" && it.parameterTypes.contentEquals(arrayOf(String::class.java))
+            } ?: return "FAILED: no acquireProvider(String); ${describe(android.content.ContentResolver::class.java)}"
+            acquire.isAccessible = true
+            original = acquire.invoke(context.contentResolver, "settings")
+        }
+        val target: Any = original ?: return "FAILED: could not get settings provider"
+        if (Proxy.isProxyClass(target.javaClass)) return "already installed"
+
         val handler = InvocationHandler { _, method, args ->
             val a = args ?: emptyArray<Any?>()
             if (method.name == "call" &&
@@ -61,7 +71,7 @@ object Hooks {
                 Bundle().apply { putString("value", fakeAndroidId) }
             } else {
                 try {
-                    method.invoke(original, *a)
+                    method.invoke(target, *a)
                 } catch (e: InvocationTargetException) {
                     throw e.targetException
                 }
@@ -70,5 +80,14 @@ object Hooks {
         val proxy = Proxy.newProxyInstance(iface.classLoader, arrayOf(iface), handler)
         providerField.set(holder, proxy)
         return "ok"
+    }
+
+    /** Short list of a class's members, for the log when a guess about Android internals is wrong. */
+    private fun describe(c: Class<*>): String {
+        val fields = c.declaredFields.joinToString(",") { "${it.type.simpleName} ${it.name}" }
+        val methods = c.declaredMethods.joinToString(",") {
+            it.name + "(" + it.parameterTypes.joinToString("|") { p -> p.simpleName } + ")"
+        }
+        return "fields[$fields] methods[$methods]".take(1200)
     }
 }

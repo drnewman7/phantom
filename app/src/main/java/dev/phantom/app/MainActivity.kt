@@ -84,7 +84,7 @@ class MainActivity : Activity() {
     private fun refresh() {
         val fake = IdentityStore.fakeAndroidId(this, Guests.SAMPLE_PACKAGE)
         status.text = buildString {
-            append("PHANTOM 0.0.2 (spike)\n\n")
+            append("PHANTOM 0.0.3 (spike)\n\n")
             append("sample guest installed: ").append(if (guestInstalled()) "yes" else "NO - install guest-debug.apk").append('\n')
             append("fake android_id for guest:\n  ").append(fake).append("\n\nlog:\n")
         }
