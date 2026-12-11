@@ -39,6 +39,7 @@ jobs:
           path: |
             app/build/outputs/apk/debug/*.apk
             probe/build/outputs/apk/debug/*.apk
+            guest/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
       - name: Upload reports

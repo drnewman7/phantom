@@ -1,6 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Lets the host see the sample guest app's install state and APK path. -->
+    <queries>
+        <package android:name="dev.phantom.guest" />
+    </queries>
+
     <application
+        android:name=".PhantomApp"
         android:label="PHANTOM"
         android:allowBackup="false">
         <activity
@@ -11,5 +18,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Guest slot 0. Runs in its own process; the guest Activity is swapped in at launch. -->
+        <activity
+            android:name=".runtime.StubActivity0"
+            android:process=":g0"
+            android:exported="false" />
     </application>
 </manifest>

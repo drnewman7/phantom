@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "phantom"
-include(":app", ":probe")
+include(":app", ":probe", ":guest")
