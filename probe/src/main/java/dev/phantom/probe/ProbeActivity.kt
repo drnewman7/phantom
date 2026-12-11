@@ -93,6 +93,9 @@ class ProbeActivity : Activity() {
             read { packageManager.getInstalledPackages(PackageManager.PackageInfoFlags.of(0)).size.toString() },
         )
 
+        out.append("\n--- hidden API check ---\n")
+        out.append(HiddenApiCheck.run())
+
         return out.toString()
     }
 
