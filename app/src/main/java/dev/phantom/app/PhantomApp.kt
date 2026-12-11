@@ -2,7 +2,10 @@ package dev.phantom.app
 
 import android.app.Application
 import android.content.Context
+import dev.phantom.app.runtime.DeviceProfiles
+import dev.phantom.app.runtime.GuestControl
 import dev.phantom.app.runtime.Guests
+import dev.phantom.app.runtime.SettingsStore
 import dev.phantom.app.runtime.Hooks
 import dev.phantom.app.runtime.IdentityStore
 import dev.phantom.app.runtime.PhantomLog
@@ -43,17 +46,31 @@ class PhantomApp : Application() {
             return
         }
         PhantomLog.append(this, "slot $slot runs $guest")
+        GuestControl.recordPid(this, slot)
 
-        try {
-            val fake = IdentityStore.fakeAndroidId(this, guest)
-            PhantomLog.append(this, "android_id hook: " + Hooks.installAndroidIdHook(this, fake))
-        } catch (t: Throwable) {
-            PhantomLog.append(this, "android_id hook FAILED: $t")
+        val settings = SettingsStore.load(this, guest)
+        if (settings.fakeAndroidId) {
+            try {
+                val fake = IdentityStore.fakeAndroidId(this, guest, settings.generation)
+                PhantomLog.append(this, "android_id hook: " + Hooks.installAndroidIdHook(this, fake))
+            } catch (t: Throwable) {
+                PhantomLog.append(this, "android_id hook FAILED: $t")
+            }
         }
-        try {
-            PhantomLog.append(this, "package filter: " + Hooks.installPackageFilter(this, guest))
-        } catch (t: Throwable) {
-            PhantomLog.append(this, "package filter FAILED: $t")
+        if (settings.hidePackages) {
+            try {
+                PhantomLog.append(this, "package filter: " + Hooks.installPackageFilter(this, guest))
+            } catch (t: Throwable) {
+                PhantomLog.append(this, "package filter FAILED: $t")
+            }
+        }
+        val profile = DeviceProfiles.resolve(settings, (guest + settings.generation).hashCode())
+        if (profile != null) {
+            try {
+                PhantomLog.append(this, "device profile: " + Hooks.installBuildSpoof(profile))
+            } catch (t: Throwable) {
+                PhantomLog.append(this, "device profile FAILED: $t")
+            }
         }
     }
 }

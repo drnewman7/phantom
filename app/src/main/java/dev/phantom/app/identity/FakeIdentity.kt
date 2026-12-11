@@ -26,4 +26,8 @@ object FakeIdentity {
         // ANDROID_ID is 64 bits shown as 16 lowercase hex chars.
         return digest.take(8).joinToString("") { "%02x".format(it) }
     }
+
+    /** Key that, with the install secret, decides a guest's identity. Generation 0 is the first identity. */
+    fun guestKey(guestPackage: String, generation: Int): String =
+        if (generation == 0) guestPackage else "$guestPackage#$generation"
 }

@@ -34,6 +34,15 @@ object PhantomLog {
             "(cannot read log: ${e.javaClass.simpleName})"
         }
 
+    fun tail(context: Context, lines: Int): String = read(context).trim().lines().takeLast(lines).joinToString("\n")
+
+    /** The deepest cause of an error plus the start of its stack, so wrapped errors are not hidden. */
+    fun describe(t: Throwable): String {
+        var root: Throwable = t
+        while (root.cause != null && root.cause !== root) root = root.cause!!
+        return root.stackTraceToString().take(1500)
+    }
+
     fun clear(context: Context) {
         try {
             file(context).delete()

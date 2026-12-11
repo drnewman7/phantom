@@ -89,6 +89,29 @@ object Hooks {
         return "ok"
     }
 
+    /** Show the guest process a different device model. Only the Java-visible Build fields change. */
+    fun installBuildSpoof(profile: DeviceProfile): String {
+        val buildClass = Class.forName("android.os.Build")
+        val values = mapOf(
+            "MANUFACTURER" to profile.manufacturer,
+            "BRAND" to profile.brand,
+            "MODEL" to profile.model,
+            "DEVICE" to profile.device,
+            "PRODUCT" to profile.product,
+            "BOARD" to profile.board,
+            "FINGERPRINT" to profile.fingerprint,
+        )
+        val failed = mutableListOf<String>()
+        for ((name, value) in values) {
+            try {
+                buildClass.getDeclaredField(name).apply { isAccessible = true }.set(null, value)
+            } catch (t: Throwable) {
+                failed += name
+            }
+        }
+        return if (failed.isEmpty()) "ok (${profile.name})" else "partial, failed: $failed"
+    }
+
     /** Short list of a class's members, for the log when a guess about Android internals is wrong. */
     private fun describe(c: Class<*>): String {
         val fields = c.declaredFields.joinToString(",") { "${it.type.simpleName} ${it.name}" }

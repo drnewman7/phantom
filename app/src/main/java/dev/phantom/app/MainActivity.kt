@@ -2,92 +2,180 @@ package dev.phantom.app
 
 import android.app.Activity
 import android.content.Intent
+import android.graphics.drawable.Drawable
 import android.os.Bundle
+import android.text.Editable
+import android.text.InputType
+import android.text.TextWatcher
+import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowInsets
-import android.widget.ArrayAdapter
-import android.widget.Button
+import android.widget.BaseAdapter
+import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ListView
 import android.widget.TextView
-import android.widget.Toast
-import dev.phantom.app.runtime.GuestResolver
-import dev.phantom.app.runtime.Guests
-import dev.phantom.app.runtime.IdentityStore
-import dev.phantom.app.runtime.PhantomLog
+import dev.phantom.app.runtime.SettingsStore
 import dev.phantom.app.runtime.SlotTable
 
 class MainActivity : Activity() {
 
-    private class AppEntry(val label: String, val pkg: String)
+    private class Row(val label: String, val pkg: String)
+
+    private class Holder(val icon: ImageView, val title: TextView, val sub: TextView, val badge: TextView)
+
+    private var all: List<Row> = emptyList()
+    private var shown: List<Row> = emptyList()
+    private var slots: Map<Int, String> = emptyMap()
+    private val icons = HashMap<String, Drawable?>()
+    private var query = ""
+
+    private val adapter = object : BaseAdapter() {
+        override fun getCount() = shown.size
+        override fun getItem(position: Int) = shown[position]
+        override fun getItemId(position: Int) = position.toLong()
+
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val ctx = parent.context
+            val holder: Holder
+            val view: View
+            if (convertView == null) {
+                val icon = ImageView(ctx).apply {
+                    layoutParams = LinearLayout.LayoutParams(Ui.dp(ctx, 44), Ui.dp(ctx, 44))
+                }
+                val title = Ui.text(ctx, "", 16f, Ui.TEXT, bold = true)
+                val sub = Ui.text(ctx, "", 12f, Ui.MUTED)
+                val texts = LinearLayout(ctx).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                        .apply { marginStart = Ui.dp(ctx, 12) }
+                    addView(title)
+                    addView(sub)
+                }
+                val badge = Ui.text(ctx, "", 11f, Ui.GOOD, bold = true).apply {
+                    background = Ui.rounded(ctx, Ui.CARD_HI, 10)
+                    setPadding(Ui.dp(ctx, 8), Ui.dp(ctx, 3), Ui.dp(ctx, 8), Ui.dp(ctx, 3))
+                }
+                val row = LinearLayout(ctx).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    background = Ui.rounded(ctx, Ui.CARD, 16)
+                    val p = Ui.dp(ctx, 12)
+                    setPadding(p, p, p, p)
+                    addView(icon)
+                    addView(texts)
+                    addView(badge)
+                }
+                // ListView needs a wrapper to keep a gap between cards.
+                view = LinearLayout(ctx).apply {
+                    setPadding(0, 0, 0, Ui.dp(ctx, 8))
+                    addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+                }
+                holder = Holder(icon, title, sub, badge)
+                view.tag = holder
+            } else {
+                view = convertView
+                holder = convertView.tag as Holder
+            }
+
+            val row = shown[position]
+            holder.title.text = row.label
+            holder.icon.setImageDrawable(icons.getOrPut(row.pkg) {
+                try { packageManager.getApplicationIcon(row.pkg) } catch (_: Exception) { null }
+            })
+            val slot = slots.entries.firstOrNull { it.value == row.pkg }?.key
+            if (slot != null) {
+                val gen = SettingsStore.load(ctx, row.pkg).generation
+                holder.sub.text = "Identity #${gen + 1}"
+                holder.badge.text = "Slot ${slot + 1}"
+                holder.badge.visibility = View.VISIBLE
+            } else {
+                holder.sub.text = row.pkg
+                holder.badge.visibility = View.GONE
+            }
+            return view
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val header = TextView(this).apply {
-            text = "PHANTOM 0.0.4\nTap an app to run it inside PHANTOM."
-            textSize = 16f
+        val title = Ui.text(this, "PHANTOM", 28f, Ui.TEXT, bold = true)
+        val subtitle = Ui.text(this, "Run apps in a private space with fake identifiers.", 13f, Ui.MUTED)
+        val logButton = Ui.button(this, "Log") { startActivity(Intent(this, LogActivity::class.java)) }
+        val top = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            val texts = LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                addView(title)
+                addView(subtitle)
+            }
+            addView(texts)
+            addView(logButton)
         }
-        val logButton = Button(this).apply {
-            text = "Log"
-            setOnClickListener { startActivity(Intent(context, LogActivity::class.java)) }
+
+        val search = EditText(this).apply {
+            hint = "Search apps"
+            setHintTextColor(Ui.MUTED)
+            setTextColor(Ui.TEXT)
+            inputType = InputType.TYPE_CLASS_TEXT
+            background = Ui.rounded(context, Ui.CARD, 14)
+            setPadding(Ui.dp(context, 16), Ui.dp(context, 12), Ui.dp(context, 16), Ui.dp(context, 12))
+            addTextChangedListener(object : TextWatcher {
+                override fun afterTextChanged(s: Editable?) {
+                    query = s?.toString().orEmpty()
+                    applyFilter()
+                }
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            })
         }
-        val list = ListView(this)
+
+        val list = ListView(this).apply {
+            divider = null
+            dividerHeight = 0
+            this.adapter = this@MainActivity.adapter
+            setOnItemClickListener { _, _, position, _ ->
+                startActivity(Intent(context, AppDetailActivity::class.java).putExtra("pkg", shown[position].pkg))
+            }
+        }
+
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            addView(header)
-            addView(logButton)
+            setBackgroundColor(Ui.BG)
+            addView(top)
+            addView(Ui.fullWidth(context, search, 12))
+            addView(Ui.gap(context, 12))
             addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
-            setOnApplyWindowInsetsListener { v, insets ->
-                val bars = insets.getInsets(WindowInsets.Type.systemBars())
-                val pad = (16 * resources.displayMetrics.density).toInt()
-                v.setPadding(bars.left + pad, bars.top + pad, bars.right + pad, bars.bottom + pad)
-                insets
-            }
         }
+        Ui.applyInsets(root)
         setContentView(root)
 
-        val apps = loadApps()
-        list.adapter = object : ArrayAdapter<AppEntry>(
-            this, android.R.layout.simple_list_item_2, android.R.id.text1, apps,
-        ) {
-            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-                val v = super.getView(position, convertView, parent)
-                val e = getItem(position)!!
-                v.findViewById<TextView>(android.R.id.text1).text = e.label
-                v.findViewById<TextView>(android.R.id.text2).text = e.pkg
-                return v
-            }
-        }
-        list.setOnItemClickListener { _, _, position, _ -> launch(apps[position]) }
+        all = loadApps()
+        applyFilter()
     }
 
-    private fun loadApps(): List<AppEntry> {
+    override fun onResume() {
+        super.onResume()
+        slots = SlotTable.all(this)
+        adapter.notifyDataSetChanged()
+    }
+
+    private fun applyFilter() {
+        val q = query.trim().lowercase()
+        shown = if (q.isEmpty()) all else all.filter { it.label.lowercase().contains(q) || it.pkg.contains(q) }
+        adapter.notifyDataSetChanged()
+    }
+
+    private fun loadApps(): List<Row> {
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
         return packageManager.queryIntentActivities(intent, 0)
-            .map { AppEntry(it.loadLabel(packageManager).toString(), it.activityInfo.packageName) }
+            .map { Row(it.loadLabel(packageManager).toString(), it.activityInfo.packageName) }
             .filter { it.pkg != packageName }
             .distinctBy { it.pkg }
             .sortedBy { it.label.lowercase() }
-    }
-
-    private fun launch(app: AppEntry) {
-        val spec = GuestResolver.resolve(this, app.pkg)
-        val launcher = spec?.launcherActivity
-        if (spec == null || launcher == null) {
-            Toast.makeText(this, "Cannot read ${app.label}", Toast.LENGTH_LONG).show()
-            return
-        }
-        val slot = SlotTable.assign(this, app.pkg)
-        if (slot == null) {
-            Toast.makeText(this, "All ${Guests.SLOTS} guest slots are used", Toast.LENGTH_LONG).show()
-            return
-        }
-        val fake = IdentityStore.fakeAndroidId(this, app.pkg)
-        PhantomLog.append(this, "launch ${app.pkg} in slot $slot, fake android_id $fake")
-        val intent = Intent().setClassName(packageName, Guests.stubClassName(slot))
-            .putExtra(Guests.EXTRA_GUEST_CLASS, launcher)
-        startActivity(intent)
     }
 }

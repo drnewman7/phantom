@@ -23,6 +23,6 @@ object IdentityStore {
         return bytes
     }
 
-    fun fakeAndroidId(context: Context, guestPackage: String): String =
-        FakeIdentity.androidId(installSecret(context), guestPackage)
+    fun fakeAndroidId(context: Context, guestPackage: String, generation: Int): String =
+        FakeIdentity.androidId(installSecret(context), FakeIdentity.guestKey(guestPackage, generation))
 }

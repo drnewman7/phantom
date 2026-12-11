@@ -42,5 +42,13 @@ object SlotTable {
     }
 
     @Synchronized
+    fun release(context: Context, pkg: String) {
+        val map = load(context)
+        if (map.values.removeAll { it == pkg }) {
+            file(context).writeText(map.entries.joinToString("\n") { "${it.key}=${it.value}" })
+        }
+    }
+
+    @Synchronized
     fun all(context: Context): Map<Int, String> = load(context)
 }

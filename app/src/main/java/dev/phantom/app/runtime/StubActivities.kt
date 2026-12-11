@@ -16,8 +16,8 @@ abstract class StubBase : Activity() {
         super.onCreate(savedInstanceState)
         PhantomLog.append(this, "${javaClass.simpleName} itself was created: guest swap did NOT happen")
         val view = TextView(this).apply {
-            text = "Stub reached.\nThe guest Activity was not swapped in.\nOpen PHANTOM > Log."
-            textSize = 16f
+            text = "Could not start this app inside PHANTOM.\n\n" + PhantomLog.tail(context, 14)
+            textSize = 12f
             typeface = Typeface.MONOSPACE
             setOnApplyWindowInsetsListener { v, insets ->
                 val bars = insets.getInsets(WindowInsets.Type.systemBars())

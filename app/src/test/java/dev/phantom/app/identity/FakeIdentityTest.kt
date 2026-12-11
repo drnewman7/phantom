@@ -38,4 +38,11 @@ class FakeIdentityTest {
     fun shortSecretRejected() {
         FakeIdentity.androidId(ByteArray(4), "com.example.app")
     }
+
+    @Test fun newGenerationGivesNewId() {
+        val first = FakeIdentity.androidId(secret, FakeIdentity.guestKey("com.example.app", 0))
+        val second = FakeIdentity.androidId(secret, FakeIdentity.guestKey("com.example.app", 1))
+        assertNotEquals(first, second)
+        assertEquals(first, FakeIdentity.androidId(secret, "com.example.app"))
+    }
 }

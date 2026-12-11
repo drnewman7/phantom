@@ -12,6 +12,7 @@
     <application
         android:name=".PhantomApp"
         android:label="PHANTOM"
+        android:theme="@style/Theme.Phantom"
         android:allowBackup="false">
         <activity
             android:name=".MainActivity"
@@ -21,6 +22,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".AppDetailActivity" android:exported="false" />
         <activity android:name=".LogActivity" android:exported="false" />
 
         <!-- Guest slots. Each runs in its own process; the guest Activity is swapped in at launch. -->

@@ -25,15 +25,20 @@ class PhantomInstrumentation(
             if (guestClass != null && rt != null) {
                 PhantomLog.append(context, "swapping $className for $guestClass (${rt.spec.packageName})")
                 try {
-                    rt.ensureApplication()
+                    try {
+                        rt.ensureApplication()
+                    } catch (t: Throwable) {
+                        PhantomLog.append(context, "guest Application FAILED (continuing): " + PhantomLog.describe(t))
+                    }
+                    val activity = rt.classLoader.loadClass(guestClass)
+                        .getDeclaredConstructor()
+                        .newInstance() as Activity
+                    PhantomLog.append(context, "guest activity created")
+                    return activity
                 } catch (t: Throwable) {
-                    PhantomLog.append(context, "guest Application FAILED (continuing): $t")
+                    PhantomLog.append(context, "guest start FAILED: " + PhantomLog.describe(t))
+                    // Fall through to the stub, which shows the error instead of crashing.
                 }
-                val activity = rt.classLoader.loadClass(guestClass)
-                    .getDeclaredConstructor()
-                    .newInstance() as Activity
-                PhantomLog.append(context, "guest activity created")
-                return activity
             }
             PhantomLog.append(context, "swap skipped: guestClass=$guestClass runtime=${rt != null}")
         }
