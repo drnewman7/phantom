@@ -54,14 +54,14 @@ class MainActivity : Activity() {
                     addView(sub)
                 }
                 val badge = Ui.text(ctx, "", 11f, Ui.GOOD, bold = true).apply {
-                    background = Ui.rounded(ctx, Ui.CARD_HI, 10)
+                    background = Ui.glass(ctx, 12, 1.2f)
                     setPadding(Ui.dp(ctx, 8), Ui.dp(ctx, 3), Ui.dp(ctx, 8), Ui.dp(ctx, 3))
                 }
                 val row = LinearLayout(ctx).apply {
                     orientation = LinearLayout.HORIZONTAL
                     gravity = Gravity.CENTER_VERTICAL
-                    background = Ui.rounded(ctx, Ui.CARD, 16)
-                    val p = Ui.dp(ctx, 12)
+                    background = Ui.glass(ctx, 20)
+                    val p = Ui.dp(ctx, 14)
                     setPadding(p, p, p, p)
                     addView(icon)
                     addView(texts)
@@ -71,6 +71,7 @@ class MainActivity : Activity() {
                 view = LinearLayout(ctx).apply {
                     setPadding(0, 0, 0, Ui.dp(ctx, 8))
                     addView(row, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
+                    Motion.pressable(row)
                 }
                 holder = Holder(icon, title, sub, badge)
                 view.tag = holder
@@ -102,7 +103,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         val title = Ui.text(this, "PHANTOM", 28f, Ui.TEXT, bold = true)
-        val subtitle = Ui.text(this, "Run apps in a private space with fake identifiers.", 13f, Ui.MUTED)
+        val subtitle = Ui.text(this, "Run apps in a private space.", 13f, Ui.MUTED)
         val logButton = Ui.button(this, "Log") { startActivity(Intent(this, LogActivity::class.java)) }
         val top = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -122,8 +123,8 @@ class MainActivity : Activity() {
             setHintTextColor(Ui.MUTED)
             setTextColor(Ui.TEXT)
             inputType = InputType.TYPE_CLASS_TEXT
-            background = Ui.rounded(context, Ui.CARD, 14)
-            setPadding(Ui.dp(context, 16), Ui.dp(context, 12), Ui.dp(context, 16), Ui.dp(context, 12))
+            background = Ui.glass(context, 18)
+            setPadding(Ui.dp(context, 18), Ui.dp(context, 13), Ui.dp(context, 18), Ui.dp(context, 13))
             addTextChangedListener(object : TextWatcher {
                 override fun afterTextChanged(s: Editable?) {
                     query = s?.toString().orEmpty()
@@ -145,14 +146,13 @@ class MainActivity : Activity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Ui.BG)
             addView(top)
-            addView(Ui.fullWidth(context, search, 12))
-            addView(Ui.gap(context, 12))
+            addView(Ui.fullWidth(context, search, 14))
+            addView(Ui.gap(context, 14))
             addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         }
-        Ui.applyInsets(root)
-        setContentView(root)
+        setContentView(Ui.screen(this, root))
+        Motion.rise(listOf(top, search, list))
 
         all = loadApps()
         applyFilter()

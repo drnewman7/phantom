@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.Phantom" parent="android:Theme.DeviceDefault.NoActionBar">
-        <item name="android:windowBackground">#0E1116</item>
+        <item name="android:windowBackground">#07090E</item>
         <item name="android:colorAccent">#7C5CFF</item>
     </style>
 </resources>

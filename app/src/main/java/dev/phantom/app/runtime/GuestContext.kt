@@ -1,7 +1,11 @@
 package dev.phantom.app.runtime
 
 import android.content.Context
+import android.content.ComponentName
 import android.content.ContextWrapper
+import android.content.Intent
+import android.content.ServiceConnection
+import android.os.Bundle
 import android.content.SharedPreferences
 import android.content.pm.ApplicationInfo
 import android.content.res.AssetManager
@@ -11,6 +15,7 @@ import android.database.sqlite.SQLiteDatabase
 import java.io.File
 import java.io.FileInputStream
 import java.io.FileOutputStream
+import java.util.concurrent.Executor
 
 /**
  * What the guest app sees as "its" Context: its own package name, resources and class loader,
@@ -64,4 +69,41 @@ class GuestContext(base: Context, private val rt: GuestRuntime) : ContextWrapper
 
     override fun getSharedPreferences(name: String?, mode: Int): SharedPreferences =
         baseContext.getSharedPreferences("phantom_${rt.spec.packageName}_$name", mode)
+
+    // ---- Keep the guest's own screens and services inside PHANTOM ----
+
+    private fun forActivity(intent: Intent): Intent {
+        val redirected = rt.redirect(intent) ?: return intent
+        return redirected.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+
+    override fun startActivity(intent: Intent) = super.startActivity(forActivity(intent))
+    override fun startActivity(intent: Intent, options: Bundle?) = super.startActivity(forActivity(intent), options)
+
+    override fun startService(service: Intent): ComponentName? = rt.services.start(service) ?: super.startService(service)
+    override fun startForegroundService(service: Intent): ComponentName? =
+        rt.services.start(service) ?: super.startForegroundService(service)
+    override fun stopService(name: Intent): Boolean =
+        if (rt.services.target(name) != null) rt.services.stop(name) else super.stopService(name)
+
+    override fun bindService(service: Intent, conn: ServiceConnection, flags: Int): Boolean =
+        if (rt.services.target(service) != null) rt.services.bind(service, conn) else super.bindService(service, conn, flags)
+
+    override fun bindService(service: Intent, flags: Int, executor: Executor, conn: ServiceConnection): Boolean =
+        if (rt.services.target(service) != null) rt.services.bind(service, conn)
+        else super.bindService(service, flags, executor, conn)
+
+    override fun unbindService(conn: ServiceConnection) {
+        if (!rt.services.unbind(conn)) super.unbindService(conn)
+    }
+
+    // ---- Virtual permission manager ----
+
+    override fun checkSelfPermission(permission: String): Int =
+        if (PermissionGroups.isDenied(rt.settings, permission)) PermissionGroups.deniedResult()
+        else super.checkSelfPermission(permission)
+
+    override fun checkPermission(permission: String, pid: Int, uid: Int): Int =
+        if (PermissionGroups.isDenied(rt.settings, permission)) PermissionGroups.deniedResult()
+        else super.checkPermission(permission, pid, uid)
 }

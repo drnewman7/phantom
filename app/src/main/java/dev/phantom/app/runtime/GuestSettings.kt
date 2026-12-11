@@ -11,6 +11,7 @@ class GuestSettings(
     var hidePackages: Boolean = true,
     var spoofDevice: Boolean = false,
     var deviceProfile: String = "auto",
+    val allowedGroups: MutableSet<String> = mutableSetOf(),
 )
 
 object SettingsStore {
@@ -31,6 +32,7 @@ object SettingsStore {
             s.hidePackages = p.getProperty("hidePackages") != "false"
             s.spoofDevice = p.getProperty("spoofDevice") == "true"
             s.deviceProfile = p.getProperty("deviceProfile") ?: "auto"
+            p.getProperty("allow")?.split(",")?.filter { it.isNotBlank() }?.let { s.allowedGroups.addAll(it) }
         } catch (_: Exception) {
         }
         return s
@@ -44,6 +46,7 @@ object SettingsStore {
         p.setProperty("hidePackages", s.hidePackages.toString())
         p.setProperty("spoofDevice", s.spoofDevice.toString())
         p.setProperty("deviceProfile", s.deviceProfile)
+        p.setProperty("allow", s.allowedGroups.sorted().joinToString(","))
         val tmp = File(context.filesDir, "settings/$pkg.tmp")
         file(context, pkg) // make sure the folder exists
         tmp.outputStream().use { p.store(it, null) }

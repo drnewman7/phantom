@@ -1,26 +1,47 @@
 package dev.phantom.app.runtime
 
 import android.app.Application
+import android.content.ComponentName
+import android.content.ContentProvider
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.res.Resources
-import dalvik.system.PathClassLoader
 import android.os.Build
+import dalvik.system.PathClassLoader
 import java.io.File
 
-/** One per guest process: the loaded guest code, resources and (lazily) its Application. */
+/** One per guest process: the loaded guest code, resources, services and (lazily) its Application. */
 class GuestRuntime(
     val host: Context,
     val spec: GuestSpec,
     val classLoader: ClassLoader,
     val resources: Resources,
+    val settings: GuestSettings,
+    val slot: Int,
 ) {
     val dataRoot: File = File(host.filesDir, "phantom/guests/${spec.packageName}").apply { mkdirs() }
+    val services = ServiceHost(this)
+    private val providers = mutableListOf<ContentProvider>()
 
     @Volatile
     var application: Application? = null
 
-    /** Creates the guest's own Application object once and runs its onCreate. */
+    /**
+     * If [intent] points at one of the guest's own screens, returns a copy that opens it through
+     * this slot's stub (so it stays inside PHANTOM). Otherwise null.
+     */
+    fun redirect(intent: Intent): Intent? {
+        val cn = intent.component ?: return null
+        if (cn.packageName != spec.packageName) return null
+        return Intent(intent)
+            .setComponent(ComponentName(host.packageName, Guests.stubClassName(slot)))
+            .setPackage(null)
+            .putExtra(Guests.EXTRA_GUEST_CLASS, cn.className)
+    }
+
+    /** Creates the guest's own Application once: providers first, then Application.onCreate. */
     @Synchronized
     fun ensureApplication(): Application {
         application?.let { return it }
@@ -32,9 +53,35 @@ class GuestRuntime(
         attach.invoke(app, GuestContext(host, this))
         application = app
         PhantomLog.append(host, "guest Application created: ${app.javaClass.name}")
+        installProviders()
         app.onCreate()
         PhantomLog.append(host, "guest Application.onCreate done")
         return app
+    }
+
+    private fun installProviders() {
+        val infos = try {
+            host.packageManager.getPackageInfo(
+                spec.packageName,
+                PackageManager.PackageInfoFlags.of(PackageManager.GET_PROVIDERS.toLong()),
+            ).providers
+        } catch (t: Throwable) {
+            PhantomLog.append(host, "provider list failed: $t")
+            null
+        } ?: return
+        var ok = 0
+        for (info in infos) {
+            if (!info.enabled) continue
+            try {
+                val p = classLoader.loadClass(info.name).getDeclaredConstructor().newInstance() as ContentProvider
+                p.attachInfo(GuestContext(host, this), info)
+                providers += p
+                ok++
+            } catch (t: Throwable) {
+                PhantomLog.append(host, "provider ${info.name} failed: " + PhantomLog.describe(t).lines().take(2).joinToString(" | "))
+            }
+        }
+        PhantomLog.append(host, "providers started: $ok of ${infos.size}")
     }
 
     companion object {
@@ -50,7 +97,8 @@ class GuestRuntime(
             val hostLoader = host.classLoader
             val loader = createLoader(spec, hostLoader.parent ?: hostLoader)
             val resources = host.packageManager.getResourcesForApplication(spec.appInfo)
-            return GuestRuntime(host, spec, loader, resources).also { instance = it }
+            val settings = SettingsStore.load(host, pkg)
+            return GuestRuntime(host, spec, loader, resources, settings, slot).also { instance = it }
         }
 
         private fun createLoader(spec: GuestSpec, parent: ClassLoader): ClassLoader {

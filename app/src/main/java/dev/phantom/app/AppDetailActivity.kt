@@ -13,7 +13,11 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.Toast
+import android.content.pm.PackageManager
+import dev.phantom.app.runtime.Compat
 import dev.phantom.app.runtime.DeviceProfiles
+import dev.phantom.app.runtime.PermGroup
+import dev.phantom.app.runtime.PermissionGroups
 import dev.phantom.app.runtime.GuestControl
 import dev.phantom.app.runtime.GuestSettings
 import dev.phantom.app.runtime.IdentityStore
@@ -144,18 +148,48 @@ class AppDetailActivity : Activity() {
         }
         column.addView(data)
 
+        // Permission manager
+        val perms = Ui.card(this).apply {
+            addView(Ui.text(context, "Permissions", 16f, Ui.TEXT, bold = true))
+            addView(Ui.text(context, "Everything starts blocked. PHANTOM enforces this inside its own space.", 12f, Ui.MUTED))
+            PermissionGroups.all.forEach { g ->
+                addView(toggle(g.title, g.desc, g.id in settings.allowedGroups) { on ->
+                    if (on) {
+                        settings.allowedGroups.add(g.id)
+                    } else {
+                        settings.allowedGroups.remove(g.id)
+                    }
+                    save()
+                    if (on) requestRealPermissions(g)
+                })
+            }
+            addView(Ui.gap(context, 8))
+            addView(Ui.text(context, "Always blocked: phone, SMS, call log, accounts, body sensors.", 12f, Ui.MUTED))
+            addView(Ui.text(context, "Android shares one permission set across all apps in PHANTOM, so this is PHANTOM's own layer.", 12f, Ui.MUTED))
+        }
+        column.addView(perms)
+
+        // Compatibility report
+        val compat = Ui.card(this).apply {
+            addView(Ui.text(context, "Compatibility", 16f, Ui.TEXT, bold = true))
+            Compat.report(this@AppDetailActivity, pkg).forEach { addView(Ui.text(context, it, 12f, Ui.MUTED)) }
+        }
+        column.addView(compat)
+
         // Network card (honest placeholder)
         column.addView(Ui.card(this).apply {
             addView(Ui.text(context, "Network", 16f, Ui.TEXT, bold = true))
             addView(Ui.text(context, "Proxy and VPN per app are planned and not built yet.", 12f, Ui.MUTED))
         })
 
-        val scroll = ScrollView(this).apply {
-            setBackgroundColor(Ui.BG)
-            addView(column)
-        }
-        Ui.applyInsets(scroll)
-        setContentView(scroll)
+        val scroll = ScrollView(this).apply { addView(column) }
+        setContentView(Ui.screen(this, scroll))
+        Motion.rise((0 until column.childCount).map { column.getChildAt(it) })
+    }
+
+    private fun requestRealPermissions(g: PermGroup) {
+        val missing = g.perms.filter { checkSelfPermission(it) != PackageManager.PERMISSION_GRANTED }
+        if (missing.isNotEmpty()) requestPermissions(missing.toTypedArray(), 1)
     }
 
     private fun toggle(title: String, desc: String, checked: Boolean, onChange: (Boolean) -> Unit): LinearLayout {
@@ -173,6 +207,11 @@ class AppDetailActivity : Activity() {
             addView(texts)
             addView(Switch(ctx).apply {
                 isChecked = checked
+                thumbTintList = android.content.res.ColorStateList.valueOf(Ui.TEXT)
+                trackTintList = android.content.res.ColorStateList(
+                    arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                    intArrayOf(Ui.ACCENT, 0x55FFFFFF),
+                )
                 setOnCheckedChangeListener { _, value -> onChange(value) }
             })
         }

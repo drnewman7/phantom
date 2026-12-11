@@ -5,6 +5,12 @@ import android.app.Instrumentation
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.content.pm.PackageManager
+import java.lang.reflect.InvocationTargetException
+import java.lang.reflect.Method
 import android.os.PersistableBundle
 
 /**
@@ -59,5 +65,69 @@ class PhantomInstrumentation(
         val rt = GuestRuntime.get(context) ?: return
         if (activity.javaClass.classLoader !== rt.classLoader) return
         PhantomLog.append(context, "context swap: " + Hooks.swapActivityContext(activity, rt))
+    }
+
+    // ---- Screen navigation inside the guest ----
+    // Activity.startActivityForResult calls these (hidden) methods by name, so defining them here
+    // lets PHANTOM redirect the guest's own screens to its stub, and answer permission prompts.
+
+    private val execForActivity: Method? by lazy {
+        findExec(Activity::class.java)
+    }
+    private val execForString: Method? by lazy {
+        findExec(String::class.java)
+    }
+
+    private fun findExec(targetType: Class<*>): Method? =
+        try {
+            Instrumentation::class.java.getDeclaredMethod(
+                "execStartActivity",
+                Context::class.java, IBinder::class.java, IBinder::class.java,
+                targetType, Intent::class.java, Int::class.javaPrimitiveType!!, Bundle::class.java,
+            ).apply { isAccessible = true }
+        } catch (t: Throwable) {
+            PhantomLog.append(context, "execStartActivity(${targetType.simpleName}) not reachable: $t")
+            null
+        }
+
+    private fun rewrite(intent: Intent): Intent = GuestRuntime.get(context)?.redirect(intent) ?: intent
+
+    private fun callBase(m: Method?, vararg args: Any?): Instrumentation.ActivityResult? {
+        val method = m ?: throw IllegalStateException("execStartActivity is not reachable on this Android version")
+        try {
+            return method.invoke(base, *args) as Instrumentation.ActivityResult?
+        } catch (e: InvocationTargetException) {
+            throw e.targetException
+        }
+    }
+
+    fun execStartActivity(
+        who: Context, contextThread: IBinder, token: IBinder, target: Activity?,
+        intent: Intent, requestCode: Int, options: Bundle?,
+    ): Instrumentation.ActivityResult? =
+        callBase(execForActivity, who, contextThread, token, target, rewrite(intent), requestCode, options)
+
+    fun execStartActivity(
+        who: Context, contextThread: IBinder, token: IBinder, target: String?,
+        intent: Intent, requestCode: Int, options: Bundle?,
+    ): Instrumentation.ActivityResult? {
+        // Permission prompts: answer "denied" ourselves when this guest is not allowed the permission.
+        if (intent.action == "android.content.pm.action.REQUEST_PERMISSIONS") {
+            val rt = GuestRuntime.get(context)
+            val names = intent.getStringArrayExtra("android.content.pm.extra.REQUEST_PERMISSIONS_NAMES")
+            val activity = who as? Activity
+            if (rt != null && names != null && activity != null &&
+                names.all { PermissionGroups.isDenied(rt.settings, it) }
+            ) {
+                PhantomLog.append(context, "permission request denied by PHANTOM: ${names.joinToString()}")
+                Handler(Looper.getMainLooper()).post {
+                    activity.onRequestPermissionsResult(
+                        requestCode, names, IntArray(names.size) { PackageManager.PERMISSION_DENIED },
+                    )
+                }
+                return null
+            }
+        }
+        return callBase(execForString, who, contextThread, token, target, rewrite(intent), requestCode, options)
     }
 }

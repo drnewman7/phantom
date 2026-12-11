@@ -7,21 +7,25 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 
-/** Small helpers so every screen shares one look. */
+/** Shared building blocks so every screen has the same glass look. */
 object Ui {
-    const val BG = 0xFF0E1116.toInt()
-    const val CARD = 0xFF1A1F27.toInt()
-    const val CARD_HI = 0xFF242B36.toInt()
-    const val TEXT = 0xFFE8EAED.toInt()
-    const val MUTED = 0xFF9AA0A6.toInt()
-    const val ACCENT = 0xFF7C5CFF.toInt()
-    const val GOOD = 0xFF4CD08B.toInt()
-    const val DANGER = 0xFFFF6B6B.toInt()
+    const val BG = 0xFF07090E.toInt()
+    const val CARD = 0x26FFFFFF
+    const val CARD_HI = 0x3AFFFFFF
+    const val TEXT = 0xFFF2F4F8.toInt()
+    const val MUTED = 0xFFA9B0BF.toInt()
+    const val ACCENT = 0xFF9B82FF.toInt()
+    const val GOOD = 0xFF5BE3A0.toInt()
+    const val DANGER = 0xFFFF7B7B.toInt()
 
     fun dp(context: Context, v: Int): Int = (v * context.resources.displayMetrics.density).toInt()
+
+    fun glass(context: Context, radiusDp: Int = 20, strength: Float = 1f) =
+        GlassDrawable(dp(context, radiusDp).toFloat(), strength)
 
     fun rounded(context: Context, color: Int, radiusDp: Int = 16) = GradientDrawable().apply {
         setColor(color)
@@ -42,21 +46,30 @@ object Ui {
             text = label
             isAllCaps = false
             stateListAnimator = null
+            textSize = 15f
             setTextColor(if (danger) DANGER else TEXT)
-            background = rounded(context, if (primary) ACCENT else CARD_HI, 14)
-            setPadding(dp(context, 16), dp(context, 12), dp(context, 16), dp(context, 12))
+            background = if (primary) {
+                GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, intArrayOf(0xFF8F6BFF.toInt(), 0xFF3F8CFF.toInt())).apply {
+                    cornerRadius = dp(context, 16).toFloat()
+                    setStroke(dp(context, 1), 0x66FFFFFF)
+                }
+            } else {
+                glass(context, 16)
+            }
+            setPadding(dp(context, 16), dp(context, 13), dp(context, 16), dp(context, 13))
             setOnClickListener { onClick() }
+            Motion.pressable(this)
         }
 
     fun card(context: Context): LinearLayout = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
-        background = rounded(context, CARD, 18)
-        val p = dp(context, 16)
+        background = glass(context, 22)
+        val p = dp(context, 18)
         setPadding(p, p, p, p)
         layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
-        ).apply { bottomMargin = dp(context, 12) }
+        ).apply { bottomMargin = dp(context, 14) }
     }
 
     fun gap(context: Context, dpHeight: Int) = View(context).apply {
@@ -70,7 +83,15 @@ object Ui {
         ).apply { topMargin = dp(context, topDp) }
     }
 
-    /** Keeps content clear of the status bar and navigation bar. */
+    /** Puts [content] over the animated glass backdrop and keeps it clear of the system bars. */
+    fun screen(context: Context, content: View): FrameLayout {
+        applyInsets(content)
+        return FrameLayout(context).apply {
+            addView(GlassBackground(context), FrameLayout.LayoutParams(-1, -1))
+            addView(content, FrameLayout.LayoutParams(-1, -1))
+        }
+    }
+
     fun applyInsets(view: View, extraDp: Int = 16) {
         view.setOnApplyWindowInsetsListener { v, insets ->
             val bars = insets.getInsets(WindowInsets.Type.systemBars())

@@ -3,10 +3,7 @@ package dev.phantom.app
 import android.app.Activity
 import android.content.ClipData
 import android.content.ClipboardManager
-import android.graphics.Typeface
 import android.os.Bundle
-import android.view.WindowInsets
-import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -18,40 +15,20 @@ class LogActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        logView = TextView(this).apply {
-            textSize = 12f
-            typeface = Typeface.MONOSPACE
-            setTextIsSelectable(true)
+        logView = Ui.text(this, "", 12f, Ui.TEXT, mono = true).apply { setTextIsSelectable(true) }
+        val copy = Ui.button(this, "Copy log", primary = true) {
+            getSystemService(ClipboardManager::class.java)
+                .setPrimaryClip(ClipData.newPlainText("phantom-log", PhantomLog.read(this)))
+            Toast.makeText(this, "Copied", Toast.LENGTH_SHORT).show()
         }
-        val copy = Button(this).apply {
-            text = "Copy log"
-            setOnClickListener {
-                getSystemService(ClipboardManager::class.java)
-                    .setPrimaryClip(ClipData.newPlainText("phantom-log", PhantomLog.read(context)))
-                Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
-            }
-        }
-        val clear = Button(this).apply {
-            text = "Clear log"
-            setOnClickListener { PhantomLog.clear(context); refresh() }
-        }
+        val clear = Ui.button(this, "Clear log") { PhantomLog.clear(this); refresh() }
         val column = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            addView(copy)
-            addView(clear)
-            addView(logView)
+            addView(Ui.fullWidth(context, copy))
+            addView(Ui.fullWidth(context, clear, 8))
+            addView(Ui.fullWidth(context, Ui.card(context).apply { addView(logView) }, 12))
         }
-        setContentView(
-            ScrollView(this).apply {
-                addView(column)
-                setOnApplyWindowInsetsListener { v, insets ->
-                    val bars = insets.getInsets(WindowInsets.Type.systemBars())
-                    val pad = (16 * resources.displayMetrics.density).toInt()
-                    v.setPadding(bars.left + pad, bars.top + pad, bars.right + pad, bars.bottom + pad)
-                    insets
-                }
-            },
-        )
+        setContentView(Ui.screen(this, ScrollView(this).apply { addView(column) }))
     }
 
     override fun onResume() {
