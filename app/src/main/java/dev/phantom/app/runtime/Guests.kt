@@ -1,13 +1,14 @@
 package dev.phantom.app.runtime
 
-/** Spike constants. Phase 3 supports exactly one hard-coded sample guest. */
 object Guests {
-    const val SAMPLE_PACKAGE = "dev.phantom.guest"
-    const val SAMPLE_ACTIVITY = "dev.phantom.guest.GuestActivity"
+    const val SLOTS = 4
+    const val STUB_PREFIX = "dev.phantom.app.runtime.StubActivity"
 
-    const val EXTRA_GUEST_PACKAGE = "dev.phantom.extra.GUEST_PACKAGE"
     const val EXTRA_GUEST_CLASS = "dev.phantom.extra.GUEST_CLASS"
 
-    /** Process suffix declared in the manifest for the first stub slot. */
-    const val SLOT0_PROCESS_SUFFIX = ":g0"
+    fun stubClassName(slot: Int) = STUB_PREFIX + slot
+
+    /** Slot number from a process name like "dev.phantom.app:g2", or null for the main process. */
+    fun slotOfProcess(processName: String): Int? =
+        Regex(":g(\\d+)$").find(processName)?.groupValues?.get(1)?.toIntOrNull()
 }

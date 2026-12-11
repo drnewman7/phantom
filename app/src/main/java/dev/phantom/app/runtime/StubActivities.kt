@@ -7,17 +7,16 @@ import android.view.WindowInsets
 import android.widget.TextView
 
 /**
- * Manifest placeholder that runs in the ":g0" process.
- *
- * When the hooks work, Android asks for this class but PhantomInstrumentation hands back the
+ * Manifest placeholders, one per guest slot, each in its own process (":g0".. ":g3").
+ * When the hooks work, Android asks for one of these but PhantomInstrumentation returns the
  * guest's Activity instead, so this code never runs. If you see this screen, the swap failed.
  */
-class StubActivity0 : Activity() {
+abstract class StubBase : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        PhantomLog.append(this, "StubActivity0 itself was created: guest swap did NOT happen")
+        PhantomLog.append(this, "${javaClass.simpleName} itself was created: guest swap did NOT happen")
         val view = TextView(this).apply {
-            text = "Stub reached.\nThe guest Activity was not swapped in.\nOpen PHANTOM and check the log."
+            text = "Stub reached.\nThe guest Activity was not swapped in.\nOpen PHANTOM > Log."
             textSize = 16f
             typeface = Typeface.MONOSPACE
             setOnApplyWindowInsetsListener { v, insets ->
@@ -30,3 +29,8 @@ class StubActivity0 : Activity() {
         setContentView(view)
     }
 }
+
+class StubActivity0 : StubBase()
+class StubActivity1 : StubBase()
+class StubActivity2 : StubBase()
+class StubActivity3 : StubBase()

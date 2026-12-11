@@ -4,7 +4,14 @@ package dev.phantom.app.runtime
 
 import android.annotation.SuppressLint
 import android.app.Instrumentation
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.pm.ApplicationInfo
+import android.content.pm.PackageInfo
+import android.content.ComponentName
+import android.content.pm.PackageManager
+import android.view.ContextThemeWrapper
 import android.os.Bundle
 import java.lang.reflect.InvocationHandler
 import java.lang.reflect.InvocationTargetException
@@ -89,5 +96,98 @@ object Hooks {
             it.name + "(" + it.parameterTypes.joinToString("|") { p -> p.simpleName } + ")"
         }
         return "fields[$fields] methods[$methods]".take(1200)
+    }
+
+    /**
+     * Give a freshly created guest Activity the guest's context: its own package name, resources,
+     * theme and data folder. Each step is tried on its own so the log shows exactly what worked.
+     */
+    fun swapActivityContext(activity: Activity, rt: GuestRuntime): String {
+        val steps = StringBuilder()
+        fun step(name: String, block: () -> Unit) {
+            try {
+                block()
+                steps.append(name).append("=ok ")
+            } catch (t: Throwable) {
+                steps.append(name).append("=FAILED(").append(t.javaClass.simpleName).append(") ")
+            }
+        }
+        step("base") {
+            val f = ContextWrapper::class.java.getDeclaredField("mBase").apply { isAccessible = true }
+            f.set(activity, GuestContext(f.get(activity) as Context, rt))
+        }
+        step("resources") {
+            ContextThemeWrapper::class.java.getDeclaredField("mResources")
+                .apply { isAccessible = true }.set(activity, rt.resources)
+        }
+        step("themeReset") {
+            ContextThemeWrapper::class.java.getDeclaredField("mTheme")
+                .apply { isAccessible = true }.set(activity, null)
+            ContextThemeWrapper::class.java.getDeclaredField("mInflater")
+                .apply { isAccessible = true }.set(activity, null)
+        }
+        step("theme") {
+            val info = rt.host.packageManager.getActivityInfo(
+                ComponentName(rt.spec.packageName, activity.javaClass.name),
+                PackageManager.ComponentInfoFlags.of(0),
+            )
+            val theme = if (info.theme != 0) info.theme else rt.spec.appInfo.theme
+            activity.setTheme(if (theme != 0) theme else android.R.style.Theme_DeviceDefault_Light)
+        }
+        step("application") {
+            Activity::class.java.getDeclaredField("mApplication")
+                .apply { isAccessible = true }.set(activity, rt.ensureApplication())
+        }
+        return steps.toString().trim()
+    }
+
+    /**
+     * Make the package list that the guest process sees contain only system apps and the guest
+     * itself. Works by wrapping the system package service that every PackageManager in this
+     * process talks to.
+     */
+    fun installPackageFilter(context: Context, guestPackage: String): String {
+        val atClass = Class.forName("android.app.ActivityThread")
+        val iface = Class.forName("android.content.pm.IPackageManager")
+        val field = atClass.getDeclaredField("sPackageManager").apply { isAccessible = true }
+        var original = field.get(null)
+        if (original == null) {
+            atClass.getDeclaredMethod("getPackageManager").apply { isAccessible = true }.invoke(null)
+            original = field.get(null)
+        }
+        val target: Any = original ?: return "FAILED: sPackageManager is null"
+        if (Proxy.isProxyClass(target.javaClass)) return "already installed"
+
+        fun allowed(item: Any?): Boolean {
+            val info: ApplicationInfo? = when (item) {
+                is PackageInfo -> item.applicationInfo
+                is ApplicationInfo -> item
+                else -> null
+            }
+            val pkg = (item as? PackageInfo)?.packageName ?: info?.packageName ?: return true
+            if (pkg == guestPackage) return true
+            val system = ApplicationInfo.FLAG_SYSTEM or ApplicationInfo.FLAG_UPDATED_SYSTEM_APP
+            return info != null && (info.flags and system) != 0
+        }
+
+        val handler = InvocationHandler { _, method, args ->
+            val a = args ?: emptyArray<Any?>()
+            val result = try {
+                method.invoke(target, *a)
+            } catch (e: InvocationTargetException) {
+                throw e.targetException
+            }
+            if (result != null &&
+                (method.name == "getInstalledPackages" || method.name == "getInstalledApplications")
+            ) {
+                val list = result.javaClass.getMethod("getList").invoke(result) as List<*>
+                result.javaClass.getConstructor(List::class.java).newInstance(list.filter { allowed(it) })
+            } else {
+                result
+            }
+        }
+        val proxy = Proxy.newProxyInstance(iface.classLoader, arrayOf(iface), handler)
+        field.set(null, proxy)
+        return "ok"
     }
 }

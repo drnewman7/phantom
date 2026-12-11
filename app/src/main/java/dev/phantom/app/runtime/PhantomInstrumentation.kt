@@ -4,10 +4,13 @@ import android.app.Activity
 import android.app.Instrumentation
 import android.content.Context
 import android.content.Intent
+import android.os.Bundle
+import android.os.PersistableBundle
 
 /**
  * Replaces the system's Instrumentation inside a guest process.
- * Only one job: when Android wants to create the stub Activity, build the guest's Activity instead.
+ * 1. newActivity: when Android wants a stub Activity, build the guest's Activity instead.
+ * 2. callActivityOnCreate: before the guest's onCreate, give it the guest's resources and theme.
  * Everything else behaves like the normal Instrumentation.
  */
 class PhantomInstrumentation(
@@ -16,19 +19,40 @@ class PhantomInstrumentation(
 ) : Instrumentation() {
 
     override fun newActivity(cl: ClassLoader, className: String, intent: Intent?): Activity {
-        if (className == StubActivity0::class.java.name && intent != null) {
-            val guestPackage = intent.getStringExtra(Guests.EXTRA_GUEST_PACKAGE)
+        if (className.startsWith(Guests.STUB_PREFIX) && intent != null) {
             val guestClass = intent.getStringExtra(Guests.EXTRA_GUEST_CLASS)
-            if (guestPackage != null && guestClass != null) {
-                PhantomLog.append(context, "swapping stub for $guestClass")
-                val guestLoader = GuestLoader.classLoader(context, guestPackage, cl)
-                val activity = guestLoader.loadClass(guestClass)
+            val rt = GuestRuntime.get(context)
+            if (guestClass != null && rt != null) {
+                PhantomLog.append(context, "swapping $className for $guestClass (${rt.spec.packageName})")
+                try {
+                    rt.ensureApplication()
+                } catch (t: Throwable) {
+                    PhantomLog.append(context, "guest Application FAILED (continuing): $t")
+                }
+                val activity = rt.classLoader.loadClass(guestClass)
                     .getDeclaredConstructor()
                     .newInstance() as Activity
                 PhantomLog.append(context, "guest activity created")
                 return activity
             }
+            PhantomLog.append(context, "swap skipped: guestClass=$guestClass runtime=${rt != null}")
         }
         return base.newActivity(cl, className, intent)
+    }
+
+    override fun callActivityOnCreate(activity: Activity, icicle: Bundle?) {
+        prepare(activity)
+        super.callActivityOnCreate(activity, icicle)
+    }
+
+    override fun callActivityOnCreate(activity: Activity, icicle: Bundle?, persistentState: PersistableBundle?) {
+        prepare(activity)
+        super.callActivityOnCreate(activity, icicle, persistentState)
+    }
+
+    private fun prepare(activity: Activity) {
+        val rt = GuestRuntime.get(context) ?: return
+        if (activity.javaClass.classLoader !== rt.classLoader) return
+        PhantomLog.append(context, "context swap: " + Hooks.swapActivityContext(activity, rt))
     }
 }

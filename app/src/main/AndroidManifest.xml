@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- Lets the host see the sample guest app's install state and APK path. -->
+    <!-- Lets PHANTOM list the apps that have a launcher icon, so you can pick one to run. -->
     <queries>
-        <package android:name="dev.phantom.guest" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
     </queries>
 
     <application
@@ -18,11 +21,24 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".LogActivity" android:exported="false" />
 
-        <!-- Guest slot 0. Runs in its own process; the guest Activity is swapped in at launch. -->
+        <!-- Guest slots. Each runs in its own process; the guest Activity is swapped in at launch. -->
         <activity
             android:name=".runtime.StubActivity0"
             android:process=":g0"
+            android:exported="false" />
+        <activity
+            android:name=".runtime.StubActivity1"
+            android:process=":g1"
+            android:exported="false" />
+        <activity
+            android:name=".runtime.StubActivity2"
+            android:process=":g2"
+            android:exported="false" />
+        <activity
+            android:name=".runtime.StubActivity3"
+            android:process=":g3"
             android:exported="false" />
     </application>
 </manifest>
