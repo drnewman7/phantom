@@ -82,6 +82,7 @@ object GuestControl {
         SlotTable.release(context, pkg)
         File(context.filesDir, "settings/$pkg.properties").delete()
         VirtualApps.remove(context, pkg)
+        ImportedApps.remove(context, pkg)
         PhantomLog.append(context, "removed $pkg from PHANTOM")
     }
 }

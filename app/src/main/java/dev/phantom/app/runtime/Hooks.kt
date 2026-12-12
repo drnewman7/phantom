@@ -321,4 +321,47 @@ object Hooks {
         } catch (_: Throwable) {
         }
     }
+
+    /** Makes the process look like the guest's own: process name, and the "current application". */
+    fun adoptGuestIdentity(pkg: String, app: android.app.Application?): String {
+        val out = StringBuilder()
+        try {
+            val at = Class.forName("android.app.ActivityThread")
+            val thread = at.getDeclaredMethod("currentActivityThread").apply { isAccessible = true }.invoke(null)
+            if (app == null) {
+                val bound = at.getDeclaredField("mBoundApplication").apply { isAccessible = true }.get(thread)
+                bound.javaClass.getDeclaredField("processName").apply { isAccessible = true }.set(bound, pkg)
+                out.append("processName=ok ")
+            } else {
+                at.getDeclaredField("mInitialApplication").apply { isAccessible = true }.set(thread, app)
+                out.append("currentApplication=ok ")
+            }
+        } catch (t: Throwable) {
+            out.append(if (app == null) "processName" else "currentApplication").append("=FAILED(${t.javaClass.simpleName}) ")
+        }
+        return out.toString().trim()
+    }
+
+    /**
+     * Some guest SDKs (Google's measurement library, for one) make calls Android refuses for a package
+     * that does not own this UID. Those errors surface on the main thread; keep the guest alive instead
+     * of dying from them. Anything else still crashes normally.
+     */
+    fun installCrashGuard(context: Context) {
+        android.os.Handler(android.os.Looper.getMainLooper()).post {
+            while (true) {
+                try {
+                    android.os.Looper.loop()
+                    break
+                } catch (t: Throwable) {
+                    val text = t.stackTraceToString()
+                    if (text.contains("Unknown calling package") || text.contains("com.google.android.gms")) {
+                        PhantomLog.append(context, "ignored a Google Play services error: " + t.toString().take(160))
+                    } else {
+                        throw t
+                    }
+                }
+            }
+        }
+    }
 }

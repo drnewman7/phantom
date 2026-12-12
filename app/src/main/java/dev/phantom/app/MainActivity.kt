@@ -22,6 +22,7 @@ import dev.phantom.app.runtime.GuestControl
 import dev.phantom.app.runtime.SettingsStore
 import dev.phantom.app.runtime.SlotTable
 import dev.phantom.app.runtime.VirtualApps
+import dev.phantom.app.runtime.ImportedApps
 
 class MainActivity : Activity() {
 
@@ -109,7 +110,8 @@ class MainActivity : Activity() {
         val title = Ui.text(this, "PHANTOM", 28f, Ui.TEXT, bold = true)
         val subtitle = Ui.text(this, "Run apps in a private space.", 13f, Ui.MUTED)
         val logButton = Ui.button(this, "Settings") { startActivity(Intent(this, SettingsActivity::class.java)) }
-        val installButton = Ui.button(this, "Install APK") { pickApk() }
+        val installButton = Ui.button(this, "Install APK", primary = true) { pickApk() }
+        val importButton = Ui.button(this, "Import apps") { startActivity(Intent(this, ImportActivity::class.java)) }
         val top = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -120,7 +122,6 @@ class MainActivity : Activity() {
                 addView(subtitle)
             }
             addView(texts)
-            addView(installButton)
             addView(logButton)
         }
 
@@ -170,7 +171,12 @@ class MainActivity : Activity() {
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             addView(top)
-            addView(Ui.fullWidth(context, search, 14))
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL
+                addView(importButton, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = Ui.dp(context, 8) })
+                addView(installButton, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            }.let { Ui.fullWidth(context, it, 12) })
+            addView(Ui.fullWidth(context, search, 12))
             addView(Ui.gap(context, 14))
             addView(list, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
         }
@@ -225,6 +231,8 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         slots = SlotTable.all(this)
+        all = loadApps()
+        icons.clear()
         applyFilter()
     }
 
@@ -237,10 +245,11 @@ class MainActivity : Activity() {
 
     private fun loadApps(): List<Row> {
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        val keep = VirtualApps.list(this).toSet() + ImportedApps.list(this) + SlotTable.all(this).values
         val virtual = VirtualApps.list(this).map { Row(VirtualApps.label(this, it) ?: it, it) }
         return (virtual + packageManager.queryIntentActivities(intent, 0)
             .map { Row(it.loadLabel(packageManager).toString(), it.activityInfo.packageName) })
-            .filter { it.pkg != packageName }
+            .filter { it.pkg != packageName && it.pkg in keep }
             .distinctBy { it.pkg }
             .sortedBy { it.label.lowercase() }
     }

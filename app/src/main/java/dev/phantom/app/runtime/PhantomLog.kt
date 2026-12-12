@@ -19,7 +19,7 @@ object PhantomLog {
             val f = file(context)
             if (f.exists() && f.length() > MAX_BYTES) f.delete()
             val time = SimpleDateFormat("HH:mm:ss", Locale.US).format(Date())
-            val line = "$time [${Application.getProcessName()}] $message\n"
+            val line = "$time [${Guests.realProcess}] $message\n"
             FileOutputStream(f, true).use { it.write(line.toByteArray()) }
         } catch (_: Exception) {
             // Logging must never crash the app.

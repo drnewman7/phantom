@@ -52,6 +52,7 @@ class GuestRuntime(
     @Synchronized
     fun ensureApplication(): Application {
         application?.let { return it }
+        PhantomLog.append(host, "guest identity: " + Hooks.adoptGuestIdentity(spec.packageName, null))
         val app: Application = spec.appClassName
             ?.let { classLoader.loadClass(it).getDeclaredConstructor().newInstance() as Application }
             ?: Application()
@@ -59,6 +60,7 @@ class GuestRuntime(
         attach.isAccessible = true
         attach.invoke(app, GuestContext(host, this))
         application = app
+        Hooks.adoptGuestIdentity(spec.packageName, app)
         PhantomLog.append(host, "guest Application created: ${app.javaClass.name}")
         installProviders()
         app.onCreate()
@@ -98,14 +100,33 @@ class GuestRuntime(
         @Synchronized
         fun get(host: Context): GuestRuntime? {
             instance?.let { return it }
-            val slot = Guests.slotOfProcess(Application.getProcessName()) ?: return null
+            val slot = Guests.slotOfProcess(Guests.realProcess) ?: return null
             val pkg = SlotTable.guestOf(host, slot) ?: return null
             val spec = GuestResolver.resolve(host, pkg) ?: return null
             val hostLoader = host.classLoader
             val loader = createLoader(spec, hostLoader.parent ?: hostLoader)
-            val resources = host.packageManager.getResourcesForApplication(spec.appInfo)
+            val resources = buildResources(host, spec)
             val settings = SettingsStore.load(host, pkg)
             return GuestRuntime(host, spec, loader, resources, settings, slot).also { instance = it }
+        }
+
+        /** Plain Resources over the guest's APKs; avoids vendor (e.g. MIUI) resource overrides. */
+        private fun buildResources(host: Context, spec: GuestSpec): Resources {
+            try {
+                val am = android.content.res.AssetManager::class.java.getDeclaredConstructor().newInstance()
+                val add = android.content.res.AssetManager::class.java.getDeclaredMethod("addAssetPath", String::class.java)
+                var ok = true
+                spec.sourceDirs.forEach { if ((add.invoke(am, it) as Int) == 0) ok = false }
+                if (ok) {
+                    val hr = host.resources
+                    @Suppress("DEPRECATION")
+                    return Resources(am, hr.displayMetrics, hr.configuration)
+                }
+                PhantomLog.append(host, "resources: addAssetPath failed, using system resources")
+            } catch (t: Throwable) {
+                PhantomLog.append(host, "resources: own assets FAILED(${t.javaClass.simpleName}), using system resources")
+            }
+            return host.packageManager.getResourcesForApplication(spec.appInfo)
         }
 
         private fun createLoader(spec: GuestSpec, parent: ClassLoader): ClassLoader {

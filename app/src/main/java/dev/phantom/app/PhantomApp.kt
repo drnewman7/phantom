@@ -18,7 +18,7 @@ import dev.phantom.app.runtime.SlotTable
  */
 class PhantomApp : Application() {
 
-    private fun slot(): Int? = Guests.slotOfProcess(Application.getProcessName())
+    private fun slot(): Int? = Guests.slotOfProcess(Guests.realProcess)
 
     override fun attachBaseContext(base: Context) {
         super.attachBaseContext(base)
@@ -48,6 +48,7 @@ class PhantomApp : Application() {
         }
         PhantomLog.append(this, "slot $slot runs $guest")
         GuestControl.recordPid(this, slot)
+        Hooks.installCrashGuard(this)
 
         val settings = SettingsStore.load(this, guest)
         if (settings.androidIdMode != "real") {
