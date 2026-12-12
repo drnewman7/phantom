@@ -192,17 +192,20 @@ object Hooks {
         } catch (_: Throwable) {
             android.R.style.Theme_DeviceDefault_Light
         }
-        // Build the Theme from the guest's own resources, so its custom theme attributes exist.
-        step("themeObject") {
-            val guestTheme = rt.resources.newTheme().apply { applyStyle(themeRes, true) }
-            ContextThemeWrapper::class.java.getDeclaredField("mTheme")
-                .apply { isAccessible = true }.set(activity, guestTheme)
-        }
         step("inflater") {
             ContextThemeWrapper::class.java.getDeclaredField("mInflater")
                 .apply { isAccessible = true }.set(activity, null)
         }
-        step("themeId") { activity.setTheme(themeRes) }
+        step("themeId") {
+            // Force the theme to be rebuilt from the guest resources (mTheme no longer exists on new Android).
+            try {
+                ContextThemeWrapper::class.java.getDeclaredField("mThemeResource")
+                    .apply { isAccessible = true }.setInt(activity, 0)
+            } catch (_: Throwable) {
+            }
+            activity.setTheme(themeRes)
+            activity.theme.applyStyle(themeRes, true)
+        }
         step("application") {
             Activity::class.java.getDeclaredField("mApplication")
                 .apply { isAccessible = true }.set(activity, rt.ensureApplication())

@@ -27,10 +27,21 @@ object GuestResolver {
                 sourceDirs = listOf(ai.sourceDir) + (ai.splitSourceDirs?.toList() ?: emptyList()),
                 nativeLibDir = ai.nativeLibraryDir,
                 appClassName = ai.className,
-                launcherActivity = pm.getLaunchIntentForPackage(pkg)?.component?.className,
+                launcherActivity = realLauncher(pm, pkg),
             )
         } catch (e: Exception) {
             PhantomLog.append(context, "resolve($pkg) failed: $e")
             null
         }
+
+    /** Launcher components are often <activity-alias> entries; the class to load is the alias's target. */
+    private fun realLauncher(pm: PackageManager, pkg: String): String? {
+        val cn = pm.getLaunchIntentForPackage(pkg)?.component ?: return null
+        return try {
+            val info = pm.getActivityInfo(cn, PackageManager.ComponentInfoFlags.of(0))
+            info.targetActivity ?: cn.className
+        } catch (_: Throwable) {
+            cn.className
+        }
+    }
 }
