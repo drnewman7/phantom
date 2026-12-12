@@ -18,6 +18,7 @@ for pkg in $PKGS; do
   adb shell am force-stop dev.phantom.app
   adb shell am start -W -n dev.phantom.app/.MainActivity --es phantom.autorun "$pkg" > /dev/null 2>&1
   sleep 14
+  adb shell dumpsys activity activities | grep -E "topResumedActivity|ResumedActivity" | head -3 > "$OUT/$pkg.top.txt" 2>&1
   adb exec-out screencap -p > "$OUT/$pkg.png"
   adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
   adb pull /sdcard/ui.xml "$OUT/$pkg.ui.xml" > /dev/null 2>&1
