@@ -42,7 +42,7 @@ object Hooks {
      * Works by wrapping the content provider that Settings uses with a proxy that answers
      * the one "GET_secure android_id" call itself and forwards everything else.
      */
-    fun installAndroidIdHook(context: Context, fakeAndroidId: String): String {
+    fun installAndroidIdHook(context: Context, fakeAndroidId: String?): String {
         val secureClass = Class.forName("android.provider.Settings\$Secure")
         val cache = secureClass.getDeclaredField("sNameValueCache").apply { isAccessible = true }.get(null)
             ?: return "FAILED: sNameValueCache is null"
@@ -75,7 +75,7 @@ object Hooks {
                 a.any { it == "GET_secure" } &&
                 a.any { it == "android_id" }
             ) {
-                Bundle().apply { putString("value", fakeAndroidId) }
+                Bundle().apply { if (fakeAndroidId != null) putString("value", fakeAndroidId) }
             } else {
                 try {
                     method.invoke(target, *a)
@@ -87,6 +87,45 @@ object Hooks {
         val proxy = Proxy.newProxyInstance(iface.classLoader, arrayOf(iface), handler)
         providerField.set(holder, proxy)
         return "ok"
+    }
+
+    /**
+     * Refuses to hand the guest process certain content providers (return "not found"). Used to hide
+     * Google's device ID and to enforce the permission manager for contacts, calendar and media.
+     */
+    fun installProviderGuard(blocked: Set<String>): String {
+        val amClass = Class.forName("android.app.ActivityManager")
+        val singleton = amClass.getDeclaredField("IActivityManagerSingleton").apply { isAccessible = true }.get(null)
+            ?: return "FAILED: singleton is null"
+        val instanceField = Class.forName("android.util.Singleton").getDeclaredField("mInstance")
+            .apply { isAccessible = true }
+        val current = instanceField.get(singleton)
+            ?: amClass.getDeclaredMethod("getService").apply { isAccessible = true }.invoke(null)
+            ?: return "FAILED: IActivityManager is null"
+        if (Proxy.isProxyClass(current.javaClass)) return "already installed"
+        val iface = Class.forName("android.app.IActivityManager")
+        val handler = InvocationHandler { _, method, args ->
+            val a = args ?: emptyArray<Any?>()
+            if (method.name == "getContentProvider" && a.any { it is String && it in blocked }) {
+                null
+            } else {
+                try {
+                    method.invoke(current, *a)
+                } catch (e: InvocationTargetException) {
+                    throw e.targetException
+                }
+            }
+        }
+        instanceField.set(singleton, Proxy.newProxyInstance(iface.classLoader, arrayOf(iface), handler))
+        return "ok (${blocked.size} authorities)"
+    }
+
+    /** Authorities this guest must not reach, given its settings. */
+    fun blockedAuthorities(s: GuestSettings): Set<String> = buildSet {
+        if (s.blockGsf) add("com.google.android.gsf.gservices")
+        if ("contacts" !in s.allowedGroups) addAll(listOf("com.android.contacts", "contacts"))
+        if ("calendar" !in s.allowedGroups) addAll(listOf("com.android.calendar", "calendar"))
+        if ("photos" !in s.allowedGroups && "audio" !in s.allowedGroups) add("media")
     }
 
     /** Show the guest process a different device model. Only the Java-visible Build fields change. */

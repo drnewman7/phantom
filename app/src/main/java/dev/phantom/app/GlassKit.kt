@@ -59,7 +59,12 @@ class GlassBackground(context: Context) : View(context) {
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        if (ValueAnimator.areAnimatorsEnabled()) animator.start()
+        val animate = try {
+            dev.phantom.app.runtime.GlobalStore.load(context).animatedBackground
+        } catch (_: Exception) {
+            true
+        }
+        if (animate && ValueAnimator.areAnimatorsEnabled()) animator.start() else invalidate()
     }
 
     override fun onDetachedFromWindow() {

@@ -50,6 +50,8 @@
         </activity>
         <activity android:name=".AppDetailActivity" android:exported="false" />
         <activity android:name=".LogActivity" android:exported="false" />
+        <activity android:name=".SettingsActivity" android:exported="false" />
+        <activity android:name=".ProxyActivity" android:exported="false" />
 
         <!-- Guest slots. Each runs in its own process; the guest Activity is swapped in at launch. -->
         <activity
@@ -67,6 +69,22 @@
         <activity
             android:name=".runtime.StubActivity3"
             android:process=":g3"
+            android:exported="false" />
+        <activity
+            android:name=".runtime.StubActivity4"
+            android:process=":g4"
+            android:exported="false" />
+        <activity
+            android:name=".runtime.StubActivity5"
+            android:process=":g5"
+            android:exported="false" />
+        <activity
+            android:name=".runtime.StubActivity6"
+            android:process=":g6"
+            android:exported="false" />
+        <activity
+            android:name=".runtime.StubActivity7"
+            android:process=":g7"
             android:exported="false" />
     </application>
 </manifest>

@@ -1,7 +1,7 @@
 package dev.phantom.app.runtime
 
 object Guests {
-    const val SLOTS = 4
+    const val SLOTS = 8
     const val STUB_PREFIX = "dev.phantom.app.runtime.StubActivity"
 
     const val EXTRA_GUEST_CLASS = "dev.phantom.extra.GUEST_CLASS"

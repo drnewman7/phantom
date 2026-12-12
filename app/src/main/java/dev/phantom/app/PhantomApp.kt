@@ -9,6 +9,7 @@ import dev.phantom.app.runtime.SettingsStore
 import dev.phantom.app.runtime.Hooks
 import dev.phantom.app.runtime.IdentityStore
 import dev.phantom.app.runtime.PhantomLog
+import dev.phantom.app.runtime.ProxyHook
 import dev.phantom.app.runtime.SlotTable
 
 /**
@@ -49,13 +50,27 @@ class PhantomApp : Application() {
         GuestControl.recordPid(this, slot)
 
         val settings = SettingsStore.load(this, guest)
-        if (settings.fakeAndroidId) {
+        if (settings.androidIdMode != "real") {
             try {
-                val fake = IdentityStore.fakeAndroidId(this, guest, settings.generation)
-                PhantomLog.append(this, "android_id hook: " + Hooks.installAndroidIdHook(this, fake))
+                val value = if (settings.androidIdMode == "hidden") null
+                else IdentityStore.fakeAndroidId(this, guest, settings.generation)
+                PhantomLog.append(this, "android_id (${settings.androidIdMode}): " + Hooks.installAndroidIdHook(this, value))
             } catch (t: Throwable) {
                 PhantomLog.append(this, "android_id hook FAILED: $t")
             }
+        }
+        try {
+            val blocked = Hooks.blockedAuthorities(settings)
+            if (blocked.isNotEmpty()) PhantomLog.append(this, "provider guard: " + Hooks.installProviderGuard(blocked))
+        } catch (t: Throwable) {
+            PhantomLog.append(this, "provider guard FAILED: $t")
+        }
+        try {
+            val proxy = SettingsStore.effectiveProxy(this, settings)
+            if (proxy != null) PhantomLog.append(this, "proxy: " + ProxyHook.install(proxy))
+            else PhantomLog.append(this, "proxy: direct connection")
+        } catch (t: Throwable) {
+            PhantomLog.append(this, "proxy FAILED: $t")
         }
         if (settings.hidePackages) {
             try {

@@ -47,7 +47,7 @@ object GuestControl {
         PhantomLog.append(
             activity,
             "launch $pkg in slot $slot (identity #${settings.generation + 1}, " +
-                "fakeId=${settings.fakeAndroidId} hideApps=${settings.hidePackages} spoof=${settings.spoofDevice})",
+                "androidId=${settings.androidIdMode} hideApps=${settings.hidePackages} spoof=${settings.spoofDevice})",
         )
         val intent = Intent().setClassName(activity.packageName, Guests.stubClassName(slot))
             .putExtra(Guests.EXTRA_GUEST_CLASS, launcher)

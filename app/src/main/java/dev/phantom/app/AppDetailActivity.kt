@@ -3,6 +3,7 @@ package dev.phantom.app
 import android.app.Activity
 import android.app.AlertDialog
 import android.content.ClipData
+import android.content.Intent
 import android.content.ClipboardManager
 import android.os.Bundle
 import android.text.format.Formatter
@@ -84,9 +85,22 @@ class AppDetailActivity : Activity() {
             addView(Ui.text(context, "Identity", 16f, Ui.TEXT, bold = true))
             addView(Ui.text(context, "What this app sees instead of your real android_id. Simulated, not genuine.", 12f, Ui.MUTED))
             addView(Ui.gap(context, 8))
-            addView(Ui.text(context, fakeId, 18f, Ui.ACCENT, bold = true, mono = true).apply {
-                setTextIsSelectable(true)
-            })
+            when (settings.androidIdMode) {
+                "fake" -> addView(Ui.text(context, fakeId, 18f, Ui.ACCENT, bold = true, mono = true).apply {
+                    setTextIsSelectable(true)
+                })
+                "hidden" -> addView(Ui.text(context, "Hidden: the app gets no android_id", 15f, Ui.ACCENT, bold = true))
+                else -> addView(Ui.text(context, "Real android_id is visible to this app", 15f, Ui.DANGER, bold = true))
+            }
+            addView(Ui.fullWidth(context, Ui.button(context, "android_id: " + when (settings.androidIdMode) {
+                "fake" -> "Fake (tap to change)"
+                "hidden" -> "Hidden (tap to change)"
+                else -> "Real (tap to change)"
+            }) {
+                settings.androidIdMode = when (settings.androidIdMode) { "fake" -> "hidden"; "hidden" -> "real"; else -> "fake" }
+                save()
+                render()
+            }, 8))
             addView(Ui.text(context, "Identity #${settings.generation + 1}", 12f, Ui.MUTED))
             addView(Ui.fullWidth(context, Ui.button(context, "New identity") {
                 settings.generation += 1
@@ -104,9 +118,12 @@ class AppDetailActivity : Activity() {
 
         // Privacy card
         val privacy = Ui.card(this).apply {
-            addView(Ui.text(context, "Privacy", 16f, Ui.TEXT, bold = true))
-            addView(toggle("Fake android_id", "Show the identity above instead of the real one.", settings.fakeAndroidId) {
-                settings.fakeAndroidId = it; save()
+            addView(Ui.text(context, "Identifier shield", 16f, Ui.TEXT, bold = true))
+            addView(toggle("Block advertising ID", "Answers like a user who opted out: an all-zero ID.", settings.blockAdId) {
+                settings.blockAdId = it; save()
+            })
+            addView(toggle("Block Google device ID", "Stops the app reading Google's hidden device ID (GSF).", settings.blockGsf) {
+                settings.blockGsf = it; save()
             })
             addView(toggle("Hide installed apps", "The app sees only system apps, not what you installed.", settings.hidePackages) {
                 settings.hidePackages = it; save()
@@ -187,10 +204,29 @@ class AppDetailActivity : Activity() {
         }
         column.addView(compat)
 
-        // Network card (honest placeholder)
+        // Network card
+        val effective = SettingsStore.effectiveProxy(this, settings)
         column.addView(Ui.card(this).apply {
             addView(Ui.text(context, "Network", 16f, Ui.TEXT, bold = true))
-            addView(Ui.text(context, "Proxy and VPN per app are planned and not built yet.", 12f, Ui.MUTED))
+            addView(Ui.text(context, "Route this app's web traffic through a proxy.", 12f, Ui.MUTED))
+            addView(Ui.gap(context, 6))
+            addView(Ui.text(context, "Now: " + (effective?.label() ?: "direct connection"), 15f, Ui.ACCENT, bold = true))
+            addView(Ui.fullWidth(context, Ui.button(context, "Proxy: " + when (settings.proxyMode) {
+                "off" -> "Off (tap to change)"
+                "custom" -> "Custom (tap to change)"
+                else -> "Use global (tap to change)"
+            }) {
+                settings.proxyMode = when (settings.proxyMode) { "global" -> "custom"; "custom" -> "off"; else -> "global" }
+                save()
+                render()
+            }, 10))
+            if (settings.proxyMode == "custom") {
+                addView(Ui.fullWidth(context, Ui.button(context, "Edit proxy") {
+                    startActivity(Intent(this@AppDetailActivity, ProxyActivity::class.java).putExtra("pkg", pkg))
+                }, 8))
+            }
+            addView(Ui.gap(context, 8))
+            addView(Ui.text(context, "Covers apps that use Android's normal web networking. Apps with their own native network code can bypass it until PHANTOM's VPN engine ships.", 12f, Ui.MUTED))
         })
 
         val scroll = ScrollView(this).apply { addView(column) }

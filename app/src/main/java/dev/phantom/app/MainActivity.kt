@@ -107,7 +107,7 @@ class MainActivity : Activity() {
 
         val title = Ui.text(this, "PHANTOM", 28f, Ui.TEXT, bold = true)
         val subtitle = Ui.text(this, "Run apps in a private space.", 13f, Ui.MUTED)
-        val logButton = Ui.button(this, "Log") { startActivity(Intent(this, LogActivity::class.java)) }
+        val logButton = Ui.button(this, "Settings") { startActivity(Intent(this, SettingsActivity::class.java)) }
         val top = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL

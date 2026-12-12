@@ -100,4 +100,42 @@ object Ui {
             insets
         }
     }
+
+    fun input(context: Context, hint: String, value: String = "", password: Boolean = false, number: Boolean = false) =
+        android.widget.EditText(context).apply {
+            this.hint = hint
+            setText(value)
+            setHintTextColor(MUTED)
+            setTextColor(TEXT)
+            background = glass(context, 16)
+            setPadding(dp(context, 16), dp(context, 12), dp(context, 16), dp(context, 12))
+            inputType = when {
+                number -> android.text.InputType.TYPE_CLASS_NUMBER
+                password -> android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_PASSWORD
+                else -> android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
+            }
+            setSingleLine()
+        }
+
+    fun toggle(context: Context, title: String, desc: String, checked: Boolean, onChange: (Boolean) -> Unit): LinearLayout =
+        LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = android.view.Gravity.CENTER_VERTICAL
+            setPadding(0, dp(context, 10), 0, dp(context, 4))
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+                addView(text(context, title, 15f, TEXT))
+                addView(text(context, desc, 12f, MUTED))
+            })
+            addView(android.widget.Switch(context).apply {
+                isChecked = checked
+                thumbTintList = android.content.res.ColorStateList.valueOf(TEXT)
+                trackTintList = android.content.res.ColorStateList(
+                    arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+                    intArrayOf(ACCENT, 0x55FFFFFF),
+                )
+                setOnCheckedChangeListener { _, value -> onChange(value) }
+            })
+        }
 }

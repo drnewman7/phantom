@@ -6,6 +6,8 @@ import android.content.ContextWrapper
 import android.content.Intent
 import android.content.ServiceConnection
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.content.SharedPreferences
 import android.content.pm.ApplicationInfo
 import android.content.res.AssetManager
@@ -86,11 +88,26 @@ class GuestContext(base: Context, private val rt: GuestRuntime) : ContextWrapper
     override fun stopService(name: Intent): Boolean =
         if (rt.services.target(name) != null) rt.services.stop(name) else super.stopService(name)
 
+    /** Google's advertising-ID service: answer ourselves with an "opted out" ID instead of the real one. */
+    private fun adIdBind(service: Intent, conn: ServiceConnection): Boolean {
+        if (!rt.settings.blockAdId || service.action != AdIdBinder.ACTION) return false
+        Handler(Looper.getMainLooper()).post {
+            conn.onServiceConnected(
+                ComponentName("com.google.android.gms", "com.google.android.gms.ads.identifier.service.AdvertisingIdService"),
+                AdIdBinder(),
+            )
+        }
+        return true
+    }
+
     override fun bindService(service: Intent, conn: ServiceConnection, flags: Int): Boolean =
-        if (rt.services.target(service) != null) rt.services.bind(service, conn) else super.bindService(service, conn, flags)
+        if (adIdBind(service, conn)) true
+        else if (rt.services.target(service) != null) rt.services.bind(service, conn)
+        else super.bindService(service, conn, flags)
 
     override fun bindService(service: Intent, flags: Int, executor: Executor, conn: ServiceConnection): Boolean =
-        if (rt.services.target(service) != null) rt.services.bind(service, conn)
+        if (adIdBind(service, conn)) true
+        else if (rt.services.target(service) != null) rt.services.bind(service, conn)
         else super.bindService(service, flags, executor, conn)
 
     override fun unbindService(conn: ServiceConnection) {

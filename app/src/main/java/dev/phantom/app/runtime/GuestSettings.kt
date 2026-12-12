@@ -7,10 +7,16 @@ import java.util.Properties
 /** Per-guest privacy choices. Saved as a small file so guest processes can read it at start-up. */
 class GuestSettings(
     var generation: Int = 0,
-    var fakeAndroidId: Boolean = true,
+    /** "fake" shows a made-up android_id, "hidden" shows none, "real" shows the real one. */
+    var androidIdMode: String = "fake",
+    var blockAdId: Boolean = true,
+    var blockGsf: Boolean = true,
     var hidePackages: Boolean = true,
     var spoofDevice: Boolean = false,
     var deviceProfile: String = "auto",
+    /** "off", "global" or "custom". */
+    var proxyMode: String = "global",
+    var proxy: ProxyConfig = ProxyConfig(),
     val allowedGroups: MutableSet<String> = mutableSetOf(),
 )
 
@@ -22,16 +28,25 @@ object SettingsStore {
 
     @Synchronized
     fun load(context: Context, pkg: String): GuestSettings {
+        val g = GlobalStore.load(context)
+        val s = GuestSettings(
+            androidIdMode = g.defaultAndroidIdMode,
+            hidePackages = g.defaultHidePackages,
+            spoofDevice = g.defaultSpoofDevice,
+        )
         val f = file(context, pkg)
-        val s = GuestSettings()
         if (!f.exists()) return s
         try {
             val p = Properties().apply { f.inputStream().use { load(it) } }
             s.generation = p.getProperty("generation")?.toIntOrNull() ?: 0
-            s.fakeAndroidId = p.getProperty("fakeAndroidId") != "false"
+            s.androidIdMode = p.getProperty("androidIdMode") ?: s.androidIdMode
+            s.blockAdId = p.getProperty("blockAdId") != "false"
+            s.blockGsf = p.getProperty("blockGsf") != "false"
             s.hidePackages = p.getProperty("hidePackages") != "false"
             s.spoofDevice = p.getProperty("spoofDevice") == "true"
             s.deviceProfile = p.getProperty("deviceProfile") ?: "auto"
+            s.proxyMode = p.getProperty("proxyMode") ?: "global"
+            s.proxy = getProxy(p, "proxy")
             p.getProperty("allow")?.split(",")?.filter { it.isNotBlank() }?.let { s.allowedGroups.addAll(it) }
         } catch (_: Exception) {
         }
@@ -42,10 +57,14 @@ object SettingsStore {
     fun save(context: Context, pkg: String, s: GuestSettings) {
         val p = Properties()
         p.setProperty("generation", s.generation.toString())
-        p.setProperty("fakeAndroidId", s.fakeAndroidId.toString())
+        p.setProperty("androidIdMode", s.androidIdMode)
+        p.setProperty("blockAdId", s.blockAdId.toString())
+        p.setProperty("blockGsf", s.blockGsf.toString())
         p.setProperty("hidePackages", s.hidePackages.toString())
         p.setProperty("spoofDevice", s.spoofDevice.toString())
         p.setProperty("deviceProfile", s.deviceProfile)
+        p.setProperty("proxyMode", s.proxyMode)
+        putProxy(p, "proxy", s.proxy)
         p.setProperty("allow", s.allowedGroups.sorted().joinToString(","))
         val tmp = File(context.filesDir, "settings/$pkg.tmp")
         file(context, pkg) // make sure the folder exists
@@ -54,5 +73,15 @@ object SettingsStore {
             file(context, pkg).writeText(tmp.readText())
             tmp.delete()
         }
+    }
+
+    /** The proxy this guest should use, or null for a direct connection. */
+    fun effectiveProxy(context: Context, s: GuestSettings): ProxyConfig? {
+        val cfg = when (s.proxyMode) {
+            "off" -> null
+            "custom" -> s.proxy
+            else -> GlobalStore.load(context).proxy
+        }
+        return cfg?.takeIf { it.enabled }
     }
 }
