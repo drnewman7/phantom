@@ -1,0 +1,1 @@
+12-12 03:30:07.673   553  2231 I ActivityManager: Force stopping dev.phantom.app appid=10209 user=0: from pid 3844

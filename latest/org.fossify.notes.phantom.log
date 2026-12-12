@@ -1,0 +1,29 @@
+03:30:50 [dev.phantom.app] launch org.fossify.notes in slot 3 (identity #1, androidId=fake hideApps=true spoof=false)
+03:30:50 [dev.phantom.app:g3] guest process starting
+03:30:50 [dev.phantom.app:g3] instrumentation hook: ok
+03:30:50 [dev.phantom.app:g3] slot 3 runs org.fossify.notes
+03:30:50 [dev.phantom.app:g3] android_id (fake): ok
+03:30:50 [dev.phantom.app:g3] provider guard: ok (6 authorities)
+03:30:50 [dev.phantom.app:g3] proxy: direct connection
+03:30:50 [dev.phantom.app:g3] package filter: ok
+03:30:50 [dev.phantom.app:g3] swapping dev.phantom.app.runtime.StubActivity3 for org.fossify.notes.activities.SplashActivity.Green (org.fossify.notes)
+03:30:50 [dev.phantom.app:g3] guest Application created: org.fossify.notes.App
+03:30:50 [dev.phantom.app:g3] providers started: 1 of 1
+03:30:50 [dev.phantom.app:g3] guest Application.onCreate done
+03:30:51 [dev.phantom.app:g3] guest start FAILED: java.lang.ClassNotFoundException: Didn't find class "org.fossify.notes.activities.SplashActivity.Green" on path: DexPathList[[zip file "/data/app/~~mevDYPtt3Jm0ZeUBLLDdCQ==/org.fossify.notes-SKdCvDGaz6TdYc681jEEqQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~mevDYPtt3Jm0ZeUBLLDdCQ==/org.fossify.notes-SKdCvDGaz6TdYc681jEEqQ==/lib/x86_64, /data/app/~~mevDYPtt3Jm0ZeUBLLDdCQ==/org.fossify.notes-SKdCvDGaz6TdYc681jEEqQ==/base.apk!/lib/x86_64, /system/lib64, /system_ext/lib64]]
+	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:259)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:637)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:573)
+	at dev.phantom.app.runtime.PhantomInstrumentation.newActivity(PhantomInstrumentation.kt:39)
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:3941)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+	at android.os.Handler.dispatchMessage(Handler.java:107)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	
+03:30:51 [dev.phantom.app:g3] swap skipped: guestClass=org.fossify.notes.activities.SplashActivity.Green runtime=true
+03:30:51 [dev.phantom.app:g3] StubActivity3 itself was created: guest swap did NOT happen
