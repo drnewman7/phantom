@@ -1,2 +1,0 @@
-    topResumedActivity=ActivityRecord{238617f u0 dev.phantom.app/.MainActivity t12}
-  ResumedActivity: ActivityRecord{238617f u0 dev.phantom.app/.MainActivity t12}
