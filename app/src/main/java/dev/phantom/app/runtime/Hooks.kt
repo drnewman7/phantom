@@ -94,7 +94,7 @@ object Hooks {
      * Refuses to hand the guest process certain content providers (return "not found"). Used to hide
      * Google's device ID and to enforce the permission manager for contacts, calendar and media.
      */
-    fun installProviderGuard(blocked: Set<String>): String {
+    fun installProviderGuard(blocked: Set<String>, guestPackage: String, hostPackage: String): String {
         val amClass = Class.forName("android.app.ActivityManager")
         val singleton = amClass.getDeclaredField("IActivityManagerSingleton").apply { isAccessible = true }.get(null)
             ?: return "FAILED: singleton is null"
@@ -110,6 +110,9 @@ object Hooks {
             if (method.name == "getContentProvider" && a.any { it is String && it in blocked }) {
                 null
             } else {
+                // Android checks that "who is calling" belongs to this process's UID. Guests give their
+                // own package name (not ours), so present PHANTOM's name to the system instead.
+                for (i in a.indices) if (a[i] == guestPackage) (a as Array<Any?>)[i] = hostPackage
                 try {
                     method.invoke(current, *a)
                 } catch (e: InvocationTargetException) {
@@ -257,15 +260,18 @@ object Hooks {
 
         val handler = InvocationHandler { _, method, args ->
             val a = args ?: emptyArray<Any?>()
-            if (virtual != null) {
+            run {
                 val first = a.firstOrNull()
                 when (method.name) {
-                    "getPackageInfo" -> if (first == guestPackage) return@InvocationHandler virtual
-                    "getApplicationInfo" -> if (first == guestPackage) return@InvocationHandler virtual.applicationInfo
-                    "getPackageUid" -> if (first == guestPackage) return@InvocationHandler virtual.applicationInfo?.uid
+                    "getPackageInfo" -> if (virtual != null && first == guestPackage) return@InvocationHandler virtual
+                    "getApplicationInfo" -> if (virtual != null && first == guestPackage) return@InvocationHandler virtual.applicationInfo
+                    "getPackageUid" -> if (virtual != null && first == guestPackage) return@InvocationHandler virtual.applicationInfo?.uid
+                    // Guests may not change component state of a package that is not really theirs.
+                    "setComponentEnabledSetting", "setComponentEnabledSettings", "setApplicationEnabledSetting" ->
+                        return@InvocationHandler null
                     "getActivityInfo", "getServiceInfo", "getReceiverInfo", "getProviderInfo" -> {
                         val cn = first as? ComponentName
-                        if (cn != null && cn.packageName == guestPackage) {
+                        if (virtual != null && cn != null && cn.packageName == guestPackage) {
                             val all = listOfNotNull(virtual.activities, virtual.services, virtual.receivers, virtual.providers)
                                 .flatMap { it.asList() }
                             all.firstOrNull { it.name == cn.className && it.javaClass.simpleName.let { n ->

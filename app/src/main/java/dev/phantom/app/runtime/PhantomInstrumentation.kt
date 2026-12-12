@@ -26,8 +26,10 @@ class PhantomInstrumentation(
 
     override fun newActivity(cl: ClassLoader, className: String, intent: Intent?): Activity {
         if (className.startsWith(Guests.STUB_PREFIX) && intent != null) {
-            val guestClass = intent.getStringExtra(Guests.EXTRA_GUEST_CLASS)
             val rt = GuestRuntime.get(context)
+            // Extras may hold the guest's own classes; they must be read with the guest's class loader.
+            if (rt != null) intent.setExtrasClassLoader(rt.classLoader)
+            val guestClass = intent.getStringExtra(Guests.EXTRA_GUEST_CLASS)
             if (guestClass != null && rt != null) {
                 PhantomLog.append(context, "swapping $className for $guestClass (${rt.spec.packageName})")
                 try {
@@ -53,17 +55,20 @@ class PhantomInstrumentation(
 
     override fun callActivityOnCreate(activity: Activity, icicle: Bundle?) {
         prepare(activity)
+        GuestRuntime.get(context)?.let { icicle?.classLoader = it.classLoader }
         super.callActivityOnCreate(activity, icicle)
     }
 
     override fun callActivityOnCreate(activity: Activity, icicle: Bundle?, persistentState: PersistableBundle?) {
         prepare(activity)
+        GuestRuntime.get(context)?.let { icicle?.classLoader = it.classLoader }
         super.callActivityOnCreate(activity, icicle, persistentState)
     }
 
     private fun prepare(activity: Activity) {
         val rt = GuestRuntime.get(context) ?: return
         if (activity.javaClass.classLoader !== rt.classLoader) return
+        activity.intent?.setExtrasClassLoader(rt.classLoader)
         PhantomLog.append(context, "context swap: " + Hooks.swapActivityContext(activity, rt))
     }
 

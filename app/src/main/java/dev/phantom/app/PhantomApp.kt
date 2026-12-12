@@ -62,7 +62,7 @@ class PhantomApp : Application() {
         }
         try {
             val blocked = Hooks.blockedAuthorities(settings)
-            if (blocked.isNotEmpty()) PhantomLog.append(this, "provider guard: " + Hooks.installProviderGuard(blocked))
+            PhantomLog.append(this, "system call guard: " + Hooks.installProviderGuard(blocked, guest, packageName))
         } catch (t: Throwable) {
             PhantomLog.append(this, "provider guard FAILED: $t")
         }
@@ -74,7 +74,7 @@ class PhantomApp : Application() {
             PhantomLog.append(this, "proxy FAILED: $t")
         }
         val virtualInfo = if (dev.phantom.app.runtime.VirtualApps.has(this, guest)) dev.phantom.app.runtime.VirtualApps.info(this, guest) else null
-        if (settings.hidePackages || virtualInfo != null) {
+        run {
             try {
                 PhantomLog.append(this, "package filter: " + Hooks.installPackageFilter(this, guest, settings.hidePackages, virtualInfo))
             } catch (t: Throwable) {
