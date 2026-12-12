@@ -1,1 +1,34 @@
-adb: device offline
+03:42:29 [dev.phantom.app] launch org.fossify.clock in slot 1 (identity #1, androidId=fake hideApps=true spoof=false)
+03:42:30 [dev.phantom.app:g1] guest process starting
+03:42:30 [dev.phantom.app:g1] instrumentation hook: ok
+03:42:30 [dev.phantom.app:g1] slot 1 runs org.fossify.clock
+03:42:30 [dev.phantom.app:g1] android_id (fake): ok
+03:42:30 [dev.phantom.app:g1] provider guard: ok (6 authorities)
+03:42:30 [dev.phantom.app:g1] proxy: direct connection
+03:42:30 [dev.phantom.app:g1] package filter: ok
+03:42:30 [dev.phantom.app:g1] swapping dev.phantom.app.runtime.StubActivity1 for org.fossify.clock.activities.SplashActivity (org.fossify.clock)
+03:42:30 [dev.phantom.app:g1] guest Application created: org.fossify.clock.App
+03:42:30 [dev.phantom.app:g1] providers started: 1 of 1
+03:42:30 [dev.phantom.app:g1] guest Application.onCreate done
+03:42:30 [dev.phantom.app:g1] guest activity created
+03:42:30 [dev.phantom.app:g1] context swap: base=ok resources=ok inflater=ok themeId=ok application=ok
+03:42:30 [dev.phantom.app:g1] swapping dev.phantom.app.runtime.StubActivity1 for org.fossify.clock.activities.MainActivity (org.fossify.clock)
+03:42:30 [dev.phantom.app:g1] guest activity created
+03:42:30 [dev.phantom.app:g1] context swap: base=ok resources=ok inflater=ok themeId=ok application=ok
+03:42:31 [dev.phantom.app:g1] CRASH in main: java.lang.RuntimeException: Unable to start activity ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity1}: android.view.InflateException: Binary XML file line #11 in org.fossify.clock:layout/activity_main: Binary XML file line #11 in org.fossify.clock:layout/activity_main: Error inflating class org.fossify.commons.views.MyAppBarLayout
+	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4048)
+	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4235)
+	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:112)
+	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:174)
+	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:109)
+	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:81)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2636)
+	at android.os.Handler.dispatchMessage(Handler.java:107)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+Caused by: android.view.InflateException: Binary XML file line #11 in org.fossify.clock:layout/activity_main: Binary XML file line #11 in org.fossify.clock:layout/activity_main: Error inflating class org.fossify.commons.views.MyAppBarLayout
+Caused by: android.view.InflateException: Binary XML file line #11 in org.fossify.clock:layout/activity_main: Error inflating class org.fossify.commons.views.MyAppBar
