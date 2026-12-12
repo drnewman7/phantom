@@ -1,14 +1,14 @@
-08:40:33 [dev.phantom.app] launch dev.phantom.guest in slot 0 (identity #1, androidId=fake hideApps=true spoof=false)
-08:40:34 [dev.phantom.app:g0] guest process starting
-08:40:34 [dev.phantom.app:g0] instrumentation hook: ok
-08:40:34 [dev.phantom.app:g0] slot 0 runs dev.phantom.guest
-08:40:34 [dev.phantom.app:g0] android_id (fake): ok
-08:40:34 [dev.phantom.app:g0] provider guard: ok (6 authorities)
-08:40:34 [dev.phantom.app:g0] proxy: direct connection
-08:40:34 [dev.phantom.app:g0] package filter: ok
-08:40:34 [dev.phantom.app:g0] swapping dev.phantom.app.runtime.StubActivity0 for dev.phantom.guest.GuestActivity (dev.phantom.guest)
-08:40:34 [dev.phantom.app:g0] guest identity: processName=ok
-08:40:34 [dev.phantom.app:g0] guest Application created: android.app.Application
-08:40:34 [dev.phantom.app:g0] guest Application.onCreate done
-08:40:34 [dev.phantom.app:g0] guest activity created
-08:40:34 [dev.phantom.app:g0] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=android:style/Theme.DeviceDefault.Light
+08:49:27 [dev.phantom.app] launch dev.phantom.guest in slot 0 (identity #1, androidId=fake hideApps=true spoof=false)
+08:49:27 [dev.phantom.app:g0] guest process starting
+08:49:27 [dev.phantom.app:g0] instrumentation hook: ok
+08:49:28 [dev.phantom.app:g0] slot 0 runs dev.phantom.guest
+08:49:28 [dev.phantom.app:g0] android_id (fake): ok
+08:49:28 [dev.phantom.app:g0] system call guard: ok (6 authorities)
+08:49:28 [dev.phantom.app:g0] proxy: direct connection
+08:49:28 [dev.phantom.app:g0] package filter: ok
+08:49:28 [dev.phantom.app:g0] swapping dev.phantom.app.runtime.StubActivity0 for dev.phantom.guest.GuestActivity (dev.phantom.guest)
+08:49:28 [dev.phantom.app:g0] guest identity: processName=ok
+08:49:28 [dev.phantom.app:g0] guest Application created: android.app.Application
+08:49:28 [dev.phantom.app:g0] guest Application.onCreate done
+08:49:28 [dev.phantom.app:g0] guest activity created
+08:49:28 [dev.phantom.app:g0] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=android:style/Theme.DeviceDefault.Light
