@@ -61,6 +61,22 @@ class SettingsActivity : Activity() {
         })
 
         column.addView(Ui.card(this).apply {
+            addView(Ui.text(context, "What Android lets PHANTOM use", 16f, Ui.TEXT, bold = true))
+            addView(Ui.text(context, "All apps inside PHANTOM share PHANTOM's real Android permissions. If one says Yes, an app that skips PHANTOM's checks can still reach it. For a hard block, keep it at No.", 12f, Ui.MUTED))
+            addView(Ui.gap(context, 8))
+            dev.phantom.app.runtime.PermissionGroups.all.forEach { group ->
+                val granted = group.perms.any { checkSelfPermission(it) == android.content.pm.PackageManager.PERMISSION_GRANTED }
+                addView(Ui.text(context, group.title + ":  " + if (granted) "Yes (open to apps)" else "No (blocked)", 13f, if (granted) Ui.DANGER else Ui.GOOD))
+            }
+            addView(Ui.fullWidth(context, Ui.button(context, "Open Android permission settings") {
+                startActivity(
+                    Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+                        .setData(android.net.Uri.parse("package:$packageName")),
+                )
+            }, 10))
+        })
+
+        column.addView(Ui.card(this).apply {
             addView(Ui.text(context, "Global proxy", 16f, Ui.TEXT, bold = true))
             addView(Ui.text(context, "Now: " + (if (g.proxy.enabled) g.proxy.label() else "none"), 14f, Ui.ACCENT, bold = true))
             addView(Ui.fullWidth(context, Ui.button(context, "Edit global proxy") {

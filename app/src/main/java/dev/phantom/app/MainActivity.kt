@@ -176,6 +176,15 @@ class MainActivity : Activity() {
 
         all = loadApps()
         applyFilter()
+
+        // Test hook for automated compatibility runs. Only works in debuggable builds.
+        if ((applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0) {
+            intent.getStringExtra("phantom.autorun")?.let { pkg ->
+                android.os.Handler(android.os.Looper.getMainLooper()).post {
+                    GuestControl.launch(this, pkg)?.let { dev.phantom.app.runtime.PhantomLog.append(this, "autorun failed: $it") }
+                }
+            }
+        }
     }
 
     override fun onResume() {
