@@ -1,400 +1,400 @@
-12-12 03:50:19.720   560   637 I ActivityManager: Force stopping dev.phantom.app appid=10209 user=0: from pid 2753
-12-12 03:50:19.728   560   637 I AppsFilter: interaction: PackageSetting{5ed7de9 dev.phantom.guest/10210} -> PackageSetting{db1ca6e dev.phantom.app/10209} BLOCKED
-12-12 03:50:19.729   560   637 I AppsFilter: interaction: PackageSetting{f74e50f com.android.microdroid.empty_payload/10185} -> PackageSetting{db1ca6e dev.phantom.app/10209} BLOCKED
-12-12 03:50:19.817   899   950 V WindowManagerShell: Transition requested (#10): android.os.BinderProxy@5d99d8a TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.MainActivity } baseActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} topActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} origActivity=null realActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} numActivities=1 lastActiveTime=42331 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@e644ffb} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{836b818 dev.phantom.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 10 }
-12-12 03:50:19.838   560  2534 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=dev.phantom.app/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-12 03:50:19.878   560  1654 I AppsFilter: interaction: PackageSetting{5ed7de9 dev.phantom.guest/10210} -> PackageSetting{83a36e1 dev.phantom.app/10209} BLOCKED
-12-12 03:50:19.878   560  1654 I AppsFilter: interaction: PackageSetting{f74e50f com.android.microdroid.empty_payload/10185} -> PackageSetting{83a36e1 dev.phantom.app/10209} BLOCKED
-12-12 03:50:19.887  1224  1224 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.MainActivity }
-12-12 03:50:19.915  2765  2765 I dev.phantom.app: Late-enabling -Xcheck:jni
-12-12 03:50:19.915   560   975 D CoreBackPreview: Window{f306860 u0 Splash Screen dev.phantom.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8568cdb, mPriority=0, mIsAnimationCallback=false}
-12-12 03:50:19.949  2765  2765 I dev.phantom.app: Using CollectorTypeCMC GC.
-12-12 03:50:19.950   560   594 W ActivityManager: Slow operation: 54ms so far, now at startProcess: done updating battery stats
-12-12 03:50:19.950   560   594 W ActivityManager: Slow operation: 62ms so far, now at startProcess: building log message
-12-12 03:50:19.950   560   594 I ActivityManager: Start proc 2765:dev.phantom.app/u0a209 for next-top-activity {dev.phantom.app/dev.phantom.app.MainActivity}
-12-12 03:50:19.950   560   594 W ActivityManager: Slow operation: 62ms so far, now at startProcess: starting to update pids map
-12-12 03:50:19.950   560   594 W ActivityManager: Slow operation: 62ms so far, now at startProcess: done updating pids map
-12-12 03:50:19.954  2765  2765 W dev.phantom.app: Unexpected CPU variant for x86: x86_64.
-12-12 03:50:19.954  2765  2765 W dev.phantom.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
-12-12 03:50:20.035   560   581 V WindowManager: Sent Transition (#10) createdAt=12-12 03:50:19.779 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.MainActivity } baseActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} topActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} origActivity=null realActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} numActivities=1 lastActiveTime=42331 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f541fee Task{bd0e2da #8 type=standard A=10209:dev.phantom.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8a04c8f dev.phantom.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 10 }
-12-12 03:50:20.035   560   581 V WindowManager:         {WCT{RemoteToken{f541fee Task{bd0e2da #8 type=standard A=10209:dev.phantom.app}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0xfb4a416 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 taskParent=-1},
-12-12 03:50:20.085   560   560 I AppsFilter: interaction: PackageSetting{5ed7de9 dev.phantom.guest/10210} -> PackageSetting{4a8c838 org.fossify.notes/10213} BLOCKED
-12-12 03:50:20.096   560   850 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package dev.phantom.app isStopped false
-12-12 03:50:20.096   560   850 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package dev.phantom.app isStopped false
-12-12 03:50:20.125   560   594 I ActivityManager: Start proc 2776:com.android.carrierdefaultapp/u0a112 for broadcast {com.android.carrierdefaultapp/com.android.carrierdefaultapp.CarrierDefaultBroadcastReceiver}
-12-12 03:50:20.330   560   661 D ActivityManager: freezing 1548 com.android.printspooler
-12-12 03:50:20.344  2765  2765 W ziparchive: Unable to open '/data/app/~~NXOfypBO0Ixrn7lhkpPc9A==/dev.phantom.app-DZK1PrXIAR_LD61sErn3Dg==/base.dm': No such file or directory
-12-12 03:50:20.345  2765  2765 W ziparchive: Unable to open '/data/app/~~NXOfypBO0Ixrn7lhkpPc9A==/dev.phantom.app-DZK1PrXIAR_LD61sErn3Dg==/base.dm': No such file or directory
-12-12 03:50:20.367  2765  2765 D nativeloader: Configuring clns-7 for other apk /data/app/~~NXOfypBO0Ixrn7lhkpPc9A==/dev.phantom.app-DZK1PrXIAR_LD61sErn3Dg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~NXOfypBO0Ixrn7lhkpPc9A==/dev.phantom.app-DZK1PrXIAR_LD61sErn3Dg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.phantom.app
-12-12 03:50:20.713  1156  2478 I FontLog : Package dev.phantom.app has no metadata [CONTEXT service_id=132 ]
-12-12 03:50:20.730   899   950 V WindowManagerShell: Transition requested (#11): android.os.BinderProxy@a702278 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.runtime.StubActivity0 } baseActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} topActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} origActivity=null realActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} numActivities=1 lastActiveTime=43239 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d0f6d51} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8669b6 dev.phantom.app.runtime.StubActivity0} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
-12-12 03:50:20.734   560   639 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=dev.phantom.app/.runtime.StubActivity0 (has extras)} with LAUNCH_MULTIPLE from uid 10209 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
-12-12 03:50:20.764   560  1654 D CoreBackPreview: Window{f81caee u0 dev.phantom.app/dev.phantom.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a0d206e, mPriority=0, mIsAnimationCallback=false}
-12-12 03:50:20.771  1224  1224 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=9, baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.runtime.StubActivity0 }
-12-12 03:50:20.797   560   975 D CoreBackPreview: Window{457c507 u0 Splash Screen dev.phantom.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@11a4dff, mPriority=0, mIsAnimationCallback=false}
-12-12 03:50:20.860   560   584 W ActivityManager: Slow operation: 87ms so far, now at startProcess: done creating new process record
-12-12 03:50:20.860   560   584 W ActivityManager: Slow operation: 87ms so far, now at startProcess: stepping in to startProcess
-12-12 03:50:20.868   560   584 W ActivityManager: Slow operation: 95ms so far, now at startProcess: done starting proc!
-12-12 03:50:20.890   560   594 I ActivityManager: Start proc 2839:dev.phantom.app:g0/u0a209 for next-top-activity {dev.phantom.app/dev.phantom.app.runtime.StubActivity0}
-12-12 03:50:21.118  1314  2722 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package dev.phantom.app [CONTEXT service_id=258 ]
-12-12 03:50:21.124   560   594 W ActivityManager: Slow operation: 52ms so far, now at startProcess: returned from zygote!
-12-12 03:50:21.131   560   594 W ActivityManager: Slow operation: 59ms so far, now at startProcess: done updating battery stats
-12-12 03:50:21.132   560   594 W ActivityManager: Slow operation: 60ms so far, now at startProcess: building log message
-12-12 03:50:21.132   560   594 I ActivityManager: Start proc 2853:com.android.camera2/u0a158 for broadcast {com.android.camera2/com.android.camera.SetActivitiesCameraReceiver}
-12-12 03:50:21.135   560   594 W ActivityManager: Slow operation: 63ms so far, now at startProcess: starting to update pids map
-12-12 03:50:21.135   560   594 W ActivityManager: Slow operation: 63ms so far, now at startProcess: done updating pids map
-12-12 03:50:21.240   560   584 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{1a94485 u0 dev.phantom.app/.MainActivity t8}
-12-12 03:50:21.240   560   584 W ActivityTaskManager: Activity pause timeout for ActivityRecord{1a94485 u0 dev.phantom.app/.MainActivity t8}
-12-12 03:50:21.242   560   594 I ActivityManager: Start proc 2862:com.google.android.rkpdapp/u0a200 for service {com.google.android.rkpdapp/com.android.rkpdapp.service.RemoteProvisioningService}
-12-12 03:50:21.261  1055  1055 D CarrierSvcBindHelper: onHandleForceStop: [dev.phantom.app]
-12-12 03:50:21.323  1156  2490 I FontLog : Package dev.phantom.guest has no metadata [CONTEXT service_id=132 ]
-12-12 03:50:21.335  2839  2839 W ziparchive: Unable to open '/data/app/~~NXOfypBO0Ixrn7lhkpPc9A==/dev.phantom.app-DZK1PrXIAR_LD61sErn3Dg==/base.dm': No such file or directory
-12-12 03:50:21.345  2839  2839 W ziparchive: Unable to open '/data/app/~~NXOfypBO0Ixrn7lhkpPc9A==/dev.phantom.app-DZK1PrXIAR_LD61sErn3Dg==/base.dm': No such file or directory
-12-12 03:50:21.363   560   594 W ActivityManager: Slow operation: 149ms so far, now at startProcess: done updating pids map
-12-12 03:50:21.363   560   581 V WindowManager: Sent Transition (#11) createdAt=12-12 03:50:20.694 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.runtime.StubActivity0 } baseActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} topActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} origActivity=null realActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} numActivities=1 lastActiveTime=43239 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{f9a5859 Task{122f279 #9 type=standard A=10209:dev.phantom.app.g0}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{978ec1e dev.phantom.app.runtime.StubActivity0} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
-12-12 03:50:21.371   560   581 V WindowManager:         {WCT{RemoteToken{f9a5859 Task{122f279 #9 type=standard A=10209:dev.phantom.app.g0}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x517b29c sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 taskParent=-1},
-12-12 03:50:21.371   560   581 V WindowManager:         {WCT{RemoteToken{f541fee Task{bd0e2da #8 type=standard A=10209:dev.phantom.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0xfb4a416 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 taskParent=-1}
-12-12 03:50:21.385  2839  2839 D nativeloader: Configuring clns-7 for other apk /data/app/~~NXOfypBO0Ixrn7lhkpPc9A==/dev.phantom.app-DZK1PrXIAR_LD61sErn3Dg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~NXOfypBO0Ixrn7lhkpPc9A==/dev.phantom.app-DZK1PrXIAR_LD61sErn3Dg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.phantom.app
-12-12 03:50:21.445   560   593 I ActivityManager: reportOnUserCompletedEvent(0): stored=10, eligible=111
-12-12 03:50:21.510   560  2885 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.am.ActivityManagerService$Lifecycle
-12-12 03:50:21.510   560  2885 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.am.ActivityManagerService$Lifecycle took to complete: 0ms
-12-12 03:50:21.656   560   582 W Looper  : Slow dispatch took 276ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=68
-12-12 03:50:21.663  2765  2770 I dev.phantom.app: Compiler allocated 4219KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
-12-12 03:50:21.674  2839  2839 W .phantom.app:g0: Accessing hidden field Landroid/app/ActivityManager;->IActivityManagerSingleton:Landroid/util/Singleton; (unsupported, reflection, allowed)
-12-12 03:50:21.752  2839  2839 W ziparchive: Unable to open '/data/app/~~YWezsNa-9VmM1GApaEPCNQ==/dev.phantom.guest-lMjjcen3iObvNq2TC-Cd7g==/base.dm': No such file or directory
-12-12 03:50:21.752  2839  2839 W ziparchive: Unable to open '/data/app/~~YWezsNa-9VmM1GApaEPCNQ==/dev.phantom.guest-lMjjcen3iObvNq2TC-Cd7g==/base.dm': No such file or directory
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{628c38e com.android.cts.priv.ctsshim/10204} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{8c4b7af com.android.internal.display.cutout.emulation.corner/10001} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c13b7bc com.android.internal.display.cutout.emulation.double/10082} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{dc8b345 com.google.android.onetimeinitializer/10128} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1718a9a com.google.android.ext.shared/10118} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2af1fcb com.android.virtualmachine.res/10184} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{24293a8 com.android.managedprovisioning.auto_generated_rro_product__/10021} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b463ec1 com.android.carrierconfig.auto_generated_rro_vendor__/10088} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{e4db666 com.google.android.server.deviceconfig.resources/10186} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d8deda7 com.android.systemui.emulation.pixel_3_xl/10045} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{a014254 com.android.systemui.emulation.pixel_4_xl/10065} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{5b705fd com.android.systemui.emulation.pixel_fold/10019} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{16ed2f2 com.android.providers.telephony.auto_generated_characteristics_rro/10017} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{9a1bd43 com.android.simappdialog.auto_generated_rro_product__/10009} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{65a2fc0 com.android.htmlviewer/10115} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d7304f9 com.google.android.health.connect.backuprestore/10188} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{7132c3e com.android.systemui.auto_generated_rro_product__/10040} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{98ea9f com.google.android.soundpicker/10162} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{e9287ec com.google.android.marvin.talkbackoverlay/10085} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{655f7b5 com.google.android.configupdater/10136} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f11ce4a com.android.internal.emulation.pixel_3a_xl/10020} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{eab91bb com.android.internal.emulation.pixel_6_pro/10064} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{71636d8 com.android.internal.emulation.pixel_7_pro/10071} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c3b5a31 com.android.internal.emulation.pixel_8_pro/10047} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{da68516 com.android.internal.emulation.pixel_9_pro/10011} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1778e97 com.android.internal.emulation.pixel_3a/10007} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d23e884 com.android.internal.emulation.pixel_4a/10041} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{33a686d com.android.internal.emulation.pixel_6a/10078} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{cfddca2 com.android.internal.emulation.pixel_7a/10073} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{89c7d33 com.android.internal.emulation.pixel_8a/10034} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{13908f0 com.google.android.overlay.googlewebview/10053} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{fa21e69 com.google.android.hotspot2.osulogin/10191} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b8120ee com.android.simappdialog/10120} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{417b98f com.android.internal.display.cutout.emulation.hole/10049} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c3dc41c com.android.internal.display.cutout.emulation.tall/10005} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1b53825 com.android.internal.systemui.navbar.threebutton/10061} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2e25dfa com.android.internal.ranchu.commonoverlay/10051} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c605fab com.android.systemui.auto_generated_rro_vendor__/10089} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b710608 com.android.internal.systemui.navbar.twobutton/10023} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{12631a1 com.google.android.as/10138} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{3e85fc6 com.android.compos.payload/10203} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{434b87 com.android.systemui.emulation.pixel_3/10024} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f147ab4 com.android.systemui.emulation.pixel_4/10031} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{45346dd com.android.systemui.emulation.pixel_5/10070} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2fab252 com.android.systemui.emulation.pixel_6/10038} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{47f1923 com.android.systemui.emulation.pixel_7/10032} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{7d88e20 com.android.systemui.emulation.pixel_8/10052} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f4273d9 com.android.systemui.emulation.pixel_9/10044} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{16da19e com.android.printspooler/10127} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{120247f com.google.android.connectivity.resources.goldfish.overlay/10086} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f086c4c com.android.dreams.basic/10113} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{65d7495 com.google.android.networkstack.tethering.emulator/10029} BLOCKED
-12-12 03:50:21.787   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f8e39aa com.android.providers.settings.auto_generated_rro_product__/10083} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{89c899b com.google.android.as.oss/10133} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{5760138 com.android.traceur.auto_generated_rro_product__/10028} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{edc511 com.android.internal.emulation.pixel_9_pro_fold/10066} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{36e4676 com.google.android.devicelockcontroller/10197} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{4b02477 com.android.internal.emulation.pixel_3/10014} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{525f8e4 com.android.internal.emulation.pixel_4/10055} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{758a14d com.android.internal.emulation.pixel_5/10058} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{705402 com.android.internal.emulation.pixel_6/10043} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{4f89113 com.android.internal.emulation.pixel_7/10015} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1bbbf50 com.android.internal.emulation.pixel_8/10030} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{91b0549 com.android.internal.emulation.pixel_9/10056} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b93ae4e com.google.android.captiveportallogin/10121} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b512b6f android.auto_generated_characteristics_rro/10063} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{3a5807c com.google.android.appsearch.apk/10189} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{685ad05 com.android.musicfx/10095} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{880615a com.google.android.markup/10152} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1ef0f8b com.google.android.webview/10151} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{a082868 com.google.android.rkpdapp/10200} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{a391481 com.android.server.telecom.auto_generated_rro_product__/10037} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b533926 com.android.phone.auto_generated_characteristics_rro/10016} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{73d1967 com.google.android.overlay.googleconfig/10079} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f6b6314 com.android.bips.auto_generated_rro_product__/10068} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{e6177bd com.google.android.apps.customization.pixel/10150} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b29c1b2 com.google.android.tag/10099} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b77e503 com.google.android.overlay.permissioncontroller/10057} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d259c80 com.google.android.partnersetup/10131} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{9b2d2b9 com.google.android.apps.wallpaper.nexus/10159} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{16e46fe com.google.android.apps.nexuslauncher/10179} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c09ce5f com.android.theme.font.notoserifsource/10050} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{98800ac com.google.android.safetycenter.resources/10195} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{24e175 com.android.internal.display.cutout.emulation.waterfall/10025} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1e3d50a com.android.internal.systemui.navbar.transparent/10067} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{8a6f17b com.google.android.connectivity.resources/10193} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{cca7b98 com.android.providers.contacts.auto_generated_rro_product__/10013} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{36f1ff1 com.google.android.feedback/10173} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{77237d6 com.google.android.printservice.recommendation/10119} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{e292a57 com.android.systemui.emulation.pixel_3a_xl/10084} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{8b7b944 com.android.systemui.emulation.pixel_6_pro/10035} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f44ca2d com.android.systemui.emulation.pixel_7_pro/10060} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1b1fb62 com.android.systemui.emulation.pixel_8_pro/10072} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{32c14f3 com.android.systemui.emulation.pixel_9_pro/10022} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f1925b0 com.android.carrierconfig.auto_generated_rro_product__/10006} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d50dc29 com.android.devicediagnostics.auto_generated_rro_product__/10062} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f386bae com.android.providers.partnerbookmarks/10116} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2690d4f com.android.wallpaper.livepicker/10097} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2e2ecdc com.android.providers.telephony.auto_generated_rro_product__/10033} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{cf211e5 com.android.phone.auto_generated_rro_vendor__/10090} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{a394ba com.android.imsserviceentitlement/10137} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{ed32f6b com.android.internal.emulation.pixel_9_pro_xl/10010} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1ffac8 com.google.android.healthconnect.controller/10187} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{ab6e761 com.android.internal.emulation.pixel_2_xl/10000} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{664286 com.android.internal.emulation.pixel_3_xl/10080} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d735747 com.android.internal.emulation.pixel_4_xl/10036} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{69dfb74 com.android.internal.emulation.pixel_fold/10039} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{399989d com.android.bookmarkprovider/10111} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b540112 com.google.android.overlay.pixelconfigcommon/10003} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{10420e3 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10042} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{3595ae0 com.android.systemui.emulation.pixel_3a/10077} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{ffc2199 com.android.systemui.emulation.pixel_4a/10046} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{5ed1c5e com.android.systemui.emulation.pixel_6a/10074} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{34de83f com.android.systemui.emulation.pixel_7a/10081} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{4a9450c com.android.systemui.emulation.pixel_8a/10076} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2643e55 com.google.android.settings.intelligence/10140} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{a6aa06a com.google.android.uwb.resources/10207} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{28c5052 com.android.cts.ctsshim/10205} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{842c95b com.google.android.wifi.resources/10190} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{52ba5f8 com.google.android.wifi.dialog/10192} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{5f76ad1 com.android.wallpaper/10177} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f74e50f com.android.microdroid.empty_payload/10185} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b8a5936 com.google.android.apps.wallpaper/10176} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{6daa037 com.google.android.odad/10132} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{97129a4 com.android.settings.auto_generated_rro_product__/10059} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{8b6e30d com.android.systemui.emulation.pixel_9_pro_xl/10027} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{81ad2c2 com.android.companiondevicemanager.auto_generated_characteristics_rro/10054} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{3af08d3 com.android.internal.systemui.navbar.gestural/10012} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c693c10 com.android.bluetoothmidiservice/10114} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d7ba309 com.android.storagemanager.auto_generated_rro_product__/10018} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b47590e com.android.phone.auto_generated_rro_product__/10008} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{9575f2f com.android.systemui.emulation.pixel_9_pro_fold/10026} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{68e093c android.auto_generated_rro_product__/10002} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1b266c5 android.auto_generated_rro_vendor__/10087} BLOCKED
-12-12 03:50:21.788   560  1162 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{5a3f81a com.google.android.apps.restore/10139} BLOCKED
-12-12 03:50:21.912   560  1649 D CoreBackPreview: Window{f306860 u0 Splash Screen dev.phantom.app}: Setting back callback null
-12-12 03:50:21.920   560  1649 W InputManager-JNI: Input channel object 'f306860 Splash Screen dev.phantom.app (client)' was disposed without first being removed with the input manager!
-12-12 03:50:21.924   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{628c38e com.android.cts.priv.ctsshim/10204} BLOCKED
-12-12 03:50:21.924   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{8c4b7af com.android.internal.display.cutout.emulation.corner/10001} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c13b7bc com.android.internal.display.cutout.emulation.double/10082} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{dc8b345 com.google.android.onetimeinitializer/10128} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1718a9a com.google.android.ext.shared/10118} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2af1fcb com.android.virtualmachine.res/10184} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{24293a8 com.android.managedprovisioning.auto_generated_rro_product__/10021} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b463ec1 com.android.carrierconfig.auto_generated_rro_vendor__/10088} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{e4db666 com.google.android.server.deviceconfig.resources/10186} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d8deda7 com.android.systemui.emulation.pixel_3_xl/10045} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{a014254 com.android.systemui.emulation.pixel_4_xl/10065} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{5b705fd com.android.systemui.emulation.pixel_fold/10019} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{16ed2f2 com.android.providers.telephony.auto_generated_characteristics_rro/10017} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{9a1bd43 com.android.simappdialog.auto_generated_rro_product__/10009} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{65a2fc0 com.android.htmlviewer/10115} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d7304f9 com.google.android.health.connect.backuprestore/10188} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{7132c3e com.android.systemui.auto_generated_rro_product__/10040} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{98ea9f com.google.android.soundpicker/10162} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{e9287ec com.google.android.marvin.talkbackoverlay/10085} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{655f7b5 com.google.android.configupdater/10136} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f11ce4a com.android.internal.emulation.pixel_3a_xl/10020} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{eab91bb com.android.internal.emulation.pixel_6_pro/10064} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{71636d8 com.android.internal.emulation.pixel_7_pro/10071} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c3b5a31 com.android.internal.emulation.pixel_8_pro/10047} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{da68516 com.android.internal.emulation.pixel_9_pro/10011} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1778e97 com.android.internal.emulation.pixel_3a/10007} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d23e884 com.android.internal.emulation.pixel_4a/10041} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{33a686d com.android.internal.emulation.pixel_6a/10078} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{cfddca2 com.android.internal.emulation.pixel_7a/10073} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{89c7d33 com.android.internal.emulation.pixel_8a/10034} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{13908f0 com.google.android.overlay.googlewebview/10053} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{fa21e69 com.google.android.hotspot2.osulogin/10191} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b8120ee com.android.simappdialog/10120} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{417b98f com.android.internal.display.cutout.emulation.hole/10049} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c3dc41c com.android.internal.display.cutout.emulation.tall/10005} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1b53825 com.android.internal.systemui.navbar.threebutton/10061} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2e25dfa com.android.internal.ranchu.commonoverlay/10051} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c605fab com.android.systemui.auto_generated_rro_vendor__/10089} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b710608 com.android.internal.systemui.navbar.twobutton/10023} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{12631a1 com.google.android.as/10138} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{3e85fc6 com.android.compos.payload/10203} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{434b87 com.android.systemui.emulation.pixel_3/10024} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f147ab4 com.android.systemui.emulation.pixel_4/10031} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{45346dd com.android.systemui.emulation.pixel_5/10070} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2fab252 com.android.systemui.emulation.pixel_6/10038} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{47f1923 com.android.systemui.emulation.pixel_7/10032} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{7d88e20 com.android.systemui.emulation.pixel_8/10052} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f4273d9 com.android.systemui.emulation.pixel_9/10044} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{16da19e com.android.printspooler/10127} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{120247f com.google.android.connectivity.resources.goldfish.overlay/10086} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f086c4c com.android.dreams.basic/10113} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{65d7495 com.google.android.networkstack.tethering.emulator/10029} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f8e39aa com.android.providers.settings.auto_generated_rro_product__/10083} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{89c899b com.google.android.as.oss/10133} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{5760138 com.android.traceur.auto_generated_rro_product__/10028} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{edc511 com.android.internal.emulation.pixel_9_pro_fold/10066} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{36e4676 com.google.android.devicelockcontroller/10197} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{4b02477 com.android.internal.emulation.pixel_3/10014} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{525f8e4 com.android.internal.emulation.pixel_4/10055} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{758a14d com.android.internal.emulation.pixel_5/10058} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{705402 com.android.internal.emulation.pixel_6/10043} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{4f89113 com.android.internal.emulation.pixel_7/10015} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1bbbf50 com.android.internal.emulation.pixel_8/10030} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{91b0549 com.android.internal.emulation.pixel_9/10056} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b93ae4e com.google.android.captiveportallogin/10121} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b512b6f android.auto_generated_characteristics_rro/10063} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{3a5807c com.google.android.appsearch.apk/10189} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{685ad05 com.android.musicfx/10095} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{880615a com.google.android.markup/10152} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1ef0f8b com.google.android.webview/10151} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{a082868 com.google.android.rkpdapp/10200} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{a391481 com.android.server.telecom.auto_generated_rro_product__/10037} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b533926 com.android.phone.auto_generated_characteristics_rro/10016} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{73d1967 com.google.android.overlay.googleconfig/10079} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f6b6314 com.android.bips.auto_generated_rro_product__/10068} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{e6177bd com.google.android.apps.customization.pixel/10150} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b29c1b2 com.google.android.tag/10099} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b77e503 com.google.android.overlay.permissioncontroller/10057} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d259c80 com.google.android.partnersetup/10131} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{9b2d2b9 com.google.android.apps.wallpaper.nexus/10159} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{16e46fe com.google.android.apps.nexuslauncher/10179} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c09ce5f com.android.theme.font.notoserifsource/10050} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{98800ac com.google.android.safetycenter.resources/10195} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{24e175 com.android.internal.display.cutout.emulation.waterfall/10025} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1e3d50a com.android.internal.systemui.navbar.transparent/10067} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{8a6f17b com.google.android.connectivity.resources/10193} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{cca7b98 com.android.providers.contacts.auto_generated_rro_product__/10013} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{36f1ff1 com.google.android.feedback/10173} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{77237d6 com.google.android.printservice.recommendation/10119} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{e292a57 com.android.systemui.emulation.pixel_3a_xl/10084} BLOCKED
-12-12 03:50:21.925   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{8b7b944 com.android.systemui.emulation.pixel_6_pro/10035} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f44ca2d com.android.systemui.emulation.pixel_7_pro/10060} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1b1fb62 com.android.systemui.emulation.pixel_8_pro/10072} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{32c14f3 com.android.systemui.emulation.pixel_9_pro/10022} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f1925b0 com.android.carrierconfig.auto_generated_rro_product__/10006} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d50dc29 com.android.devicediagnostics.auto_generated_rro_product__/10062} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f386bae com.android.providers.partnerbookmarks/10116} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2690d4f com.android.wallpaper.livepicker/10097} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2e2ecdc com.android.providers.telephony.auto_generated_rro_product__/10033} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{cf211e5 com.android.phone.auto_generated_rro_vendor__/10090} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{a394ba com.android.imsserviceentitlement/10137} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{ed32f6b com.android.internal.emulation.pixel_9_pro_xl/10010} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1ffac8 com.google.android.healthconnect.controller/10187} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{ab6e761 com.android.internal.emulation.pixel_2_xl/10000} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{664286 com.android.internal.emulation.pixel_3_xl/10080} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d735747 com.android.internal.emulation.pixel_4_xl/10036} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{69dfb74 com.android.internal.emulation.pixel_fold/10039} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{399989d com.android.bookmarkprovider/10111} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b540112 com.google.android.overlay.pixelconfigcommon/10003} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{10420e3 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10042} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{3595ae0 com.android.systemui.emulation.pixel_3a/10077} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{ffc2199 com.android.systemui.emulation.pixel_4a/10046} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{5ed1c5e com.android.systemui.emulation.pixel_6a/10074} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{34de83f com.android.systemui.emulation.pixel_7a/10081} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{4a9450c com.android.systemui.emulation.pixel_8a/10076} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{2643e55 com.google.android.settings.intelligence/10140} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{a6aa06a com.google.android.uwb.resources/10207} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{28c5052 com.android.cts.ctsshim/10205} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{842c95b com.google.android.wifi.resources/10190} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{52ba5f8 com.google.android.wifi.dialog/10192} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{5f76ad1 com.android.wallpaper/10177} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{f74e50f com.android.microdroid.empty_payload/10185} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b8a5936 com.google.android.apps.wallpaper/10176} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{6daa037 com.google.android.odad/10132} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{97129a4 com.android.settings.auto_generated_rro_product__/10059} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{8b6e30d com.android.systemui.emulation.pixel_9_pro_xl/10027} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{81ad2c2 com.android.companiondevicemanager.auto_generated_characteristics_rro/10054} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{3af08d3 com.android.internal.systemui.navbar.gestural/10012} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{c693c10 com.android.bluetoothmidiservice/10114} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d7ba309 com.android.storagemanager.auto_generated_rro_product__/10018} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{b47590e com.android.phone.auto_generated_rro_product__/10008} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{9575f2f com.android.systemui.emulation.pixel_9_pro_fold/10026} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{68e093c android.auto_generated_rro_product__/10002} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{1b266c5 android.auto_generated_rro_vendor__/10087} BLOCKED
-12-12 03:50:21.927   560   639 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{5a3f81a com.google.android.apps.restore/10139} BLOCKED
-12-12 03:50:22.077   560  1637 D CoreBackPreview: Window{279fbf0 u0 dev.phantom.app/dev.phantom.app.runtime.StubActivity0}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@77888f, mPriority=0, mIsAnimationCallback=false}
-12-12 03:50:22.566  1314  2796 I Blockstore: [DataStoreImpl] Clearing Blockstore Data for package dev.phantom.guest [CONTEXT service_id=258 ]
-12-12 03:50:22.652   560   975 W system_server: Long monitor contention with owner binder:560_1B (1654) at android.content.ComponentName com.android.server.am.ActivityManagerService.startService(android.app.IApplicationThread, android.content.Intent, java.lang.String, boolean, java.lang.String, java.lang.String, int, boolean, int, java.lang.String, java.lang.String)(ActivityManagerService.java:14006) waiters=1 in int com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(android.app.IApplicationThread, java.lang.String, android.content.Intent, java.lang.String, android.content.IIntentReceiver, int, java.lang.String, android.os.Bundle, java.lang.String[], java.lang.String[], java.lang.String[], int, android.os.Bundle, boolean, boolean, int) for 113ms
-12-12 03:50:22.694   560   581 W ziparchive: Unable to open '/data/app/~~NXOfypBO0Ixrn7lhkpPc9A==/dev.phantom.app-DZK1PrXIAR_LD61sErn3Dg==/base.dm': No such file or directory
-12-12 03:50:22.710   560   594 I ActivityManager: Start proc 2914:com.android.dynsystem/1000 for broadcast {com.android.dynsystem/com.android.dynsystem.BootCompletedReceiver}
-12-12 03:50:22.711   560   681 I ImeTracker: dev.phantom.app:72066e45: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
-12-12 03:50:22.711   560   681 I ImeTracker: dev.phantom.app:72066e45: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-12 03:50:22.713   560  2346 D CoreBackPreview: Window{457c507 u0 Splash Screen dev.phantom.app EXITING}: Setting back callback null
-12-12 03:50:22.726  2765  2770 I dev.phantom.app: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
-12-12 03:50:22.732   560  2347 W InputManager-JNI: Input channel object '457c507 Splash Screen dev.phantom.app (client)' was disposed without first being removed with the input manager!
-12-12 03:50:22.737   560   581 I ActivityTaskManager: Displayed dev.phantom.app/.runtime.StubActivity0 for user 0: +2s904ms
-12-12 03:50:22.738   560   594 W ActivityManager: Slow operation: 67ms so far, now at startProcess: done updating pids map
-12-12 03:50:22.805  1388  1388 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=dev.phantom.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
-12-12 03:50:22.812   560  2346 W PackageConfigPersister: App-specific configuration not found for packageName: dev.phantom.app and userId: 0
-12-12 03:50:22.862   560   594 W ActivityManager: Slow operation: 66ms so far, now at startProcess: done updating battery stats
-12-12 03:50:22.862   560   594 W ActivityManager: Slow operation: 66ms so far, now at startProcess: building log message
-12-12 03:50:22.862   560   594 I ActivityManager: Start proc 2930:com.android.dynsystem:dynsystem/1000 for service {com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService}
-12-12 03:50:22.862   560   594 W ActivityManager: Slow operation: 66ms so far, now at startProcess: starting to update pids map
-12-12 03:50:22.862   560   594 W ActivityManager: Slow operation: 66ms so far, now at startProcess: done updating pids map
-12-12 03:50:22.886   560   594 W ActivityManager: Slow operation: 74ms so far, now at startProcess: returned from zygote!
-12-12 03:50:22.916   560   594 W ActivityManager: Slow operation: 104ms so far, now at startProcess: done updating battery stats
-12-12 03:50:22.916   560   594 W ActivityManager: Slow operation: 104ms so far, now at startProcess: building log message
-12-12 03:50:22.916   560   594 I ActivityManager: Start proc 2941:com.android.nfc/1027 for broadcast {com.android.nfc/com.android.nfc.NfcBootCompletedReceiver}
-12-12 03:50:22.916   560   594 W ActivityManager: Slow operation: 104ms so far, now at startProcess: starting to update pids map
-12-12 03:50:22.916   560   594 W ActivityManager: Slow operation: 104ms so far, now at startProcess: done updating pids map
-12-12 03:50:23.098   560   661 D ActivityManager: freezing 1527 com.android.cellbroadcastreceiver
-12-12 03:50:23.729   560   594 I ActivityManager: Start proc 2979:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
-12-12 03:50:23.848   560   617 I ActivityManager: Killing 2941:com.android.nfc/1027 (adj 905): change com.android.nfc
-12-12 03:50:24.095   560  1543 W ActivityManager: Slow operation: 189ms so far, now at attachApplicationLocked: before bindApplication
-12-12 03:50:24.096   560  1543 W ActivityManager: Slow operation: 190ms so far, now at attachApplicationLocked: immediately before bindApplication
-12-12 03:50:24.097   560  1543 W ActivityManager: Slow operation: 191ms so far, now at attachApplicationLocked: immediately after bindApplication
-12-12 03:50:24.097   560  1543 W ActivityManager: Slow operation: 191ms so far, now at attachApplicationLocked: after updateLruProcessLocked
-12-12 03:50:24.105   560  1543 W ActivityManager: Slow operation: 199ms so far, now at attachApplicationLocked: after updateOomAdjLocked
-12-12 03:50:24.107   560   639 V ActivityManager: Got obituary of 2941:com.android.nfc
-12-12 03:50:24.112   560   582 W Looper  : Slow dispatch took 311ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=68
-12-12 03:50:24.113   560   582 W Looper  : Slow delivery took 305ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@7e35ed4 m=0
-12-12 03:50:24.124   560   617 I ActivityManager: Killing 1349:com.google.android.ext.services/u0a208 (adj 905): change com.google.android.ext.services
-12-12 03:50:24.211   560  2534 V ActivityManager: Got obituary of 1349:com.google.android.ext.services
-12-12 03:50:24.390   560   594 I ActivityManager: Start proc 3005:com.google.android.configupdater/u0a136 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
-12-12 03:50:24.825   560   974 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{7b4d326 com.google.android.devicelockcontroller/10197} BLOCKED
-12-12 03:50:24.825   560   974 I AppsFilter: interaction: PackageSetting{5ed7de9 dev.phantom.guest/10210} -> PackageSetting{7b4d326 com.google.android.devicelockcontroller/10197} BLOCKED
-12-12 03:50:24.842   560   617 I ActivityManager: Killing 2167:com.google.android.devicelockcontroller/u0a197 (adj 100): change com.google.android.devicelockcontroller
-12-12 03:50:24.850   560   617 W ActivityManager: Scheduling restart of crashed service com.google.android.devicelockcontroller/com.android.devicelockcontroller.DeviceLockControllerService in 1000ms for connection
-12-12 03:50:24.854   560   617 W ActivityManager: Scheduling restart of crashed service com.google.android.devicelockcontroller/androidx.work.impl.background.systemjob.SystemJobService in 10996ms for connection
-12-12 03:50:24.868   560   617 I ActivityManager:   Force stopping service ServiceRecord{672b1d7 u0 com.google.android.devicelockcontroller/com.android.devicelockcontroller.DeviceLockControllerService c:android}
-12-12 03:50:24.868   560   617 I ActivityManager:   Force stopping service ServiceRecord{561124a u0 com.google.android.devicelockcontroller/androidx.work.impl.background.systemjob.SystemJobService c:android}
-12-12 03:50:24.891   560  1652 V ActivityManager: Got obituary of 2167:com.google.android.devicelockcontroller
-12-12 03:50:25.094   560   594 I ActivityManager: Start proc 3038:com.google.android.federatedcompute/u0a202 for broadcast {com.google.android.federatedcompute/com.android.federatedcompute.services.FederatedComputeBroadcastReceiver}
-12-12 03:50:25.303   560   594 I ActivityManager: Start proc 3055:com.google.android.healthconnect.controller/u0a187 for broadcast {com.google.android.healthconnect.controller/com.android.healthconnect.controller.safetycenter.SafetySourceBroadcastReceiver}
-12-12 03:50:25.512   560   617 I AppsFilter: interaction: PackageSetting{5ed7de9 dev.phantom.guest/10210} -> PackageSetting{81855c9 com.google.android.googlequicksearchbox/10144} BLOCKED
-12-12 03:50:25.513   560   617 I AppsFilter: interaction: PackageSetting{5ed7de9 dev.phantom.guest/10210} -> PackageSetting{ef5f4ce com.android.camera2/10158} BLOCKED
-12-12 03:50:25.513   560   617 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{4a42fef com.google.android.rkpdapp/10200} BLOCKED
-12-12 03:50:25.513   560   617 I AppsFilter: interaction: PackageSetting{5ed7de9 dev.phantom.guest/10210} -> PackageSetting{4a42fef com.google.android.rkpdapp/10200} BLOCKED
-12-12 03:50:25.513   560   617 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{d259c80 com.google.android.partnersetup/10131} BLOCKED
-12-12 03:50:25.513   560   617 I AppsFilter: interaction: PackageSetting{5ed7de9 dev.phantom.guest/10210} -> PackageSetting{d259c80 com.google.android.partnersetup/10131} BLOCKED
-12-12 03:50:25.841   560   594 I ActivityManager: Start proc 3068:com.google.android.ondevicepersonalization.services/u0a201 for broadcast {com.google.android.ondevicepersonalization.services/com.android.ondevicepersonalization.services.OnDevicePersonalizationBroadcastReceiver}
-12-12 03:50:25.842   560  1649 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{17c557 com.google.android.healthconnect.controller/10187} BLOCKED
-12-12 03:50:25.844   560  1649 I AppsFilter: interaction: PackageSetting{5ed7de9 dev.phantom.guest/10210} -> PackageSetting{17c557 com.google.android.healthconnect.controller/10187} BLOCKED
-12-12 03:50:25.871   560   617 I ActivityManager: Killing 3055:com.google.android.healthconnect.controller/u0a187 (adj 0): change com.google.android.healthconnect.controller
-12-12 03:50:25.879   560   974 W ActivityManager: finishReceiver: no app for android.os.BinderProxy@effab10
-12-12 03:50:25.897   560   974 V ActivityManager: Got obituary of 3055:com.google.android.healthconnect.controller
-12-12 03:50:26.308   560   594 I ActivityManager: Start proc 3094:com.google.android.settings.intelligence/u0a140 for broadcast {com.google.android.settings.intelligence/com.google.android.settings.intelligence.modules.contextualcards.impl.JobBootBroadcastReceiver}
-12-12 03:50:26.826   560  2346 I AppsFilter: interaction: PackageSetting{83a36e1 dev.phantom.app/10209} -> PackageSetting{9665ea1 com.google.android.settings.intelligence/10140} BLOCKED
+12-12 08:20:55.339   561   594 I ActivityManager: Start proc 3032:com.android.dynsystem:dynsystem/1000 for service {com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService}
+12-12 08:20:55.352   561  1026 I ActivityManager: Force stopping dev.phantom.app appid=10209 user=0: from pid 3033
+12-12 08:20:55.383   561  1026 I AppsFilter: interaction: PackageSetting{d4f4117 dev.phantom.guest/10210} -> PackageSetting{495ee5e dev.phantom.app/10209} BLOCKED
+12-12 08:20:55.383   561  1026 I AppsFilter: interaction: PackageSetting{5139eed com.android.microdroid.empty_payload/10208} -> PackageSetting{495ee5e dev.phantom.app/10209} BLOCKED
+12-12 08:20:55.430   561   594 W ActivityManager: Slow operation: 95ms so far, now at startProcess: done updating battery stats
+12-12 08:20:55.430   561   594 W ActivityManager: Slow operation: 95ms so far, now at startProcess: building log message
+12-12 08:20:55.430   561   594 I ActivityManager: Start proc 3045:com.android.nfc/1027 for broadcast {com.android.nfc/com.android.nfc.NfcBootCompletedReceiver}
+12-12 08:20:55.433   561   594 W ActivityManager: Slow operation: 97ms so far, now at startProcess: starting to update pids map
+12-12 08:20:55.433   561   594 W ActivityManager: Slow operation: 98ms so far, now at startProcess: done updating pids map
+12-12 08:20:55.594   561  1686 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=dev.phantom.app/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-12 08:20:55.606   909   954 V WindowManagerShell: Transition requested (#11): android.os.BinderProxy@bb81901 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.MainActivity } baseActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} topActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} origActivity=null realActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} numActivities=1 lastActiveTime=41007 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@cc723a6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{60af1e7 dev.phantom.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+12-12 08:20:55.607   561  1953 I AppsFilter: interaction: PackageSetting{fe9ab5a dev.phantom.guest/10210} -> PackageSetting{a4f918b dev.phantom.app/10209} BLOCKED
+12-12 08:20:55.609   561  1953 I AppsFilter: interaction: PackageSetting{ebb8268 com.android.microdroid.empty_payload/10208} -> PackageSetting{a4f918b dev.phantom.app/10209} BLOCKED
+12-12 08:20:55.616  1184  1184 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=8, baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.MainActivity }
+12-12 08:20:55.625   561   662 D ActivityManager: freezing 2446 com.android.carrierdefaultapp
+12-12 08:20:55.625   561   662 D ActivityManager: freezing 1570 com.android.carrierconfig
+12-12 08:20:55.634   561   859 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package dev.phantom.app isStopped false
+12-12 08:20:55.635   561   561 I AppsFilter: interaction: PackageSetting{fe9ab5a dev.phantom.guest/10210} -> PackageSetting{f983765 org.fossify.notes/10213} BLOCKED
+12-12 08:20:55.637   561  1953 D CoreBackPreview: Window{bf73a7c u0 Splash Screen dev.phantom.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1ce8c3a, mPriority=0, mIsAnimationCallback=false}
+12-12 08:20:55.650   561   859 I AppWidgetServiceImpl: Updating package stopped masked state for uid 10209 package dev.phantom.app isStopped false
+12-12 08:20:55.659   561   580 V WindowManager: Sent Transition (#11) createdAt=12-12 08:20:55.502 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=8 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.MainActivity } baseActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} topActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} origActivity=null realActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.MainActivity} numActivities=1 lastActiveTime=41007 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{d0b6980 Task{c17cb9e #8 type=standard A=10209:dev.phantom.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{1011bb9 dev.phantom.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 11 }
+12-12 08:20:55.659   561   580 V WindowManager:         {WCT{RemoteToken{d0b6980 Task{c17cb9e #8 type=standard A=10209:dev.phantom.app}}} m=OPEN f=NONE leash=Surface(name=Task=8)/@0x173ae11 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 taskParent=-1},
+12-12 08:20:55.726   561   594 W ActivityManager: Slow operation: 63ms so far, now at startProcess: done updating battery stats
+12-12 08:20:55.727   561   594 W ActivityManager: Slow operation: 65ms so far, now at startProcess: building log message
+12-12 08:20:55.727   561   594 I ActivityManager: Start proc 3080:dev.phantom.app/u0a209 for next-top-activity {dev.phantom.app/dev.phantom.app.MainActivity}
+12-12 08:20:55.727   561   594 W ActivityManager: Slow operation: 65ms so far, now at startProcess: starting to update pids map
+12-12 08:20:55.734   561   594 W ActivityManager: Slow operation: 72ms so far, now at startProcess: done updating pids map
+12-12 08:20:55.809  3080  3080 I dev.phantom.app: Late-enabling -Xcheck:jni
+12-12 08:20:55.862  3080  3080 I dev.phantom.app: Using CollectorTypeCMC GC.
+12-12 08:20:55.863  3080  3080 W dev.phantom.app: Unexpected CPU variant for x86: x86_64.
+12-12 08:20:55.863  3080  3080 W dev.phantom.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+12-12 08:20:55.934   561  1690 W ActivityManager: Slow operation: 165ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+12-12 08:20:55.934   561  1690 W ActivityManager: Slow operation: 165ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+12-12 08:20:56.054   561  1955 W ActivityManager: Slow operation: 96ms so far, now at attachApplicationLocked: after updateOomAdjLocked
+12-12 08:20:56.088  3080  3080 W ziparchive: Unable to open '/data/app/~~Aoyn4Nt3hP-S_1zM7G-hsQ==/dev.phantom.app-h499kolYf_RQ9VkBKqxgQg==/base.dm': No such file or directory
+12-12 08:20:56.089  3080  3080 W ziparchive: Unable to open '/data/app/~~Aoyn4Nt3hP-S_1zM7G-hsQ==/dev.phantom.app-h499kolYf_RQ9VkBKqxgQg==/base.dm': No such file or directory
+12-12 08:20:56.117  3080  3080 D nativeloader: Configuring clns-7 for other apk /data/app/~~Aoyn4Nt3hP-S_1zM7G-hsQ==/dev.phantom.app-h499kolYf_RQ9VkBKqxgQg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Aoyn4Nt3hP-S_1zM7G-hsQ==/dev.phantom.app-h499kolYf_RQ9VkBKqxgQg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.phantom.app
+12-12 08:20:56.149   561   617 E ActivityManager: Unable to freeze binder for 1349: -11
+12-12 08:20:56.154   561   617 I ActivityManager: Killing 1349:com.google.android.ext.services/u0a189 (adj 0): change com.google.android.ext.services
+12-12 08:20:56.158   561   617 W ActivityManager: Scheduling restart of crashed service com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl in 1000ms for connection
+12-12 08:20:56.168   561   873 W ActivityManager: finishReceiver: no app for android.os.BinderProxy@bb96f6d
+12-12 08:20:56.253   561   594 I ActivityManager: Start proc 3113:com.android.shell/2000 for broadcast {com.android.shell/com.android.shell.HeapDumpReceiver}
+12-12 08:20:56.264   561   617 I ActivityManager: Killing 3045:com.android.nfc/1027 (adj 905): change com.android.nfc
+12-12 08:20:56.268   561   648 V ActivityManager: Got obituary of 1349:com.google.android.ext.services
+12-12 08:20:56.275   561   592 W ActivityManager: Rescheduling restart of crashed service com.google.android.ext.services/android.ext.services.autofill.InlineSuggestionRenderServiceImpl in 9882ms for mem-pressure-event
+12-12 08:20:56.276   561  1839 V ActivityManager: Got obituary of 3045:com.android.nfc
+12-12 08:20:56.487   561  1954 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{9d28dbb com.google.android.devicelockcontroller/10191} BLOCKED
+12-12 08:20:56.487   561  1954 I AppsFilter: interaction: PackageSetting{fe9ab5a dev.phantom.guest/10210} -> PackageSetting{9d28dbb com.google.android.devicelockcontroller/10191} BLOCKED
+12-12 08:20:56.505   561   617 I ActivityManager: Killing 2237:com.google.android.devicelockcontroller/u0a191 (adj 100): change com.google.android.devicelockcontroller
+12-12 08:20:56.540   561   617 W ActivityManager: Scheduling restart of crashed service com.google.android.devicelockcontroller/com.android.devicelockcontroller.DeviceLockControllerService in 29617ms for connection
+12-12 08:20:56.542   561   617 W ActivityManager: Scheduling restart of crashed service com.google.android.devicelockcontroller/androidx.work.impl.background.systemjob.SystemJobService in 49615ms for connection
+12-12 08:20:56.569   909   954 V WindowManagerShell: Transition requested (#12): android.os.BinderProxy@6d73160 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.runtime.StubActivity0 } baseActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} topActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} origActivity=null realActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} numActivities=1 lastActiveTime=41990 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@aeb7619} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{49316de dev.phantom.app.runtime.StubActivity0} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 12 }
+12-12 08:20:56.572   561   576 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=dev.phantom.app/.runtime.StubActivity0 (has extras)} with LAUNCH_MULTIPLE from uid 10209 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-12 08:20:56.598  1184  1184 I TopTaskTracker: onTaskMovedToFront: (moved taskInfo to front) taskId=9, baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.runtime.StubActivity0 }
+12-12 08:20:56.600   561  1696 D CoreBackPreview: Window{76385d u0 dev.phantom.app/dev.phantom.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c049e52, mPriority=0, mIsAnimationCallback=false}
+12-12 08:20:56.612   561  1699 D CoreBackPreview: Window{ed986b4 u0 Splash Screen dev.phantom.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ba09523, mPriority=0, mIsAnimationCallback=false}
+12-12 08:20:56.620   561   617 I ActivityManager:   Force stopping service ServiceRecord{dede552 u0 com.google.android.devicelockcontroller/com.android.devicelockcontroller.DeviceLockControllerService c:android}
+12-12 08:20:56.620   561   617 I ActivityManager:   Force stopping service ServiceRecord{5b35fc6 u0 com.google.android.devicelockcontroller/androidx.work.impl.background.systemjob.SystemJobService c:android}
+12-12 08:20:56.621   561  1950 W system_server: Long monitor contention with owner PackageManager (617) at android.util.Pair com.android.server.am.ProcessList.getNumForegroundServices()(ProcessList.java:5630) waiters=0 in void com.android.server.am.ActivityManagerService.finishReceiver(android.os.IBinder, int, java.lang.String, android.os.Bundle, boolean, int) for 112ms
+12-12 08:20:56.624   561   593 I ActivityManager: reportOnUserCompletedEvent(0): stored=10, eligible=111
+12-12 08:20:56.663   561  3155 D SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.am.ActivityManagerService$Lifecycle
+12-12 08:20:56.663   561  3155 V SystemServerTimingAsync: ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.am.ActivityManagerService$Lifecycle took to complete: 0ms
+12-12 08:20:56.684   561  1707 V ActivityManager: Got obituary of 2237:com.google.android.devicelockcontroller
+12-12 08:20:56.720   561   594 I ActivityManager: Start proc 3159:dev.phantom.app:g0/u0a209 for next-top-activity {dev.phantom.app/dev.phantom.app.runtime.StubActivity0}
+12-12 08:20:56.720   561   594 W ActivityManager: Slow operation: 51ms so far, now at startProcess: starting to update pids map
+12-12 08:20:56.721   561   594 W ActivityManager: Slow operation: 52ms so far, now at startProcess: done updating pids map
+12-12 08:20:56.819   561   581 W Looper  : Slow dispatch took 102ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=68
+12-12 08:20:56.837   561   594 W ActivityManager: Slow operation: 72ms so far, now at startProcess: returned from zygote!
+12-12 08:20:56.838   561   594 W ActivityManager: Slow operation: 74ms so far, now at startProcess: done updating battery stats
+12-12 08:20:56.838   561   594 W ActivityManager: Slow operation: 74ms so far, now at startProcess: building log message
+12-12 08:20:56.838   561   594 I ActivityManager: Start proc 3176:com.google.android.configupdater/u0a135 for broadcast {com.google.android.configupdater/com.google.android.configupdater.MainReceiver}
+12-12 08:20:56.838   561   594 W ActivityManager: Slow operation: 74ms so far, now at startProcess: starting to update pids map
+12-12 08:20:56.842   561   594 W ActivityManager: Slow operation: 78ms so far, now at startProcess: done updating pids map
+12-12 08:20:56.942  3159  3159 W ziparchive: Unable to open '/data/app/~~Aoyn4Nt3hP-S_1zM7G-hsQ==/dev.phantom.app-h499kolYf_RQ9VkBKqxgQg==/base.dm': No such file or directory
+12-12 08:20:56.942  3159  3159 W ziparchive: Unable to open '/data/app/~~Aoyn4Nt3hP-S_1zM7G-hsQ==/dev.phantom.app-h499kolYf_RQ9VkBKqxgQg==/base.dm': No such file or directory
+12-12 08:20:56.974  3159  3159 D nativeloader: Configuring clns-7 for other apk /data/app/~~Aoyn4Nt3hP-S_1zM7G-hsQ==/dev.phantom.app-h499kolYf_RQ9VkBKqxgQg==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~Aoyn4Nt3hP-S_1zM7G-hsQ==/dev.phantom.app-h499kolYf_RQ9VkBKqxgQg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.phantom.app
+12-12 08:20:57.065   561   583 W ActivityTaskManager: Activity top resumed state loss timeout for ActivityRecord{224db23 u0 dev.phantom.app/.MainActivity t8}
+12-12 08:20:57.066  3080  3093 I dev.phantom.app: Compiler allocated 4219KB to compile void android.widget.TextView.<init>(android.content.Context, android.util.AttributeSet, int, int)
+12-12 08:20:57.079   561   662 D ActivityManager: freezing 1890 com.android.cellbroadcastreceiver
+12-12 08:20:57.079   561   583 W ActivityTaskManager: Activity pause timeout for ActivityRecord{224db23 u0 dev.phantom.app/.MainActivity t8}
+12-12 08:20:57.248   561   580 V WindowManager: Sent Transition (#12) createdAt=12-12 08:20:56.552 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=9 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.phantom.app/.runtime.StubActivity0 } baseActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} topActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} origActivity=null realActivity=ComponentInfo{dev.phantom.app/dev.phantom.app.runtime.StubActivity0} numActivities=1 lastActiveTime=41990 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{193affd Task{d3e5bab #9 type=standard A=10209:dev.phantom.app.g0}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{62f34f2 dev.phantom.app.runtime.StubActivity0} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= falseisLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false topActivityEligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=320 topActivityLetterboxHeight=640 isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false cameraCompatTaskInfo=CameraCompatTaskInfo { cameraCompatControlState=hidden freeformCameraCompatMode=inactive}}}, pipTask = null, remoteTransition = null, displayChange = null, flags = 0, debugId = 12 }
+12-12 08:20:57.248   561   580 V WindowManager:         {WCT{RemoteToken{193affd Task{d3e5bab #9 type=standard A=10209:dev.phantom.app.g0}}} m=OPEN f=NONE leash=Surface(name=Task=9)/@0x4a889bc sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 taskParent=-1},
+12-12 08:20:57.248   561   580 V WindowManager:         {WCT{RemoteToken{d0b6980 Task{c17cb9e #8 type=standard A=10209:dev.phantom.app}}} m=TO_BACK f=NONE leash=Surface(name=Task=8)/@0x173ae11 sb=Rect(0, 0 - 320, 640) eb=Rect(0, 0 - 320, 640) d=0 taskParent=-1}
+12-12 08:20:57.254   561  1953 W ActivityManager: Slow operation: 83ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+12-12 08:20:57.266   561  1953 W ActivityManager: Slow operation: 96ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+12-12 08:20:57.283  1056  1056 D CarrierSvcBindHelper: onHandleForceStop: [dev.phantom.app]
+12-12 08:20:57.289  3159  3159 W .phantom.app:g0: Accessing hidden field Landroid/app/ActivityManager;->IActivityManagerSingleton:Landroid/util/Singleton; (unsupported, reflection, allowed)
+12-12 08:20:57.481   561  1699 W ActivityManager: Slow operation: 114ms so far, now at finishAttachApplicationInner: after mServices.attachApplicationLocked
+12-12 08:20:57.482   561  1699 W ActivityManager: Slow operation: 114ms so far, now at finishAttachApplicationInner: after dispatching broadcasts
+12-12 08:20:57.482   561  1699 W ActivityManager: Slow operation: 114ms so far, now at finishAttachApplicationInner: after updateOomAdjLocked
+12-12 08:20:57.537  3159  3159 W ziparchive: Unable to open '/data/app/~~igJ0NF3MlVHfAn3c-qe1dA==/dev.phantom.guest-fsdulmxbT9IxjGLl42K9Zg==/base.dm': No such file or directory
+12-12 08:20:57.537  3159  3159 W ziparchive: Unable to open '/data/app/~~igJ0NF3MlVHfAn3c-qe1dA==/dev.phantom.guest-fsdulmxbT9IxjGLl42K9Zg==/base.dm': No such file or directory
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{bf821bd com.android.cts.priv.ctsshim/10184} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{81c23b2 com.android.internal.display.cutout.emulation.corner/10002} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{4879f03 com.android.internal.display.cutout.emulation.double/10084} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f83ce80 com.google.android.onetimeinitializer/10128} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{b0a1cb9 com.google.android.ext.shared/10118} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{824c8fe com.android.virtualmachine.res/10207} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f5b285f com.android.managedprovisioning.auto_generated_rro_product__/10022} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{89752ac com.android.carrierconfig.auto_generated_rro_vendor__/10087} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a6cb75 com.google.android.server.deviceconfig.resources/10186} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a80770a com.android.systemui.emulation.pixel_3_xl/10043} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{8b3eb7b com.android.systemui.emulation.pixel_4_xl/10066} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{27ced98 com.android.systemui.emulation.pixel_fold/10020} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{b25a9f1 com.android.providers.telephony.auto_generated_characteristics_rro/10018} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a36f9d6 com.android.simappdialog.auto_generated_rro_product__/10011} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{b0bc457 com.android.htmlviewer/10116} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{c1f4b44 com.google.android.health.connect.backuprestore/10188} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{cd9f42d com.android.systemui.auto_generated_rro_product__/10044} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{900dd62 com.google.android.soundpicker/10163} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{49e4ef3 com.google.android.marvin.talkbackoverlay/10085} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{667d7b0 com.google.android.configupdater/10135} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ea629 com.android.internal.emulation.pixel_3a_xl/10021} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{9936dae com.android.internal.emulation.pixel_6_pro/10064} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1c4e74f com.android.internal.emulation.pixel_7_pro/10071} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{56abedc com.android.internal.emulation.pixel_8_pro/10047} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ec27be5 com.android.internal.emulation.pixel_9_pro/10013} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{2acb6ba com.android.internal.emulation.pixel_3a/10008} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{112a96b com.android.internal.emulation.pixel_4a/10039} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{852ecc8 com.android.internal.emulation.pixel_6a/10075} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a23f161 com.android.internal.emulation.pixel_7a/10070} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{6df8486 com.android.internal.emulation.pixel_8a/10007} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{d307147 com.google.android.overlay.googlewebview/10056} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{40e0d74 com.google.android.hotspot2.osulogin/10198} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{dcd429d com.android.simappdialog/10121} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{d1f6312 com.android.internal.display.cutout.emulation.hole/10049} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{878dae3 com.android.internal.display.cutout.emulation.tall/10005} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{cb88ce0 com.android.internal.systemui.navbar.threebutton/10082} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ac06b99 com.android.internal.ranchu.commonoverlay/10051} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{60c9e5e com.android.systemui.auto_generated_rro_vendor__/10090} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{654423f com.android.internal.systemui.navbar.twobutton/10001} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{9c9970c com.google.android.as/10136} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{6232855 com.android.compos.payload/10199} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a00426a com.android.systemui.emulation.pixel_3/10038} BLOCKED
+12-12 08:20:57.581   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{e54c35b com.android.systemui.emulation.pixel_4/10031} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ff17f8 com.android.systemui.emulation.pixel_5/10068} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7baf4d1 com.android.systemui.emulation.pixel_6/10042} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{bd81b36 com.android.systemui.emulation.pixel_7/10032} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{5123a37 com.android.systemui.emulation.pixel_8/10065} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{409bba4 com.android.systemui.emulation.pixel_9/10041} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{4290d0d com.android.printspooler/10127} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{c82b4c2 com.google.android.connectivity.resources.goldfish.overlay/10088} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{6c642d3 com.android.dreams.basic/10113} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{cf8ee10 com.google.android.networkstack.tethering.emulator/10029} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ee66d09 com.android.providers.settings.auto_generated_rro_product__/10077} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{b4b5b0e com.google.android.as.oss/10130} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{fa8392f com.android.traceur.auto_generated_rro_product__/10028} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{566db3c com.android.internal.emulation.pixel_9_pro_fold/10053} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{9d28dbb com.google.android.devicelockcontroller/10191} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{fffd0c5 com.android.internal.emulation.pixel_3/10016} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ee61a1a com.android.internal.emulation.pixel_4/10055} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{e09394b com.android.internal.emulation.pixel_5/10058} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{4646f28 com.android.internal.emulation.pixel_6/10024} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{991b441 com.android.internal.emulation.pixel_7/10017} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{33bbde6 com.android.internal.emulation.pixel_8/10030} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a301f27 com.android.internal.emulation.pixel_9/10061} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f2555d4 com.google.android.captiveportallogin/10120} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{904537d android.auto_generated_characteristics_rro/10050} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7f5d272 com.google.android.appsearch.apk/10190} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ff586c3 com.android.musicfx/10096} BLOCKED
+12-12 08:20:57.582   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{86bfb40 com.google.android.markup/10152} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7aa79 com.google.android.webview/10151} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{bcaa3be com.google.android.rkpdapp/10203} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{61fcc1f com.android.server.telecom.auto_generated_rro_product__/10037} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ab58b6c com.android.phone.auto_generated_characteristics_rro/10040} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{14f7535 com.google.android.overlay.googleconfig/10076} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{893dca com.android.bips.auto_generated_rro_product__/10048} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f7f0b3b com.google.android.apps.customization.pixel/10150} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{925f258 com.google.android.tag/10099} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{d0f2fb1 com.google.android.overlay.permissioncontroller/10057} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{3e56c96 com.google.android.partnersetup/10131} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1c92017 com.google.android.apps.wallpaper.nexus/10159} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{333dc04 com.google.android.apps.nexuslauncher/10178} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{93615ed com.android.theme.font.notoserifsource/10046} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{903bc22 com.google.android.safetycenter.resources/10193} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{e35a6b3 com.android.internal.display.cutout.emulation.waterfall/10025} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{714b470 com.android.internal.systemui.navbar.transparent/10083} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{16b23e9 com.google.android.connectivity.resources/10204} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ec5786e com.android.providers.contacts.auto_generated_rro_product__/10034} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7d9fb0f com.google.android.feedback/10172} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ee8a79c com.google.android.printservice.recommendation/10119} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ac915a5 com.android.systemui.emulation.pixel_3a_xl/10078} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ed4ad7a com.android.systemui.emulation.pixel_6_pro/10035} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{3c5392b com.android.systemui.emulation.pixel_7_pro/10060} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{4a6a188 com.android.systemui.emulation.pixel_8_pro/10072} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{75a6721 com.android.systemui.emulation.pixel_9_pro/10023} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1702746 com.android.carrierconfig.auto_generated_rro_product__/10006} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{edc3d07 com.android.devicediagnostics.auto_generated_rro_product__/10062} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{8c84e34 com.android.providers.partnerbookmarks/10114} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{555545d com.android.wallpaper.livepicker/10097} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1f771d2 com.android.providers.telephony.auto_generated_rro_product__/10033} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{575a2a3 com.android.phone.auto_generated_rro_vendor__/10089} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7b619a0 com.android.imsserviceentitlement/10139} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{617d959 com.android.internal.emulation.pixel_9_pro_xl/10012} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{36d91e com.google.android.healthconnect.controller/10187} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{8b5c5ff com.android.internal.emulation.pixel_2_xl/10000} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{9f32fcc com.android.internal.emulation.pixel_3_xl/10080} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{8e3b215 com.android.internal.emulation.pixel_4_xl/10036} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a73692a com.android.internal.emulation.pixel_fold/10015} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{daac31b com.android.bookmarkprovider/10112} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{b097cb8 com.google.android.overlay.pixelconfigcommon/10003} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{55a5a91 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10045} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{c36edf6 com.android.systemui.emulation.pixel_3a/10074} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{22875f7 com.android.systemui.emulation.pixel_4a/10059} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{335ac64 com.android.systemui.emulation.pixel_6a/10073} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1b90ecd com.android.systemui.emulation.pixel_7a/10081} BLOCKED
+12-12 08:20:57.583   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ddbf382 com.android.systemui.emulation.pixel_8a/10069} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{3647a93 com.google.android.settings.intelligence/10140} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{fd32ad0 com.google.android.uwb.resources/10192} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{883fb7e com.android.cts.ctsshim/10185} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{d4cac9 com.google.android.wifi.resources/10196} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{d9c5ce com.google.android.wifi.dialog/10197} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{2522cef com.android.wallpaper/10177} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ebb8268 com.android.microdroid.empty_payload/10208} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{68823fc com.google.android.apps.wallpaper/10176} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{3d64a85 com.google.android.odad/10133} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{4d070da com.android.settings.auto_generated_rro_product__/10079} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1bea90b com.android.systemui.emulation.pixel_9_pro_xl/10027} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f3183e8 com.android.companiondevicemanager.auto_generated_characteristics_rro/10054} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{bb60a01 com.android.internal.systemui.navbar.gestural/10014} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{154c0a6 com.android.bluetoothmidiservice/10115} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a2ccae7 com.android.storagemanager.auto_generated_rro_product__/10019} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{8ef694 com.android.phone.auto_generated_rro_product__/10010} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{678453d com.android.systemui.emulation.pixel_9_pro_fold/10026} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7c4132 android.auto_generated_rro_product__/10009} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f712e83 android.auto_generated_rro_vendor__/10086} BLOCKED
+12-12 08:20:57.584   561  1953 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{baee800 com.google.android.apps.restore/10138} BLOCKED
+12-12 08:20:57.587   561   594 I ActivityManager: Start proc 3219:com.google.android.federatedcompute/u0a202 for broadcast {com.google.android.federatedcompute/com.android.federatedcompute.services.FederatedComputeBroadcastReceiver}
+12-12 08:20:57.820  3080  3093 I dev.phantom.app: Compiler allocated 5174KB to compile void android.view.ViewRootImpl.performTraversals()
+12-12 08:20:57.828   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{bf821bd com.android.cts.priv.ctsshim/10184} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{81c23b2 com.android.internal.display.cutout.emulation.corner/10002} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{4879f03 com.android.internal.display.cutout.emulation.double/10084} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f83ce80 com.google.android.onetimeinitializer/10128} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{b0a1cb9 com.google.android.ext.shared/10118} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{824c8fe com.android.virtualmachine.res/10207} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f5b285f com.android.managedprovisioning.auto_generated_rro_product__/10022} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{89752ac com.android.carrierconfig.auto_generated_rro_vendor__/10087} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a6cb75 com.google.android.server.deviceconfig.resources/10186} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a80770a com.android.systemui.emulation.pixel_3_xl/10043} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{8b3eb7b com.android.systemui.emulation.pixel_4_xl/10066} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{27ced98 com.android.systemui.emulation.pixel_fold/10020} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{b25a9f1 com.android.providers.telephony.auto_generated_characteristics_rro/10018} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a36f9d6 com.android.simappdialog.auto_generated_rro_product__/10011} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{b0bc457 com.android.htmlviewer/10116} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{c1f4b44 com.google.android.health.connect.backuprestore/10188} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{cd9f42d com.android.systemui.auto_generated_rro_product__/10044} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{900dd62 com.google.android.soundpicker/10163} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{49e4ef3 com.google.android.marvin.talkbackoverlay/10085} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{667d7b0 com.google.android.configupdater/10135} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ea629 com.android.internal.emulation.pixel_3a_xl/10021} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{9936dae com.android.internal.emulation.pixel_6_pro/10064} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1c4e74f com.android.internal.emulation.pixel_7_pro/10071} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{56abedc com.android.internal.emulation.pixel_8_pro/10047} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ec27be5 com.android.internal.emulation.pixel_9_pro/10013} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{2acb6ba com.android.internal.emulation.pixel_3a/10008} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{112a96b com.android.internal.emulation.pixel_4a/10039} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{852ecc8 com.android.internal.emulation.pixel_6a/10075} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a23f161 com.android.internal.emulation.pixel_7a/10070} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{6df8486 com.android.internal.emulation.pixel_8a/10007} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{d307147 com.google.android.overlay.googlewebview/10056} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{40e0d74 com.google.android.hotspot2.osulogin/10198} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{dcd429d com.android.simappdialog/10121} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{d1f6312 com.android.internal.display.cutout.emulation.hole/10049} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{878dae3 com.android.internal.display.cutout.emulation.tall/10005} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{cb88ce0 com.android.internal.systemui.navbar.threebutton/10082} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ac06b99 com.android.internal.ranchu.commonoverlay/10051} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{60c9e5e com.android.systemui.auto_generated_rro_vendor__/10090} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{654423f com.android.internal.systemui.navbar.twobutton/10001} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{9c9970c com.google.android.as/10136} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{6232855 com.android.compos.payload/10199} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a00426a com.android.systemui.emulation.pixel_3/10038} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{e54c35b com.android.systemui.emulation.pixel_4/10031} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ff17f8 com.android.systemui.emulation.pixel_5/10068} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7baf4d1 com.android.systemui.emulation.pixel_6/10042} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{bd81b36 com.android.systemui.emulation.pixel_7/10032} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{5123a37 com.android.systemui.emulation.pixel_8/10065} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{409bba4 com.android.systemui.emulation.pixel_9/10041} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{4290d0d com.android.printspooler/10127} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{c82b4c2 com.google.android.connectivity.resources.goldfish.overlay/10088} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{6c642d3 com.android.dreams.basic/10113} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{cf8ee10 com.google.android.networkstack.tethering.emulator/10029} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ee66d09 com.android.providers.settings.auto_generated_rro_product__/10077} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{b4b5b0e com.google.android.as.oss/10130} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{fa8392f com.android.traceur.auto_generated_rro_product__/10028} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{566db3c com.android.internal.emulation.pixel_9_pro_fold/10053} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{9d28dbb com.google.android.devicelockcontroller/10191} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{fffd0c5 com.android.internal.emulation.pixel_3/10016} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ee61a1a com.android.internal.emulation.pixel_4/10055} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{e09394b com.android.internal.emulation.pixel_5/10058} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{4646f28 com.android.internal.emulation.pixel_6/10024} BLOCKED
+12-12 08:20:57.830   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{991b441 com.android.internal.emulation.pixel_7/10017} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{33bbde6 com.android.internal.emulation.pixel_8/10030} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a301f27 com.android.internal.emulation.pixel_9/10061} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f2555d4 com.google.android.captiveportallogin/10120} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{904537d android.auto_generated_characteristics_rro/10050} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7f5d272 com.google.android.appsearch.apk/10190} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ff586c3 com.android.musicfx/10096} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{86bfb40 com.google.android.markup/10152} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7aa79 com.google.android.webview/10151} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{bcaa3be com.google.android.rkpdapp/10203} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{61fcc1f com.android.server.telecom.auto_generated_rro_product__/10037} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ab58b6c com.android.phone.auto_generated_characteristics_rro/10040} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{14f7535 com.google.android.overlay.googleconfig/10076} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{893dca com.android.bips.auto_generated_rro_product__/10048} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f7f0b3b com.google.android.apps.customization.pixel/10150} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{925f258 com.google.android.tag/10099} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{d0f2fb1 com.google.android.overlay.permissioncontroller/10057} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{3e56c96 com.google.android.partnersetup/10131} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1c92017 com.google.android.apps.wallpaper.nexus/10159} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{333dc04 com.google.android.apps.nexuslauncher/10178} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{93615ed com.android.theme.font.notoserifsource/10046} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{903bc22 com.google.android.safetycenter.resources/10193} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{e35a6b3 com.android.internal.display.cutout.emulation.waterfall/10025} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{714b470 com.android.internal.systemui.navbar.transparent/10083} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{16b23e9 com.google.android.connectivity.resources/10204} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ec5786e com.android.providers.contacts.auto_generated_rro_product__/10034} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7d9fb0f com.google.android.feedback/10172} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ee8a79c com.google.android.printservice.recommendation/10119} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ac915a5 com.android.systemui.emulation.pixel_3a_xl/10078} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ed4ad7a com.android.systemui.emulation.pixel_6_pro/10035} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{3c5392b com.android.systemui.emulation.pixel_7_pro/10060} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{4a6a188 com.android.systemui.emulation.pixel_8_pro/10072} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{75a6721 com.android.systemui.emulation.pixel_9_pro/10023} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1702746 com.android.carrierconfig.auto_generated_rro_product__/10006} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{edc3d07 com.android.devicediagnostics.auto_generated_rro_product__/10062} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{8c84e34 com.android.providers.partnerbookmarks/10114} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{555545d com.android.wallpaper.livepicker/10097} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1f771d2 com.android.providers.telephony.auto_generated_rro_product__/10033} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{575a2a3 com.android.phone.auto_generated_rro_vendor__/10089} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7b619a0 com.android.imsserviceentitlement/10139} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{617d959 com.android.internal.emulation.pixel_9_pro_xl/10012} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{36d91e com.google.android.healthconnect.controller/10187} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{8b5c5ff com.android.internal.emulation.pixel_2_xl/10000} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{9f32fcc com.android.internal.emulation.pixel_3_xl/10080} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{8e3b215 com.android.internal.emulation.pixel_4_xl/10036} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a73692a com.android.internal.emulation.pixel_fold/10015} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{daac31b com.android.bookmarkprovider/10112} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{b097cb8 com.google.android.overlay.pixelconfigcommon/10003} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{55a5a91 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10045} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{c36edf6 com.android.systemui.emulation.pixel_3a/10074} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{22875f7 com.android.systemui.emulation.pixel_4a/10059} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{335ac64 com.android.systemui.emulation.pixel_6a/10073} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1b90ecd com.android.systemui.emulation.pixel_7a/10081} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ddbf382 com.android.systemui.emulation.pixel_8a/10069} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{3647a93 com.google.android.settings.intelligence/10140} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{fd32ad0 com.google.android.uwb.resources/10192} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{883fb7e com.android.cts.ctsshim/10185} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{d4cac9 com.google.android.wifi.resources/10196} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{d9c5ce com.google.android.wifi.dialog/10197} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{2522cef com.android.wallpaper/10177} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{ebb8268 com.android.microdroid.empty_payload/10208} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{68823fc com.google.android.apps.wallpaper/10176} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{3d64a85 com.google.android.odad/10133} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{4d070da com.android.settings.auto_generated_rro_product__/10079} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{1bea90b com.android.systemui.emulation.pixel_9_pro_xl/10027} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f3183e8 com.android.companiondevicemanager.auto_generated_characteristics_rro/10054} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{bb60a01 com.android.internal.systemui.navbar.gestural/10014} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{154c0a6 com.android.bluetoothmidiservice/10115} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{a2ccae7 com.android.storagemanager.auto_generated_rro_product__/10019} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{8ef694 com.android.phone.auto_generated_rro_product__/10010} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{678453d com.android.systemui.emulation.pixel_9_pro_fold/10026} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{7c4132 android.auto_generated_rro_product__/10009} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{f712e83 android.auto_generated_rro_vendor__/10086} BLOCKED
+12-12 08:20:57.831   561  1707 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{baee800 com.google.android.apps.restore/10138} BLOCKED
+12-12 08:20:57.966   561   979 D CoreBackPreview: Window{bf73a7c u0 Splash Screen dev.phantom.app}: Setting back callback null
+12-12 08:20:57.966   561   648 W InputManager-JNI: Input channel object 'bf73a7c Splash Screen dev.phantom.app (client)' was disposed without first being removed with the input manager!
+12-12 08:20:57.992   561   979 D CoreBackPreview: Window{192af8 u0 dev.phantom.app/dev.phantom.app.runtime.StubActivity0}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2f7e636, mPriority=0, mIsAnimationCallback=false}
+12-12 08:20:58.429   561   580 W ziparchive: Unable to open '/data/app/~~Aoyn4Nt3hP-S_1zM7G-hsQ==/dev.phantom.app-h499kolYf_RQ9VkBKqxgQg==/base.dm': No such file or directory
+12-12 08:20:58.429   561   662 D ActivityManager: freezing 2586 com.android.chrome
+12-12 08:20:58.442   561   594 I ActivityManager: Start proc 3243:com.google.android.healthconnect.controller/u0a187 for broadcast {com.google.android.healthconnect.controller/com.android.healthconnect.controller.safetycenter.SafetySourceBroadcastReceiver}
+12-12 08:20:58.447   561   580 I ActivityTaskManager: Displayed dev.phantom.app/.runtime.StubActivity0 for user 0: +2s962ms
+12-12 08:20:58.451   561   594 W ActivityManager: Slow operation: 54ms so far, now at startProcess: done updating pids map
+12-12 08:20:58.461   561  1044 D CoreBackPreview: Window{ed986b4 u0 Splash Screen dev.phantom.app}: Setting back callback null
+12-12 08:20:58.461   561  1044 W InputManager-JNI: Input channel object 'ed986b4 Splash Screen dev.phantom.app (client)' was disposed without first being removed with the input manager!
+12-12 08:20:58.542   561   684 I ImeTracker: dev.phantom.app:e270fa5: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false
+12-12 08:20:58.554   561   684 I ImeTracker: dev.phantom.app:e270fa5: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 08:20:58.570   561   593 D ActivityManager: sync unfroze 2446 com.android.carrierdefaultapp for 3
+12-12 08:20:58.601  1329  1329 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1986 onStartInput(EditorInfo{EditorInfo{packageName=dev.phantom.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-12 08:20:58.604   561  1044 W PackageConfigPersister: App-specific configuration not found for packageName: dev.phantom.app and userId: 0
+12-12 08:20:58.881   561   593 D ActivityManager: sync unfroze 2586 com.android.chrome for 3
+12-12 08:20:58.942   561  1699 I ActivityManager: Background started FGS: Allowed [callingPackage: com.google.android.apps.wellbeing; callingUid: 10142; uidState: BFGS; uidBFSL: [BFSL]; intent: Intent { cmp=com.google.android.apps.wellbeing/com.google.apps.tiktok.concurrent.InternalForegroundService (has extras) }; code:BACKGROUND_ACTIVITY_PERMISSION; tempAllowListReason:<f67e5f0 android.intent.action.BOOT_COMPLETED/u0,reasonCode:BOOT_COMPLETED,duration:20000,callingUid:1000>; targetSdkVersion:34; callerTargetSdkVersion:34; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-12 08:20:58.991   561  1950 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{35321c3 com.google.android.healthconnect.controller/10187} BLOCKED
+12-12 08:20:58.991   561  1950 I AppsFilter: interaction: PackageSetting{fe9ab5a dev.phantom.guest/10210} -> PackageSetting{35321c3 com.google.android.healthconnect.controller/10187} BLOCKED
+12-12 08:20:59.005   561   617 I ActivityManager: Killing 3243:com.google.android.healthconnect.controller/u0a187 (adj 905): change com.google.android.healthconnect.controller
+12-12 08:20:59.025   561  1694 V ActivityManager: Got obituary of 3243:com.google.android.healthconnect.controller
+12-12 08:20:59.119   561   594 I ActivityManager: Start proc 3273:com.google.android.ondevicepersonalization.services/u0a201 for broadcast {com.google.android.ondevicepersonalization.services/com.android.ondevicepersonalization.services.OnDevicePersonalizationBroadcastReceiver}
+12-12 08:21:01.111   561   873 W ActivityManager: pid 1346 com.google.android.gms sent binder code 1 with flags 2 to frozen apps and got error -2147483646
+12-12 08:21:01.881   561   617 I AppsFilter: interaction: PackageSetting{fe9ab5a dev.phantom.guest/10210} -> PackageSetting{f2fc3d1 com.google.android.youtube/10167} BLOCKED
+12-12 08:21:01.881   561   617 I AppsFilter: interaction: PackageSetting{fe9ab5a dev.phantom.guest/10210} -> PackageSetting{9a63e36 com.google.android.googlequicksearchbox/10144} BLOCKED
+12-12 08:21:01.881   561   617 I AppsFilter: interaction: PackageSetting{fe9ab5a dev.phantom.guest/10210} -> PackageSetting{6812137 com.android.camera2/10158} BLOCKED
+12-12 08:21:01.881   561   617 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{4a416a4 com.google.android.as/10136} BLOCKED
+12-12 08:21:01.881   561   617 I AppsFilter: interaction: PackageSetting{fe9ab5a dev.phantom.guest/10210} -> PackageSetting{4a416a4 com.google.android.as/10136} BLOCKED
+12-12 08:21:01.881   561   617 I AppsFilter: interaction: PackageSetting{fe9ab5a dev.phantom.guest/10210} -> PackageSetting{ab2d315 com.google.android.apps.maps/10153} BLOCKED
+12-12 08:21:01.881   561   617 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{bcaa3be com.google.android.rkpdapp/10203} BLOCKED
+12-12 08:21:01.881   561   617 I AppsFilter: interaction: PackageSetting{fe9ab5a dev.phantom.guest/10210} -> PackageSetting{bcaa3be com.google.android.rkpdapp/10203} BLOCKED
+12-12 08:21:01.882   561   617 I AppsFilter: interaction: PackageSetting{a4f918b dev.phantom.app/10209} -> PackageSetting{3647a93 com.google.android.settings.intelligence/10140} BLOCKED
+12-12 08:21:01.882   561   617 I AppsFilter: interaction: PackageSetting{fe9ab5a dev.phantom.guest/10210} -> PackageSetting{3647a93 com.google.android.settings.intelligence/10140} BLOCKED
+12-12 08:21:02.421   561   979 W ActivityManager: Unable to start service Intent { cmp=com.google.android.apps.tachyon/.clientapi.ClientApiService } U=0: not found
+12-12 08:21:02.537   561   594 W ActivityManager: Slow operation: 53ms so far, now at startProcess: done updating battery stats
+12-12 08:21:02.537   561   594 W ActivityManager: Slow operation: 53ms so far, now at startProcess: building log message
