@@ -1,18 +1,18 @@
-08:34:05 [dev.phantom.app] launch org.fossify.clock in slot 1 (identity #1, androidId=fake hideApps=true spoof=false)
-08:34:06 [dev.phantom.app:g1] guest process starting
-08:34:06 [dev.phantom.app:g1] instrumentation hook: ok
-08:34:06 [dev.phantom.app:g1] slot 1 runs org.fossify.clock
-08:34:06 [dev.phantom.app:g1] android_id (fake): ok
-08:34:06 [dev.phantom.app:g1] provider guard: ok (6 authorities)
-08:34:06 [dev.phantom.app:g1] proxy: direct connection
-08:34:06 [dev.phantom.app:g1] package filter: ok
-08:34:06 [dev.phantom.app:g1] swapping dev.phantom.app.runtime.StubActivity1 for org.fossify.clock.activities.SplashActivity (org.fossify.clock)
-08:34:06 [dev.phantom.app:g1] guest identity: processName=ok
-08:34:06 [dev.phantom.app:g1] guest Application created: org.fossify.clock.App
-08:34:07 [dev.phantom.app:g1] providers started: 1 of 1
-08:34:07 [dev.phantom.app:g1] guest Application.onCreate done
-08:34:07 [dev.phantom.app:g1] guest activity created
-08:34:07 [dev.phantom.app:g1] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=org.fossify.clock:style/SplashTheme
-08:34:07 [dev.phantom.app:g1] swapping dev.phantom.app.runtime.StubActivity1 for org.fossify.clock.activities.MainActivity (org.fossify.clock)
-08:34:07 [dev.phantom.app:g1] guest activity created
-08:34:07 [dev.phantom.app:g1] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=org.fossify.clock:style/AppTheme
+08:40:55 [dev.phantom.app] launch org.fossify.clock in slot 1 (identity #1, androidId=fake hideApps=true spoof=false)
+08:40:55 [dev.phantom.app:g1] guest process starting
+08:40:55 [dev.phantom.app:g1] instrumentation hook: ok
+08:40:55 [dev.phantom.app:g1] slot 1 runs org.fossify.clock
+08:40:56 [dev.phantom.app:g1] android_id (fake): ok
+08:40:56 [dev.phantom.app:g1] provider guard: ok (6 authorities)
+08:40:56 [dev.phantom.app:g1] proxy: direct connection
+08:40:56 [dev.phantom.app:g1] package filter: ok
+08:40:56 [dev.phantom.app:g1] swapping dev.phantom.app.runtime.StubActivity1 for org.fossify.clock.activities.SplashActivity (org.fossify.clock)
+08:40:56 [dev.phantom.app:g1] guest identity: processName=ok
+08:40:56 [dev.phantom.app:g1] guest Application created: org.fossify.clock.App
+08:40:56 [dev.phantom.app:g1] providers started: 1 of 1
+08:40:56 [dev.phantom.app:g1] guest Application.onCreate done
+08:40:56 [dev.phantom.app:g1] guest activity created
+08:40:56 [dev.phantom.app:g1] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=org.fossify.clock:style/SplashTheme
+08:40:57 [dev.phantom.app:g1] swapping dev.phantom.app.runtime.StubActivity1 for org.fossify.clock.activities.MainActivity (org.fossify.clock)
+08:40:57 [dev.phantom.app:g1] guest activity created
+08:40:57 [dev.phantom.app:g1] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=org.fossify.clock:style/AppTheme

@@ -1,0 +1,2 @@
+    topResumedActivity=ActivityRecord{9bc45cd u0 dev.phantom.app/.runtime.StubActivity0 t9}
+  ResumedActivity: ActivityRecord{9bc45cd u0 dev.phantom.app/.runtime.StubActivity0 t9}
