@@ -1,0 +1,17 @@
+03:51:18 [dev.phantom.app] launch org.fossify.notes in slot 3 (identity #1, androidId=fake hideApps=true spoof=false)
+03:51:18 [dev.phantom.app:g3] guest process starting
+03:51:18 [dev.phantom.app:g3] instrumentation hook: ok
+03:51:18 [dev.phantom.app:g3] slot 3 runs org.fossify.notes
+03:51:18 [dev.phantom.app:g3] android_id (fake): ok
+03:51:18 [dev.phantom.app:g3] provider guard: ok (6 authorities)
+03:51:18 [dev.phantom.app:g3] proxy: direct connection
+03:51:18 [dev.phantom.app:g3] package filter: ok
+03:51:19 [dev.phantom.app:g3] swapping dev.phantom.app.runtime.StubActivity3 for org.fossify.notes.activities.SplashActivity (org.fossify.notes)
+03:51:19 [dev.phantom.app:g3] guest Application created: org.fossify.notes.App
+03:51:19 [dev.phantom.app:g3] providers started: 1 of 1
+03:51:19 [dev.phantom.app:g3] guest Application.onCreate done
+03:51:19 [dev.phantom.app:g3] guest activity created
+03:51:19 [dev.phantom.app:g3] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=org.fossify.notes:style/SplashTheme
+03:51:19 [dev.phantom.app:g3] swapping dev.phantom.app.runtime.StubActivity3 for org.fossify.notes.activities.MainActivity (org.fossify.notes)
+03:51:19 [dev.phantom.app:g3] guest activity created
+03:51:19 [dev.phantom.app:g3] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=org.fossify.notes:style/AppTheme

@@ -1,0 +1,35 @@
+03:51:00 [dev.phantom.app] launch org.fossify.musicplayer in slot 2 (identity #1, androidId=fake hideApps=true spoof=false)
+03:51:00 [dev.phantom.app:g2] guest process starting
+03:51:00 [dev.phantom.app:g2] instrumentation hook: ok
+03:51:00 [dev.phantom.app:g2] slot 2 runs org.fossify.musicplayer
+03:51:00 [dev.phantom.app:g2] android_id (fake): ok
+03:51:00 [dev.phantom.app:g2] provider guard: ok (6 authorities)
+03:51:00 [dev.phantom.app:g2] proxy: direct connection
+03:51:00 [dev.phantom.app:g2] package filter: ok
+03:51:01 [dev.phantom.app:g2] swapping dev.phantom.app.runtime.StubActivity2 for org.fossify.musicplayer.activities.SplashActivity (org.fossify.musicplayer)
+03:51:01 [dev.phantom.app:g2] guest Application created: org.fossify.musicplayer.App
+03:51:01 [dev.phantom.app:g2] providers started: 2 of 2
+03:51:01 [dev.phantom.app:g2] service: bind .playback.PlaybackService failed: android.os.RemoteException: Remote stack trace: | 	at com.android.server.am.ActivityManagerService.getIntentSenderWithFeatureAsApp(ActivityManagerService.java:5624) | 	at com.android.server.am.ActivityManagerService.getIntentSenderWithFeature(ActivityManagerService.java:5526)
+03:51:01 [dev.phantom.app:g2] guest Application.onCreate done
+03:51:01 [dev.phantom.app:g2] guest activity created
+03:51:01 [dev.phantom.app:g2] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=org.fossify.musicplayer:style/SplashTheme
+03:51:01 [dev.phantom.app:g2] swapping dev.phantom.app.runtime.StubActivity2 for org.fossify.musicplayer.activities.MainActivity (org.fossify.musicplayer)
+03:51:01 [dev.phantom.app:g2] guest activity created
+03:51:01 [dev.phantom.app:g2] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=org.fossify.musicplayer:style/AppTheme
+03:51:01 [dev.phantom.app:g2] permission request denied by PHANTOM: android.permission.READ_MEDIA_AUDIO
+03:51:03 [dev.phantom.app:g2] CRASH in main: java.lang.IllegalArgumentException: Service not registered: xn2@281bbd7
+	at android.app.LoadedApk.forgetServiceDispatcher(LoadedApk.java:2013)
+	at android.app.ContextImpl.unbindService(ContextImpl.java:2197)
+	at android.content.ContextWrapper.unbindService(ContextWrapper.java:925)
+	at dev.phantom.app.runtime.GuestContext.unbindService(GuestContext.kt:114)
+	at android.content.ContextWrapper.unbindService(ContextWrapper.java:925)
+	at qn2.run(r8-map-id-99cc0b04e66c22a7403a410c1efb607418f540e4cd19f66a28de1b3a43a83609:24)
+	at android.os.Handler.handleCallback(Handler.java:959)
+	at android.os.Handler.dispatchMessage(Handler.java:100)
+	at android.os.Looper.loopOnce(Looper.java:232)
+	at android.os.Looper.loop(Looper.java:317)
+	at android.app.ActivityThread.main(ActivityThread.java:8705)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:580)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:886)
+
