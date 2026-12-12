@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
+import android.content.res.Resources
 import android.content.ComponentName
 import android.content.pm.PackageManager
 import android.view.ContextThemeWrapper
@@ -182,6 +183,7 @@ object Hooks {
             ContextThemeWrapper::class.java.getDeclaredField("mResources")
                 .apply { isAccessible = true }.set(activity, rt.resources)
         }
+        var themeNote = "?"
         val themeRes = try {
             val info = rt.host.packageManager.getActivityInfo(
                 ComponentName(rt.spec.packageName, activity.javaClass.name),
@@ -197,20 +199,21 @@ object Hooks {
                 .apply { isAccessible = true }.set(activity, null)
         }
         step("themeId") {
-            // Force the theme to be rebuilt from the guest resources (mTheme no longer exists on new Android).
-            try {
-                ContextThemeWrapper::class.java.getDeclaredField("mThemeResource")
-                    .apply { isAccessible = true }.setInt(activity, 0)
-            } catch (_: Throwable) {
-            }
-            activity.setTheme(themeRes)
-            activity.theme.applyStyle(themeRes, true)
+            // setTheme(Theme) is the one reachable way to install a Theme built from the guest's resources.
+            val guestTheme = rt.resources.newTheme().apply { applyStyle(themeRes, true) }
+            val m = ContextThemeWrapper::class.java.getDeclaredMethod("setTheme", Resources.Theme::class.java)
+            m.isAccessible = true
+            m.invoke(activity, guestTheme)
+        }
+        step("themeName") {
+            val n = rt.resources.getResourceName(themeRes)
+            themeNote = n
         }
         step("application") {
             Activity::class.java.getDeclaredField("mApplication")
                 .apply { isAccessible = true }.set(activity, rt.ensureApplication())
         }
-        val result = steps.toString().trim()
+        val result = steps.toString().trim() + " theme=" + themeNote
         return if (result.contains("FAILED")) {
             result + " | ContextThemeWrapper " + describe(ContextThemeWrapper::class.java)
         } else {
