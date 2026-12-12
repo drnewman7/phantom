@@ -1,2 +1,2 @@
-    topResumedActivity=ActivityRecord{fb44ee5 u0 dev.phantom.app/.runtime.StubActivity1 t11}
-  ResumedActivity: ActivityRecord{fb44ee5 u0 dev.phantom.app/.runtime.StubActivity1 t11}
+    topResumedActivity=ActivityRecord{644c6b5 u0 dev.phantom.app/.runtime.StubActivity1 t11}
+  ResumedActivity: ActivityRecord{644c6b5 u0 dev.phantom.app/.runtime.StubActivity1 t11}

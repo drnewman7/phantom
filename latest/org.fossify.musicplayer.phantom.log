@@ -1,0 +1,20 @@
+10:05:56 [dev.phantom.app] launch org.fossify.musicplayer in slot 2 (identity #1, androidId=fake hideApps=true spoof=false)
+10:05:57 [dev.phantom.app:g2] guest process starting
+10:05:57 [dev.phantom.app:g2] instrumentation hook: ok
+10:05:57 [dev.phantom.app:g2] slot 2 runs org.fossify.musicplayer
+10:05:57 [dev.phantom.app:g2] android_id (fake): ok
+10:05:57 [dev.phantom.app:g2] system call guard: ok (6 authorities)
+10:05:57 [dev.phantom.app:g2] proxy: direct connection
+10:05:57 [dev.phantom.app:g2] package filter: ok
+10:05:57 [dev.phantom.app:g2] swapping dev.phantom.app.runtime.StubActivity2 for org.fossify.musicplayer.activities.SplashActivity (org.fossify.musicplayer)
+10:05:57 [dev.phantom.app:g2] guest identity: processName=ok
+10:05:57 [dev.phantom.app:g2] guest Application created: org.fossify.musicplayer.App
+10:05:57 [dev.phantom.app:g2] providers started: 2 of 2
+10:05:57 [dev.phantom.app:g2] service: bind .playback.PlaybackService failed: android.os.RemoteException: Remote stack trace: | 	at com.android.server.media.MediaSessionRecord$SessionStub.setMediaButtonBroadcastReceiver(MediaSessionRecord.java:1267) | 	at android.media.session.ISession$Stub.onTransact(ISession.java:256)
+10:05:57 [dev.phantom.app:g2] guest Application.onCreate done
+10:05:57 [dev.phantom.app:g2] guest activity created
+10:05:57 [dev.phantom.app:g2] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=org.fossify.musicplayer:style/SplashTheme
+10:05:57 [dev.phantom.app:g2] swapping dev.phantom.app.runtime.StubActivity2 for org.fossify.musicplayer.activities.MainActivity (org.fossify.musicplayer)
+10:05:57 [dev.phantom.app:g2] guest activity created
+10:05:57 [dev.phantom.app:g2] context swap: base=ok resources=ok inflater=ok themeId=ok themeName=ok application=ok theme=org.fossify.musicplayer:style/AppTheme
+10:05:58 [dev.phantom.app:g2] permission request answered by PHANTOM (denied): android.permission.READ_MEDIA_AUDIO
