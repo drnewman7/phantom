@@ -33,7 +33,7 @@ object Compat {
         lines += "Background receivers: ${rcv?.size ?: "?"} (not delivered; only live ones work)"
         lines += "Processes: ${if (processes.isEmpty()) "?" else processes.size.toString()} (all merged into one)"
         try {
-            val ai = pm.getApplicationInfo(pkg, PackageManager.ApplicationInfoFlags.of(0))
+            val ai = VirtualApps.info(context, pkg)?.applicationInfo ?: pm.getApplicationInfo(pkg, PackageManager.ApplicationInfoFlags.of(0))
             lines += "Split APKs: ${ai.splitSourceDirs?.size ?: 0}"
             lines += "Custom Application class: ${ai.className ?: "none"}"
         } catch (_: Throwable) {

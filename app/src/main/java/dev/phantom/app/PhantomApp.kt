@@ -72,9 +72,10 @@ class PhantomApp : Application() {
         } catch (t: Throwable) {
             PhantomLog.append(this, "proxy FAILED: $t")
         }
-        if (settings.hidePackages) {
+        val virtualInfo = if (dev.phantom.app.runtime.VirtualApps.has(this, guest)) dev.phantom.app.runtime.VirtualApps.info(this, guest) else null
+        if (settings.hidePackages || virtualInfo != null) {
             try {
-                PhantomLog.append(this, "package filter: " + Hooks.installPackageFilter(this, guest))
+                PhantomLog.append(this, "package filter: " + Hooks.installPackageFilter(this, guest, settings.hidePackages, virtualInfo))
             } catch (t: Throwable) {
                 PhantomLog.append(this, "package filter FAILED: $t")
             }

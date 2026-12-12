@@ -57,34 +57,62 @@
         <activity
             android:name=".runtime.StubActivity0"
             android:process=":g0"
+            android:taskAffinity="dev.phantom.app.g0"
+            android:documentLaunchMode="never"
             android:exported="false" />
         <activity
             android:name=".runtime.StubActivity1"
             android:process=":g1"
+            android:taskAffinity="dev.phantom.app.g1"
+            android:documentLaunchMode="never"
             android:exported="false" />
         <activity
             android:name=".runtime.StubActivity2"
             android:process=":g2"
+            android:taskAffinity="dev.phantom.app.g2"
+            android:documentLaunchMode="never"
             android:exported="false" />
         <activity
             android:name=".runtime.StubActivity3"
             android:process=":g3"
+            android:taskAffinity="dev.phantom.app.g3"
+            android:documentLaunchMode="never"
             android:exported="false" />
         <activity
             android:name=".runtime.StubActivity4"
             android:process=":g4"
+            android:taskAffinity="dev.phantom.app.g4"
+            android:documentLaunchMode="never"
             android:exported="false" />
         <activity
             android:name=".runtime.StubActivity5"
             android:process=":g5"
+            android:taskAffinity="dev.phantom.app.g5"
+            android:documentLaunchMode="never"
             android:exported="false" />
         <activity
             android:name=".runtime.StubActivity6"
             android:process=":g6"
+            android:taskAffinity="dev.phantom.app.g6"
+            android:documentLaunchMode="never"
             android:exported="false" />
         <activity
             android:name=".runtime.StubActivity7"
             android:process=":g7"
+            android:taskAffinity="dev.phantom.app.g7"
+            android:documentLaunchMode="never"
+            android:exported="false" />
+        <activity
+            android:name=".runtime.StubActivity8"
+            android:process=":g8"
+            android:taskAffinity="dev.phantom.app.g8"
+            android:documentLaunchMode="never"
+            android:exported="false" />
+        <activity
+            android:name=".runtime.StubActivity9"
+            android:process=":g9"
+            android:taskAffinity="dev.phantom.app.g9"
+            android:documentLaunchMode="never"
             android:exported="false" />
     </application>
 </manifest>

@@ -223,7 +223,12 @@ object Hooks {
      * itself. Works by wrapping the system package service that every PackageManager in this
      * process talks to.
      */
-    fun installPackageFilter(context: Context, guestPackage: String): String {
+    fun installPackageFilter(
+        context: Context,
+        guestPackage: String,
+        filter: Boolean = true,
+        virtual: PackageInfo? = null,
+    ): String {
         val atClass = Class.forName("android.app.ActivityThread")
         val iface = Class.forName("android.content.pm.IPackageManager")
         val field = atClass.getDeclaredField("sPackageManager").apply { isAccessible = true }
@@ -249,12 +254,34 @@ object Hooks {
 
         val handler = InvocationHandler { _, method, args ->
             val a = args ?: emptyArray<Any?>()
+            if (virtual != null) {
+                val first = a.firstOrNull()
+                when (method.name) {
+                    "getPackageInfo" -> if (first == guestPackage) return@InvocationHandler virtual
+                    "getApplicationInfo" -> if (first == guestPackage) return@InvocationHandler virtual.applicationInfo
+                    "getPackageUid" -> if (first == guestPackage) return@InvocationHandler virtual.applicationInfo?.uid
+                    "getActivityInfo", "getServiceInfo", "getReceiverInfo", "getProviderInfo" -> {
+                        val cn = first as? ComponentName
+                        if (cn != null && cn.packageName == guestPackage) {
+                            val all = listOfNotNull(virtual.activities, virtual.services, virtual.receivers, virtual.providers)
+                                .flatMap { it.asList() }
+                            all.firstOrNull { it.name == cn.className && it.javaClass.simpleName.let { n ->
+                                when (method.name) {
+                                    "getActivityInfo", "getReceiverInfo" -> n == "ActivityInfo"
+                                    "getServiceInfo" -> n == "ServiceInfo"
+                                    else -> n == "ProviderInfo"
+                                }
+                            } }?.let { return@InvocationHandler it }
+                        }
+                    }
+                }
+            }
             val result = try {
                 method.invoke(target, *a)
             } catch (e: InvocationTargetException) {
                 throw e.targetException
             }
-            if (result != null &&
+            if (filter && result != null &&
                 (method.name == "getInstalledPackages" || method.name == "getInstalledApplications")
             ) {
                 val list = result.javaClass.getMethod("getList").invoke(result) as List<*>

@@ -16,6 +16,7 @@ import android.widget.Switch
 import android.widget.Toast
 import android.content.pm.PackageManager
 import dev.phantom.app.runtime.Compat
+import dev.phantom.app.runtime.VirtualApps
 import dev.phantom.app.runtime.DeviceProfiles
 import dev.phantom.app.runtime.PermGroup
 import dev.phantom.app.runtime.PermissionGroups
@@ -40,7 +41,7 @@ class AppDetailActivity : Activity() {
 
     private fun render() {
         settings = SettingsStore.load(this, pkg)
-        val label = try {
+        val label = VirtualApps.label(this, pkg) ?: try {
             packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString()
         } catch (_: Exception) { pkg }
         val slot = SlotTable.slotOf(this, pkg)
@@ -50,7 +51,7 @@ class AppDetailActivity : Activity() {
         // Header
         val icon = ImageView(this).apply {
             layoutParams = LinearLayout.LayoutParams(Ui.dp(context, 64), Ui.dp(context, 64))
-            try { setImageDrawable(packageManager.getApplicationIcon(pkg)) } catch (_: Exception) {}
+            try { setImageDrawable(if (VirtualApps.has(context, pkg)) VirtualApps.icon(context, pkg) else packageManager.getApplicationIcon(pkg)) } catch (_: Exception) {}
         }
         val names = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL

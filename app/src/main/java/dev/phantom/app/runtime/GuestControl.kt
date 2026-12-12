@@ -51,6 +51,8 @@ object GuestControl {
         )
         val intent = Intent().setClassName(activity.packageName, Guests.stubClassName(slot))
             .putExtra(Guests.EXTRA_GUEST_CLASS, launcher)
+            // Each slot has its own task affinity, so every app opens in its own window in Recents.
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         // A running guest keeps its old settings, so restart it first.
         val wasRunning = stop(activity, pkg)
         if (wasRunning) {
@@ -79,6 +81,7 @@ object GuestControl {
         clearData(context, pkg)
         SlotTable.release(context, pkg)
         File(context.filesDir, "settings/$pkg.properties").delete()
+        VirtualApps.remove(context, pkg)
         PhantomLog.append(context, "removed $pkg from PHANTOM")
     }
 }

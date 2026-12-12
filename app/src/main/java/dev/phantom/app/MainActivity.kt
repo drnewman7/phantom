@@ -21,6 +21,7 @@ import android.widget.Toast
 import dev.phantom.app.runtime.GuestControl
 import dev.phantom.app.runtime.SettingsStore
 import dev.phantom.app.runtime.SlotTable
+import dev.phantom.app.runtime.VirtualApps
 
 class MainActivity : Activity() {
 
@@ -86,7 +87,7 @@ class MainActivity : Activity() {
             val row = shown[position]
             holder.title.text = row.label
             holder.icon.setImageDrawable(icons.getOrPut(row.pkg) {
-                try { packageManager.getApplicationIcon(row.pkg) } catch (_: Exception) { null }
+                if (VirtualApps.has(ctx, row.pkg)) VirtualApps.icon(ctx, row.pkg) else try { packageManager.getApplicationIcon(row.pkg) } catch (_: Exception) { null }
             })
             val slot = slots.entries.firstOrNull { it.value == row.pkg }?.key
             if (slot != null) {
@@ -95,7 +96,7 @@ class MainActivity : Activity() {
                 holder.badge.text = "Slot ${slot + 1}"
                 holder.badge.visibility = View.VISIBLE
             } else {
-                holder.sub.text = row.pkg
+                holder.sub.text = if (VirtualApps.has(ctx, row.pkg)) "${row.pkg}  ·  installed in PHANTOM" else row.pkg
                 holder.badge.visibility = View.GONE
             }
             return view
@@ -108,6 +109,7 @@ class MainActivity : Activity() {
         val title = Ui.text(this, "PHANTOM", 28f, Ui.TEXT, bold = true)
         val subtitle = Ui.text(this, "Run apps in a private space.", 13f, Ui.MUTED)
         val logButton = Ui.button(this, "Settings") { startActivity(Intent(this, SettingsActivity::class.java)) }
+        val installButton = Ui.button(this, "Install APK") { pickApk() }
         val top = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -118,6 +120,7 @@ class MainActivity : Activity() {
                 addView(subtitle)
             }
             addView(texts)
+            addView(installButton)
             addView(logButton)
         }
 
@@ -187,6 +190,38 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun pickApk() {
+        val i = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "*/*"
+            putExtra(Intent.EXTRA_MIME_TYPES, arrayOf("application/vnd.android.package-archive", "application/zip", "application/octet-stream", "*/*"))
+        }
+        startActivityForResult(i, 77)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        val uri = data?.data
+        if (requestCode != 77 || resultCode != RESULT_OK || uri == null) return
+        Toast.makeText(this, "Installing into PHANTOM…", Toast.LENGTH_SHORT).show()
+        Thread {
+            val msg = try {
+                val pkg = VirtualApps.install(this, uri)
+                "Installed ${VirtualApps.label(this, pkg) ?: pkg} in PHANTOM"
+            } catch (t: Throwable) {
+                dev.phantom.app.runtime.PhantomLog.append(this, "APK install failed: ${dev.phantom.app.runtime.PhantomLog.describe(t)}")
+                "Install failed: ${t.message ?: t.javaClass.simpleName}"
+            }
+            runOnUiThread {
+                Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+                all = loadApps()
+                icons.clear()
+                onResume()
+            }
+        }.start()
+    }
+
     override fun onResume() {
         super.onResume()
         slots = SlotTable.all(this)
@@ -202,8 +237,9 @@ class MainActivity : Activity() {
 
     private fun loadApps(): List<Row> {
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
-        return packageManager.queryIntentActivities(intent, 0)
-            .map { Row(it.loadLabel(packageManager).toString(), it.activityInfo.packageName) }
+        val virtual = VirtualApps.list(this).map { Row(VirtualApps.label(this, it) ?: it, it) }
+        return (virtual + packageManager.queryIntentActivities(intent, 0)
+            .map { Row(it.loadLabel(packageManager).toString(), it.activityInfo.packageName) })
             .filter { it.pkg != packageName }
             .distinctBy { it.pkg }
             .sortedBy { it.label.lowercase() }

@@ -17,6 +17,9 @@ class GuestSpec(
 
 object GuestResolver {
     fun resolve(context: Context, pkg: String): GuestSpec? =
+        if (VirtualApps.has(context, pkg)) resolveVirtual(context, pkg) else resolveInstalled(context, pkg)
+
+    private fun resolveInstalled(context: Context, pkg: String): GuestSpec? =
         try {
             val pm = context.packageManager
             val ai = pm.getApplicationInfo(pkg, PackageManager.ApplicationInfoFlags.of(0))
@@ -33,6 +36,20 @@ object GuestResolver {
             PhantomLog.append(context, "resolve($pkg) failed: $e")
             null
         }
+
+    private fun resolveVirtual(context: Context, pkg: String): GuestSpec? {
+        val pi = VirtualApps.info(context, pkg) ?: return null
+        val ai = pi.applicationInfo ?: return null
+        return GuestSpec(
+            packageName = pkg,
+            label = VirtualApps.label(context, pkg) ?: pkg,
+            appInfo = ai,
+            sourceDirs = VirtualApps.apks(context, pkg).map { it.path },
+            nativeLibDir = ai.nativeLibraryDir,
+            appClassName = ai.className,
+            launcherActivity = VirtualApps.launcher(context, pkg),
+        )
+    }
 
     /** Launcher components are often <activity-alias> entries; the class to load is the alias's target. */
     private fun realLauncher(pm: PackageManager, pkg: String): String? {
