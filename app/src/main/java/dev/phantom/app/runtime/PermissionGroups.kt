@@ -54,6 +54,7 @@ object PermissionGroups {
     fun isDenied(settings: GuestSettings, permission: String): Boolean {
         if (permission in alwaysBlocked) return true
         val group = groupOf(permission) ?: return false
+        if (group.id == "location" && settings.fakeLocation) return false
         return group.id !in settings.allowedGroups
     }
 

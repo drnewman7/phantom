@@ -230,6 +230,9 @@ class MainActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        val locked = dev.phantom.app.runtime.AppLock.gate(this)
+        findViewById<View>(android.R.id.content).visibility = if (locked) View.INVISIBLE else View.VISIBLE
+        if (locked) return
         slots = SlotTable.all(this)
         all = loadApps()
         icons.clear()

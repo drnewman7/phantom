@@ -69,6 +69,12 @@ class PhantomInstrumentation(
         val rt = GuestRuntime.get(context) ?: return
         if (activity.javaClass.classLoader !== rt.classLoader) return
         activity.intent?.setExtrasClassLoader(rt.classLoader)
+        if (rt.settings.blockScreenshots) {
+            activity.window.setFlags(
+                android.view.WindowManager.LayoutParams.FLAG_SECURE,
+                android.view.WindowManager.LayoutParams.FLAG_SECURE,
+            )
+        }
         PhantomLog.append(context, "context swap: " + Hooks.swapActivityContext(activity, rt))
     }
 
@@ -121,16 +127,17 @@ class PhantomInstrumentation(
             val rt = GuestRuntime.get(context)
             val names = intent.getStringArrayExtra("android.content.pm.extra.REQUEST_PERMISSIONS_NAMES")
             val activity = who as? Activity
-            if (rt != null && names != null && activity != null &&
-                names.all { PermissionGroups.isDenied(rt.settings, it) }
-            ) {
-                PhantomLog.append(context, "permission request denied by PHANTOM: ${names.joinToString()}")
-                Handler(Looper.getMainLooper()).post {
-                    activity.onRequestPermissionsResult(
-                        requestCode, names, IntArray(names.size) { PackageManager.PERMISSION_DENIED },
-                    )
+            if (rt != null && names != null && activity != null) {
+                val fakeGrant = rt.settings.fakeLocation &&
+                    names.all { PermissionGroups.groupOf(it)?.id == "location" }
+                if (fakeGrant || names.all { PermissionGroups.isDenied(rt.settings, it) }) {
+                    val result = if (fakeGrant) PackageManager.PERMISSION_GRANTED else PackageManager.PERMISSION_DENIED
+                    PhantomLog.append(context, "permission request answered by PHANTOM (${if (fakeGrant) "fake location" else "denied"}): ${names.joinToString()}")
+                    Handler(Looper.getMainLooper()).post {
+                        activity.onRequestPermissionsResult(requestCode, names, IntArray(names.size) { result })
+                    }
+                    return null
                 }
-                return null
             }
         }
         return callBase(execForString, who, contextThread, token, target, rewrite(intent), requestCode, options)

@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.ComponentName
 import android.content.ContextWrapper
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.content.ServiceConnection
 import android.os.Bundle
 import android.os.Handler
@@ -124,17 +125,28 @@ class GuestContext(base: Context, private val rt: GuestRuntime) : ContextWrapper
     // own anything in the real system, so give them a manager that reports "no widgets".
     override fun getSystemService(name: String): Any? {
         val svc = super.getSystemService(name)
-        if (name == APPWIDGET_SERVICE && svc != null) Hooks.neuterAppWidgets(svc)
+        if (svc == null) return null
+        when (name) {
+            APPWIDGET_SERVICE -> Hooks.neuterAppWidgets(svc)
+            CLIPBOARD_SERVICE -> if (rt.settings.blockClipboard) Hooks.guardClipboard(svc)
+            WIFI_SERVICE -> if (rt.settings.hideNetwork) Hooks.hideWifi(svc)
+            LOCATION_SERVICE -> if (rt.settings.fakeLocation) Hooks.fakeLocation(svc, rt.settings.lat, rt.settings.lon)
+        }
         return svc
     }
 
     // ---- Virtual permission manager ----
 
+    private fun fakeLocationGrant(permission: String) =
+        rt.settings.fakeLocation && PermissionGroups.groupOf(permission)?.id == "location"
+
     override fun checkSelfPermission(permission: String): Int =
-        if (PermissionGroups.isDenied(rt.settings, permission)) PermissionGroups.deniedResult()
+        if (fakeLocationGrant(permission)) PackageManager.PERMISSION_GRANTED
+        else if (PermissionGroups.isDenied(rt.settings, permission)) PermissionGroups.deniedResult()
         else super.checkSelfPermission(permission)
 
     override fun checkPermission(permission: String, pid: Int, uid: Int): Int =
-        if (PermissionGroups.isDenied(rt.settings, permission)) PermissionGroups.deniedResult()
+        if (fakeLocationGrant(permission)) PackageManager.PERMISSION_GRANTED
+        else if (PermissionGroups.isDenied(rt.settings, permission)) PermissionGroups.deniedResult()
         else super.checkPermission(permission, pid, uid)
 }

@@ -7,6 +7,7 @@ import android.os.Bundle
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.Toast
+import dev.phantom.app.runtime.AppLock
 import dev.phantom.app.runtime.GlobalStore
 import dev.phantom.app.runtime.GuestControl
 import dev.phantom.app.runtime.SettingsStore
@@ -21,10 +22,25 @@ class SettingsActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
-        render()
+        if (AppLock.gate(this)) setContentView(android.view.View(this).apply { setBackgroundColor(Ui.BG) }) else render()
+    }
+
+    private fun askPin() {
+        val input = android.widget.EditText(this).apply {
+            hint = "New PIN (4 to 12 digits)"
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_VARIATION_PASSWORD
+        }
+        AlertDialog.Builder(this).setTitle("Set a PIN").setView(input)
+            .setPositiveButton("Save") { _, _ ->
+                val pin = input.text.toString()
+                if (pin.length !in 4..12) Toast.makeText(this, "Use 4 to 12 digits", Toast.LENGTH_LONG).show()
+                else { AppLock.setPin(this, pin); render() }
+            }
+            .setNegativeButton("Cancel", null).show()
     }
 
     private fun render() {
+        if (AppLock.needsUnlock(this)) return
         val g = GlobalStore.load(this)
         val column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         column.addView(Ui.text(this, "Settings", 28f, Ui.TEXT, bold = true))
@@ -36,6 +52,19 @@ class SettingsActivity : Activity() {
                 g.animatedBackground = it
                 GlobalStore.save(context, g)
             })
+        })
+
+        column.addView(Ui.card(this).apply {
+            addView(Ui.text(context, "App lock", 16f, Ui.TEXT, bold = true))
+            addView(Ui.text(context, if (AppLock.enabled(context)) "PHANTOM asks for your PIN when you open it." else "Ask for a PIN before PHANTOM opens.", 12f, Ui.MUTED))
+            addView(Ui.fullWidth(context, Ui.button(context, if (AppLock.enabled(context)) "Change PIN" else "Set PIN") { askPin() }, 10))
+            if (AppLock.enabled(context)) {
+                addView(Ui.toggle(context, "Use fingerprint", "Unlock with your fingerprint. The PIN still works.", AppLock.fingerprintEnabled(context)) {
+                    AppLock.setFingerprint(context, it)
+                })
+                addView(Ui.fullWidth(context, Ui.button(context, "Turn off lock", danger = true) { AppLock.clear(context); render() }, 8))
+            }
+            addView(Ui.text(context, "The lock protects PHANTOM's screens and shortcuts. It does not encrypt the apps' data files.", 12f, Ui.MUTED))
         })
 
         column.addView(Ui.card(this).apply {

@@ -370,4 +370,140 @@ object Hooks {
             }
         }
     }
+
+    // ---- Service wrappers: clipboard, Wi-Fi details, location ----
+
+    private fun swapService(
+        manager: Any,
+        tag: String,
+        field: String,
+        ifaceName: String,
+        handler: (target: Any, method: java.lang.reflect.Method, args: Array<Any?>) -> Any?,
+    ) {
+        try {
+            val f = manager.javaClass.getDeclaredField(field).apply { isAccessible = true }
+            val orig = f.get(manager) ?: return
+            if (Proxy.isProxyClass(orig.javaClass)) return
+            val iface = Class.forName(ifaceName)
+            f.set(manager, Proxy.newProxyInstance(iface.classLoader, arrayOf(iface)) { _, m, a ->
+                handler(orig, m, a ?: emptyArray())
+            })
+        } catch (_: Throwable) {
+        }
+    }
+
+    private fun pass(target: Any, m: java.lang.reflect.Method, a: Array<Any?>): Any? =
+        try {
+            m.invoke(target, *a)
+        } catch (e: InvocationTargetException) {
+            throw e.targetException
+        }
+
+    /** Guests can still copy, but cannot read what is on the clipboard. (This also stops pasting.) */
+    fun guardClipboard(manager: Any) {
+        swapService(manager, "clip", "mService", "android.content.IClipboard") { t, m, a ->
+            when (m.name) {
+                "getPrimaryClip", "getPrimaryClipDescription" -> null
+                "hasPrimaryClip", "hasClipboardText" -> false
+                "addPrimaryClipChangedListener", "removePrimaryClipChangedListener" -> null
+                else -> pass(t, m, a)
+            }
+        }
+    }
+
+    /** Wi-Fi name, MAC and scan results come back empty. */
+    fun hideWifi(manager: Any) {
+        swapService(manager, "wifi", "mService", "android.net.wifi.IWifiManager") { t, m, a ->
+            when (m.name) {
+                "getConnectionInfo" -> Class.forName("android.net.wifi.WifiInfo").getDeclaredConstructor().newInstance()
+                "getScanResults", "getConfiguredNetworks", "getPrivilegedConfiguredNetworks" -> {
+                    val rt = m.returnType
+                    if (rt.simpleName == "ParceledListSlice") rt.getConstructor(List::class.java).newInstance(emptyList<Any>())
+                    else emptyList<Any>()
+                }
+                else -> pass(t, m, a)
+            }
+        }
+    }
+
+    private fun implementsNamed(o: Any?, simple: String): Boolean {
+        var c: Class<*>? = o?.javaClass
+        while (c != null) {
+            if (c.name.endsWith(".$simple") || c.interfaces.any { it.name.endsWith(".$simple") }) return true
+            c = c.superclass
+        }
+        return false
+    }
+
+    private val fakeListeners = java.util.concurrent.CopyOnWriteArrayList<Any>()
+    private var fakeThread: android.os.Handler? = null
+
+    /** The guest sees [lat],[lon] and never reaches the real location service. */
+    fun fakeLocation(manager: Any, lat: Double, lon: Double) {
+        fun makeLoc(): android.location.Location = android.location.Location("gps").apply {
+            val rnd = java.util.Random()
+            latitude = lat + (rnd.nextDouble() - 0.5) * 0.00006
+            longitude = lon + (rnd.nextDouble() - 0.5) * 0.00006
+            accuracy = 10f + rnd.nextFloat() * 8f
+            time = System.currentTimeMillis()
+            elapsedRealtimeNanos = android.os.SystemClock.elapsedRealtimeNanos()
+        }
+        val noop: Any? = try {
+            val cb = Class.forName("android.os.IRemoteCallback")
+            Proxy.newProxyInstance(cb.classLoader, arrayOf(cb)) { _, _, _ -> null }
+        } catch (_: Throwable) {
+            null
+        }
+        fun deliver(listener: Any) {
+            try {
+                val m = listener.javaClass.methods.first { it.name == "onLocationChanged" && it.parameterTypes.isNotEmpty() }
+                val loc = makeLoc()
+                val args = m.parameterTypes.mapIndexed { i, type ->
+                    when {
+                        i == 0 && List::class.java.isAssignableFrom(type) -> listOf(loc)
+                        i == 0 -> loc
+                        else -> noop
+                    }
+                }
+                m.invoke(listener, *args.toTypedArray())
+            } catch (_: Throwable) {
+            }
+        }
+        swapService(manager, "loc", "mService", "android.location.ILocationManager") { t, m, a ->
+            when (m.name) {
+                "getLastLocation" -> makeLoc()
+                "registerLocationListener" -> {
+                    val l = a.firstOrNull { implementsNamed(it, "ILocationListener") }
+                    if (l != null) {
+                        fakeListeners.add(l)
+                        val h = fakeThread ?: android.os.Handler(
+                            android.os.HandlerThread("phantom-fakeloc").apply { start() }.looper,
+                        ).also { fakeThread = it }
+                        h.post(object : Runnable {
+                            override fun run() {
+                                if (l !in fakeListeners) return
+                                deliver(l)
+                                h.postDelayed(this, 1000)
+                            }
+                        })
+                    }
+                    null
+                }
+                "unregisterLocationListener" -> {
+                    a.firstOrNull { implementsNamed(it, "ILocationListener") }?.let { fakeListeners.remove(it) }
+                    null
+                }
+                "getCurrentLocation" -> {
+                    val cb = a.firstOrNull { implementsNamed(it, "ILocationCallback") }
+                    try {
+                        cb?.javaClass?.methods?.first { it.name == "onLocation" }?.invoke(cb, makeLoc())
+                    } catch (_: Throwable) {
+                    }
+                    null
+                }
+                "isProviderEnabledForUser", "isLocationEnabledForUser", "hasProvider" -> true
+                else -> pass(t, m, a)
+            }
+        }
+    }
 }

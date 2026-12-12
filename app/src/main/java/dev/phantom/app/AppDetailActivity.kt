@@ -17,6 +17,8 @@ import android.widget.Toast
 import android.content.pm.PackageManager
 import dev.phantom.app.runtime.Compat
 import dev.phantom.app.runtime.VirtualApps
+import dev.phantom.app.runtime.AppLock
+import dev.phantom.app.runtime.Backup
 import dev.phantom.app.runtime.DeviceProfiles
 import dev.phantom.app.runtime.PermGroup
 import dev.phantom.app.runtime.PermissionGroups
@@ -39,7 +41,86 @@ class AppDetailActivity : Activity() {
 
     private fun save() = SettingsStore.save(this, pkg, settings)
 
+    override fun onResume() {
+        super.onResume()
+        if (AppLock.gate(this)) blank() else render()
+    }
+
+    private fun blank() = setContentView(android.view.View(this).apply { setBackgroundColor(Ui.BG) })
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        val uri = data?.data ?: return
+        if (resultCode != RESULT_OK) return
+        try {
+            if (requestCode == 91) {
+                contentResolver.openOutputStream(uri)?.use { Backup.export(this, pkg, it) }
+                Toast.makeText(this, "Backup saved", Toast.LENGTH_LONG).show()
+            } else if (requestCode == 92) {
+                val err = contentResolver.openInputStream(uri)?.use { Backup.restore(this, pkg, it) }
+                Toast.makeText(this, err ?: "Restored. Tap Run to open it.", Toast.LENGTH_LONG).show()
+                render()
+            }
+        } catch (t: Throwable) {
+            Toast.makeText(this, "Failed: ${t.message ?: t.javaClass.simpleName}", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun addShortcut(label: String) {
+        try {
+            val sm = getSystemService(android.content.pm.ShortcutManager::class.java)
+            val drawable = if (VirtualApps.has(this, pkg)) VirtualApps.icon(this, pkg) else packageManager.getApplicationIcon(pkg)
+            val size = Ui.dp(this, 96)
+            val bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+            drawable?.let { it.setBounds(0, 0, size, size); it.draw(android.graphics.Canvas(bmp)) }
+            val info = android.content.pm.ShortcutInfo.Builder(this, "app-$pkg")
+                .setShortLabel(label)
+                .setIcon(android.graphics.drawable.Icon.createWithBitmap(bmp))
+                .setIntent(android.content.Intent(this, ShortcutActivity::class.java).setAction(android.content.Intent.ACTION_VIEW).putExtra("pkg", pkg))
+                .build()
+            if (sm.isRequestPinShortcutSupported) sm.requestPinShortcut(info, null)
+            else Toast.makeText(this, "Your launcher cannot pin shortcuts", Toast.LENGTH_LONG).show()
+        } catch (t: Throwable) {
+            Toast.makeText(this, "Could not add shortcut: ${t.message}", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    private fun pickLocation() {
+        val ctx = this
+        fun field(hint: String, v: Double) = android.widget.EditText(ctx).apply {
+            this.hint = hint
+            setText(if (v == 0.0) "" else v.toString())
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL or android.text.InputType.TYPE_NUMBER_FLAG_SIGNED
+        }
+        val lat = field("Latitude, e.g. 51.5074", settings.lat)
+        val lon = field("Longitude, e.g. -0.1278", settings.lon)
+        val box = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            val pad = Ui.dp(ctx, 20)
+            setPadding(pad, pad / 2, pad, 0)
+            addView(lat)
+            addView(lon)
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Fake location")
+            .setMessage("The app will believe you are here.")
+            .setView(box)
+            .setPositiveButton("Save") { _, _ ->
+                val a = lat.text.toString().toDoubleOrNull()
+                val o = lon.text.toString().toDoubleOrNull()
+                if (a == null || o == null || a !in -90.0..90.0 || o !in -180.0..180.0) {
+                    Toast.makeText(this, "Enter a valid latitude and longitude", Toast.LENGTH_LONG).show()
+                } else {
+                    settings.lat = a; settings.lon = o; settings.fakeLocation = true; save(); render()
+                }
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
     private fun render() {
+        if (AppLock.needsUnlock(this)) { blank(); return }
         settings = SettingsStore.load(this, pkg)
         val label = VirtualApps.label(this, pkg) ?: try {
             packageManager.getApplicationLabel(packageManager.getApplicationInfo(pkg, 0)).toString()
@@ -143,11 +224,44 @@ class AppDetailActivity : Activity() {
         }
         column.addView(privacy)
 
+        val extra = Ui.card(this).apply {
+            addView(Ui.text(context, "More privacy", 16f, Ui.TEXT, bold = true))
+            addView(toggle("Hide Wi-Fi details", "Wi-Fi name, MAC address and nearby networks come back empty.", settings.hideNetwork) {
+                settings.hideNetwork = it; save()
+            })
+            addView(toggle("Block clipboard reading", "The app cannot read what you copied. This also stops pasting into it.", settings.blockClipboard) {
+                settings.blockClipboard = it; save()
+            })
+            addView(toggle("Block screenshots", "Hides the app from screenshots, screen recording and the recent-apps view.", settings.blockScreenshots) {
+                settings.blockScreenshots = it; save()
+            })
+            addView(toggle("Fake location", if (settings.fakeLocation) "Showing ${settings.lat}, ${settings.lon}" else "Give this app a location you choose, not your real one.", settings.fakeLocation) {
+                if (it) pickLocation() else { settings.fakeLocation = false; save(); render() }
+            })
+            if (settings.fakeLocation) addView(Ui.fullWidth(context, Ui.button(context, "Change location") { pickLocation() }, 8))
+            addView(Ui.gap(context, 6))
+            addView(Ui.text(context, "Fake location works for apps that use Android's own location. Apps that use Google's location service may still show nothing.", 12f, Ui.MUTED))
+        }
+        column.addView(Ui.gap(this, 12))
+        column.addView(extra)
+
         // Data card
         val size = Formatter.formatShortFileSize(this, GuestControl.dataSize(this, pkg))
         val data = Ui.card(this).apply {
             addView(Ui.text(context, "Data", 16f, Ui.TEXT, bold = true))
             addView(Ui.text(context, "Files this app saved inside PHANTOM: $size", 12f, Ui.MUTED))
+            addView(Ui.fullWidth(context, Ui.button(context, "Add to home screen") { addShortcut(label) }, 12))
+            addView(Ui.fullWidth(context, Ui.button(context, "Back up data") {
+                startActivityForResult(
+                    android.content.Intent(android.content.Intent.ACTION_CREATE_DOCUMENT).addCategory(android.content.Intent.CATEGORY_OPENABLE)
+                        .setType("application/zip").putExtra(android.content.Intent.EXTRA_TITLE, "$pkg-phantom-backup.zip"), 91,
+                )
+            }, 8))
+            addView(Ui.fullWidth(context, Ui.button(context, "Restore data") {
+                startActivityForResult(
+                    android.content.Intent(android.content.Intent.ACTION_OPEN_DOCUMENT).addCategory(android.content.Intent.CATEGORY_OPENABLE).setType("*/*"), 92,
+                )
+            }, 8))
             addView(Ui.fullWidth(context, Ui.button(context, "Clear app data", danger = true) {
                 AlertDialog.Builder(this@AppDetailActivity)
                     .setTitle("Clear data?")

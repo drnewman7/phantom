@@ -18,6 +18,12 @@ class GuestSettings(
     var proxyMode: String = "global",
     var proxy: ProxyConfig = ProxyConfig(),
     val allowedGroups: MutableSet<String> = mutableSetOf(),
+    var blockClipboard: Boolean = false,
+    var blockScreenshots: Boolean = false,
+    var hideNetwork: Boolean = true,
+    var fakeLocation: Boolean = false,
+    var lat: Double = 0.0,
+    var lon: Double = 0.0,
 )
 
 object SettingsStore {
@@ -47,6 +53,12 @@ object SettingsStore {
             s.deviceProfile = p.getProperty("deviceProfile") ?: "auto"
             s.proxyMode = p.getProperty("proxyMode") ?: "global"
             s.proxy = getProxy(p, "proxy")
+            s.blockClipboard = p.getProperty("blockClipboard") == "true"
+            s.blockScreenshots = p.getProperty("blockScreenshots") == "true"
+            s.hideNetwork = p.getProperty("hideNetwork") != "false"
+            s.fakeLocation = p.getProperty("fakeLocation") == "true"
+            s.lat = p.getProperty("lat")?.toDoubleOrNull() ?: 0.0
+            s.lon = p.getProperty("lon")?.toDoubleOrNull() ?: 0.0
             p.getProperty("allow")?.split(",")?.filter { it.isNotBlank() }?.let { s.allowedGroups.addAll(it) }
         } catch (_: Exception) {
         }
@@ -65,6 +77,12 @@ object SettingsStore {
         p.setProperty("deviceProfile", s.deviceProfile)
         p.setProperty("proxyMode", s.proxyMode)
         putProxy(p, "proxy", s.proxy)
+        p.setProperty("blockClipboard", s.blockClipboard.toString())
+        p.setProperty("blockScreenshots", s.blockScreenshots.toString())
+        p.setProperty("hideNetwork", s.hideNetwork.toString())
+        p.setProperty("fakeLocation", s.fakeLocation.toString())
+        p.setProperty("lat", s.lat.toString())
+        p.setProperty("lon", s.lon.toString())
         p.setProperty("allow", s.allowedGroups.sorted().joinToString(","))
         val tmp = File(context.filesDir, "settings/$pkg.tmp")
         file(context, pkg) // make sure the folder exists
