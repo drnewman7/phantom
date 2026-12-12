@@ -40,6 +40,7 @@ class LockActivity : Activity() {
             }
         }
         setContentView(Ui.screen(this, col))
+        onBackInvokedDispatcher.registerOnBackInvokedCallback(android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT) { finishAffinity() }
         if (AppLock.fingerprintEnabled(this)) askFingerprint()
     }
 
@@ -73,10 +74,5 @@ class LockActivity : Activity() {
     private fun done() {
         AppLock.markUnlocked()
         finish()
-    }
-
-    @Deprecated("Deprecated in Java")
-    override fun onBackPressed() {
-        finishAffinity()
     }
 }
