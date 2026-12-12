@@ -297,4 +297,28 @@ object Hooks {
         field.set(null, proxy)
         return "ok"
     }
+
+    private val widgetDone = java.util.Collections.newSetFromMap(java.util.WeakHashMap<Any, Boolean>())
+
+    /** Replaces the AppWidgetManager's service binder by one that answers "nothing here" to every call. */
+    fun neuterAppWidgets(manager: Any) {
+        synchronized(widgetDone) { if (!widgetDone.add(manager)) return }
+        try {
+            val f = manager.javaClass.getDeclaredField("mService").apply { isAccessible = true }
+            val iface = Class.forName("com.android.internal.appwidget.IAppWidgetService")
+            val proxy = Proxy.newProxyInstance(iface.classLoader, arrayOf(iface)) { _, m, _ ->
+                when (m.returnType) {
+                    java.lang.Boolean.TYPE -> false
+                    java.lang.Integer.TYPE -> 0
+                    java.lang.Long.TYPE -> 0L
+                    java.lang.Float.TYPE -> 0f
+                    java.lang.Void.TYPE -> null
+                    IntArray::class.java -> IntArray(0)
+                    else -> null
+                }
+            }
+            f.set(manager, proxy)
+        } catch (_: Throwable) {
+        }
+    }
 }

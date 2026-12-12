@@ -111,7 +111,21 @@ class GuestContext(base: Context, private val rt: GuestRuntime) : ContextWrapper
         else super.bindService(service, flags, executor, conn)
 
     override fun unbindService(conn: ServiceConnection) {
-        if (!rt.services.unbind(conn)) super.unbindService(conn)
+        if (!rt.services.unbind(conn)) {
+            try {
+                super.unbindService(conn)
+            } catch (_: IllegalArgumentException) {
+                // Connection we answered ourselves (e.g. the fake ad-id service): nothing to unbind.
+            }
+        }
+    }
+
+    // The widget service checks that the caller owns the provider it asks about; guests do not
+    // own anything in the real system, so give them a manager that reports "no widgets".
+    override fun getSystemService(name: String): Any? {
+        val svc = super.getSystemService(name)
+        if (name == APPWIDGET_SERVICE && svc != null) Hooks.neuterAppWidgets(svc)
+        return svc
     }
 
     // ---- Virtual permission manager ----
